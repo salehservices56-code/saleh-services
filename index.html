@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Saleh Services" />
   <title>Saleh Services | مؤسسة صالح سيرفس</title>
   <style>
     :root {
@@ -377,7 +381,7 @@
       border-top: 3px solid var(--gold-bright);
       border-radius: 20px;
       padding: 14px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       color: var(--text-light);
       box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
     }
@@ -437,6 +441,105 @@
     .bal-box.usd strong { color: #4ade80; }
     .bal-box.lbp strong { color: var(--gold-bright); }
 
+    /* بطاقة التحويل / التصريف تحت الرصيد مباشرة مع زر قلب أنيق تحتها */
+    .under-balance-swap-card {
+      background: linear-gradient(150deg, #0f1c36, #18294a);
+      border: 1px solid rgba(247, 207, 91, 0.38);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      color: var(--text-light);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    }
+    .ub-swap-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .ub-swap-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ub-swap-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: end;
+    }
+    @media (max-width: 520px) {
+      .ub-swap-grid { grid-template-columns: 1fr; }
+    }
+    .ub-field-box {
+      background: rgba(9, 14, 26, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+    .ub-field-box.active-dir {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 1px rgba(247, 207, 91, 0.25);
+    }
+    .ub-field-box label {
+      margin: 0 0 4px;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+    .ub-field-box input {
+      background: transparent;
+      border: 0;
+      padding: 4px 2px;
+      font-size: 15px;
+      font-weight: 900;
+      color: #fff;
+      direction: ltr;
+      text-align: left;
+    }
+    .ub-field-box input:focus { outline: none; }
+    .ub-flip-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-flip-dir {
+      background: rgba(247, 207, 91, 0.14);
+      color: var(--gold-bright);
+      border: 1px solid rgba(247, 207, 91, 0.5);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-flip-dir:hover {
+      background: rgba(247, 207, 91, 0.24);
+      transform: scale(1.02);
+    }
+    .btn-exec-swap {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+    }
+
     .edit-pencil-btn {
       display: none;
       width: 22px;
@@ -466,6 +569,19 @@
       color: #fef3c7;
     }
     body.owner-authenticated .owner-bar { display: block; }
+
+    .owner-search-bar {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .owner-search-bar input {
+      flex: 1;
+      min-width: 200px;
+      background: #0b1222;
+      border-color: rgba(247, 207, 91, 0.45);
+    }
 
     .freeze-banner {
       display: none;
@@ -885,9 +1001,6 @@
     }
     .drawer-user-box div strong { display: block; color: var(--gold-bright); font-size: 13px; }
 
-    .mini-swap-box { background: #182644; border: 1px solid rgba(247, 207, 91, 0.38); border-radius: 14px; padding: 11px 12px; margin-bottom: 12px; }
-    .mini-swap-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-    .mini-swap-top strong { font-size: 13px; color: var(--gold-bright); }
     .rates-pill { font-size: 11px; font-weight: bold; color: #fff; background: #090e1a; border: 1px solid rgba(247, 207, 91, 0.35); padding: 2px 8px; border-radius: 999px; direction: ltr; }
     .swap-preview-line {
       margin-top: 8px;
@@ -1182,7 +1295,7 @@
       <section class="owner-bar" id="ownerBar">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
           <div>
-            <strong style="font-size:14px;color:#f7cf5b">👑 الحساب الرسمي مفعّل — أقلام التعديل (✏️) ظاهرة</strong>
+            <strong style="font-size:14px;color:#f7cf5b">👑 الحساب الرسمي مفعّل (ثابت حتى الخروج اليدوي)</strong>
             <div style="font-size:11px;color:#fde68a;margin-top:2px">
               إجمالي الحسابات المسجّلة: <strong id="ownerUsersCount">0</strong> •
               FoxReload: $<span id="foxBalDisplay">25.00</span>
@@ -1195,6 +1308,10 @@
             <button type="button" class="btn-sm" style="background:#16a34a" onclick="openSubView('history')">الطلبات (<span id="ownerPendingCount">0</span>)</button>
             <button type="button" class="btn-back" onclick="logoutOwnerMode()">خروج الإدارة</button>
           </div>
+        </div>
+        <div class="owner-search-bar">
+          <input id="ownerGlobalSearchInput" placeholder="بحث سريع في الحسابات والطلبات (اسم، رقم، ID، طلب)..." oninput="applyOwnerSearch()" />
+          <button type="button" class="btn-back" onclick="clearOwnerSearch()">مسح</button>
         </div>
       </section>
 
@@ -1228,6 +1345,43 @@
             <small>رصيد اللبناني (LBP)</small>
             <strong id="dispBalLbp">0 ل.ل</strong>
           </div>
+        </div>
+      </section>
+
+      <section class="under-balance-swap-card" id="underBalanceSwapCard">
+        <div class="ub-swap-head">
+          <div class="ub-swap-title">
+            <span>💱 تصريف وتحويل الرصيد</span>
+            <span class="pill-info id-p" id="swapDirectionBadge">$ ➔ ل.ل</span>
+            <button type="button" class="edit-pencil-btn" onclick="openPencilEdit('exchangeRates', 'تعديل سعر الصرف ($ ➔ ل.ل)', appState.rates.usdToLbp)">✏️</button>
+          </div>
+          <span class="rates-pill" id="swapRatesPill">89,500 / 90,000</span>
+        </div>
+
+        <div class="ub-swap-grid">
+          <div class="ub-field-box active-dir" id="swapUsdBox">
+            <label for="swapUsdInput">المبلغ بالدولار ($)</label>
+            <input id="swapUsdInput" type="number" min="0" step="any" placeholder="0.00" oninput="syncSwapCalc('usd')" />
+          </div>
+          <div class="ub-field-box" id="swapLbpBox">
+            <label for="swapLbpInput">المبلغ باللبناني (ل.ل)</label>
+            <input id="swapLbpInput" type="number" min="0" step="any" placeholder="0" oninput="syncSwapCalc('lbp')" />
+          </div>
+        </div>
+
+        <div class="swap-preview-line" id="swapPreviewLine">
+          <span>شراء $: 1$ = 89,500 ل.ل</span>
+          <span>بيع $: 1$ = 90,000 ل.ل</span>
+        </div>
+
+        <div class="ub-flip-row">
+          <button type="button" class="btn-flip-dir" onclick="flipSwapDirection()">
+            <span>⇄</span>
+            <span>قلب التحويل (دولار ⇄ لبناني)</span>
+          </button>
+          <button type="button" class="btn-exec-swap" id="execSwapBtn" onclick="executeCurrentSwap()">
+            تنفيذ التحويل ($ ➔ ل.ل) ✓
+          </button>
         </div>
       </section>
 
@@ -1721,34 +1875,6 @@
       <div><span>الرصيد</span><strong id="drUserBal" style="color:#4ade80;direction:ltr">$0.00 | 0 ل.ل</strong></div>
     </div>
 
-    <div class="mini-swap-box">
-      <div class="mini-swap-top">
-        <strong>
-          تحويل الرصيد ($ ⇄ ل.ل)
-          <button type="button" class="edit-pencil-btn" onclick="openPencilEdit('exchangeRates', 'تعديل سعر الصرف ($ ➔ ل.ل)', appState.rates.usdToLbp)">✏️</button>
-        </strong>
-        <span class="rates-pill" id="swapRatesPill">89,500 / 90,000</span>
-      </div>
-      <div class="grid2">
-        <div>
-          <label style="margin-top:0">المبلغ بالدولار ($)</label>
-          <input id="swapUsdInput" type="number" min="0" step="any" placeholder="0" oninput="syncSwapCalc('usd')" />
-        </div>
-        <div>
-          <label style="margin-top:0">المبلغ باللبناني (ل.ل)</label>
-          <input id="swapLbpInput" type="number" min="0" step="any" placeholder="0" oninput="syncSwapCalc('lbp')" />
-        </div>
-      </div>
-      <div class="swap-preview-line" id="swapPreviewLine">
-        <span>شراء $: 1$ = 89,500 ل.ل</span>
-        <span>بيع $: 1$ = 90,000 ل.ل</span>
-      </div>
-      <div style="display:flex;gap:8px;margin-top:8px">
-        <button type="button" class="btn btn-gold" style="flex:1;padding:8px" onclick="executeSwap('USD_TO_LBP')">تحويل $ ➔ ل.ل</button>
-        <button type="button" class="btn btn-primary" style="flex:1;margin-top:0;padding:8px" onclick="executeSwap('LBP_TO_USD')">تحويل ل.ل ➔ $</button>
-      </div>
-    </div>
-
     <div id="drawerStepMethods">
       <div style="font-size:13px;font-weight:bold;color:#e2e8f0;margin-bottom:8px">اختر وسيلة الإيداع:</div>
       <div class="methods-6-grid" id="drawerMethodsGrid"></div>
@@ -1784,9 +1910,9 @@
         </div>
         <label>Notice (optional)</label>
         <textarea id="depNoticeInput" rows="2" placeholder="Write any note..."></textarea>
-        <label>Attach receipt (صورة سكرين شوت الإشعار — الحد الأقصى 500 KB)</label>
+        <label>Attach receipt (صورة سكرين شوت الإشعار — الحد الأقصى 5 MB)</label>
         <label class="upload-box" for="depReceiptFile">
-          <div>📎 Tap to select receipt image (Max 500 KB)</div>
+          <div>📎 Tap to select receipt image (Max 5 MB)</div>
           <img id="depReceiptPreview" alt="معاينة الإشعار" />
         </label>
         <input id="depReceiptFile" type="file" accept="image/*" style="display:none" onchange="previewDepositReceipt(event)" />
@@ -1801,6 +1927,56 @@
     window.addEventListener("scroll", () => {
       document.documentElement.style.setProperty("--scroll-y", `${window.scrollY}px`);
     }, { passive: true });
+
+    // إعداد PWA (Manifest + Service Worker) ليعمل كتطبيق مستقل مع اللوغو
+    (function setupPWA() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 150"><rect width="160" height="150" rx="34" fill="#0f172a"/><path d="M80 14 L136 42 L136 88 L80 122 L24 88 L24 42 Z" stroke="#f7cf5b" stroke-width="11" fill="none"/><path d="M114 48 H54 V72 H88 L110 88 V100 H52" stroke="#f7cf5b" stroke-width="10" stroke-linecap="square" fill="none"/></svg>`;
+      const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
+
+      const appleLink = document.createElement("link");
+      appleLink.rel = "apple-touch-icon";
+      appleLink.href = iconUrl;
+      document.head.appendChild(appleLink);
+
+      const manifestObj = {
+        name: "Saleh Services | مؤسسة صالح سيرفس",
+        short_name: "Saleh Services",
+        start_url: "./",
+        scope: "./",
+        display: "standalone",
+        background_color: "#0f172a",
+        theme_color: "#0f172a",
+        icons: [
+          { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+          { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+        ]
+      };
+      try {
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.createElement("link");
+        manifestLink.rel = "manifest";
+        manifestLink.href = manifestUrl;
+        document.head.appendChild(manifestLink);
+      } catch (_) {}
+
+      if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost")) {
+        const swCode = `
+          const CACHE_NAME = "saleh-services-pwa-v1";
+          self.addEventListener("install", e => { self.skipWaiting(); });
+          self.addEventListener("activate", e => { e.waitUntil(self.clients.claim()); });
+          self.addEventListener("fetch", e => {
+            if (e.request.method !== "GET") return;
+            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+          });
+        `;
+        try {
+          const swBlob = new Blob([swCode], { type: "application/javascript" });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        } catch (_) {}
+      }
+    })();
 
     const firebaseConfig = {
       apiKey: "AIzaSyB4sAcu6mxuVS5h5LBsK2QkaociMq0oEcI",
@@ -1822,9 +1998,11 @@
     const EMAILJS_TEMPLATE_ID = "template_vz412zb";
     try { emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); } catch (_) {}
 
-    const MAX_RECEIPT_SIZE_KB = 500;
-    const MAX_RECEIPT_SIZE_BYTES = MAX_RECEIPT_SIZE_KB * 1024;
+    // الحد الأقصى لحجم صورة الإشعار: 5 MB ليناسب صور الهواتف الحديثة
+    const MAX_RECEIPT_SIZE_MB = 5;
+    const MAX_RECEIPT_SIZE_BYTES = MAX_RECEIPT_SIZE_MB * 1024 * 1024;
     const SESSION_STORAGE_KEY = "saleh_services_active_session_v1";
+    const OWNER_SESSION_KEY = "saleh_services_owner_active_v1";
 
     function formatFileSizeLabel(bytes) {
       const b = Number(bytes) || 0;
@@ -1953,6 +2131,8 @@
     const defaultState = {
       ownerSecret: "saleh2026",
       isOwnerAuthenticated: false,
+      ownerSearchQuery: "",
+      swapDirection: "USD_TO_LBP",
       nextSerialNum: 10002,
       users: [
         {
@@ -2014,6 +2194,24 @@
         return parsed && parsed.serialId ? String(parsed.serialId) : null;
       } catch (_) {
         return null;
+      }
+    }
+
+    function persistOwnerFlag(active) {
+      try {
+        if (active) {
+          localStorage.setItem(OWNER_SESSION_KEY, "1");
+        } else {
+          localStorage.removeItem(OWNER_SESSION_KEY);
+        }
+      } catch (_) {}
+    }
+
+    function readSavedOwnerFlag() {
+      try {
+        return localStorage.getItem(OWNER_SESSION_KEY) === "1";
+      } catch (_) {
+        return false;
       }
     }
 
@@ -2089,7 +2287,16 @@
       appState.orders.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
     }
 
+    function applyOwnerSessionClass() {
+      document.body.classList.toggle("owner-authenticated", !!appState.isOwnerAuthenticated);
+    }
+
     function ensureRestoredUserSession() {
+      if (readSavedOwnerFlag()) {
+        appState.isOwnerAuthenticated = true;
+      }
+      applyOwnerSessionClass();
+
       if (appState.activeUserId) {
         const found = appState.users.find(u => u.serialId === appState.activeUserId);
         if (found) {
@@ -2197,7 +2404,9 @@
       document.getElementById("logoutConfirmBackdrop").classList.remove("open");
       appState.activeUserId = null;
       appState.isOwnerAuthenticated = false;
+      appState.ownerSearchQuery = "";
       persistSessionId(null);
+      persistOwnerFlag(false);
       document.body.classList.remove("program-entered", "owner-authenticated");
       closeAllDrawers();
       showToast("تم تسجيل الخروج");
@@ -2298,6 +2507,7 @@
       appState.activeUserId = user.serialId;
       persistSessionId(user.serialId);
       document.body.classList.add("program-entered");
+      applyOwnerSessionClass();
       syncUserUI();
       goHome();
       showToast(`Welcome ${user.name} (${user.serialId}) ✓`);
@@ -2388,6 +2598,7 @@
           `<span>شراء $: 1$ = ${buyRate.toLocaleString("en-US")} ل.ل</span>` +
           `<span>بيع $: 1$ = ${sellRate.toLocaleString("en-US")} ل.ل</span>`;
       }
+      renderSwapDirectionUI();
     }
 
     function syncUserUI() {
@@ -2407,23 +2618,53 @@
       document.getElementById("drUserId").textContent = u.serialId;
       document.getElementById("drUserBal").textContent = `${usdStr} | ${lbpStr}`;
       document.getElementById("ownerUsersCount").textContent = String(appState.users.length);
+      applyOwnerSessionClass();
       updateRatesDisplay();
       renderOwnerUsersList();
     }
 
+    function applyOwnerSearch() {
+      const inp = document.getElementById("ownerGlobalSearchInput");
+      appState.ownerSearchQuery = (inp ? inp.value : "").trim().toLowerCase();
+      renderOwnerUsersList();
+      renderAllOrders();
+    }
+
+    function clearOwnerSearch() {
+      const inp = document.getElementById("ownerGlobalSearchInput");
+      if (inp) inp.value = "";
+      appState.ownerSearchQuery = "";
+      renderOwnerUsersList();
+      renderAllOrders();
+    }
+
     function renderOwnerUsersList() {
-      document.getElementById("ownerUsersList").innerHTML = appState.users.map(u => `
-        <div class="item-row">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-            <strong style="color:#f7cf5b">${escapeText(u.serialId)} — ${escapeText(u.name)}</strong>
-            <span class="pill-info gv-p">${escapeText(u.governorate)}</span>
+      const q = appState.isOwnerAuthenticated ? (appState.ownerSearchQuery || "").toLowerCase() : "";
+      const filtered = appState.users.filter(u => {
+        if (!q) return true;
+        return (
+          String(u.serialId || "").toLowerCase().includes(q) ||
+          String(u.name || "").toLowerCase().includes(q) ||
+          String(u.phone || "").toLowerCase().includes(q) ||
+          String(u.rawPhone || "").toLowerCase().includes(q) ||
+          String(u.governorate || "").toLowerCase().includes(q)
+        );
+      });
+
+      document.getElementById("ownerUsersList").innerHTML = filtered.length
+        ? filtered.map(u => `
+          <div class="item-row">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <strong style="color:#f7cf5b">${escapeText(u.serialId)} — ${escapeText(u.name)}</strong>
+              <span class="pill-info gv-p">${escapeText(u.governorate)}</span>
+            </div>
+            <div style="margin-top:4px;color:#cbd5e1">
+              الهاتف: <strong style="color:#fff;direction:ltr;display:inline-block">${escapeText(u.rawPhone)}</strong> •
+              الرصيد: <strong style="color:#4ade80">$${(Number(u.usd) || 0).toFixed(2)}</strong> / <strong style="color:#f7cf5b">${Math.round(Number(u.lbp) || 0).toLocaleString("en-US")} ل.ل</strong>
+            </div>
           </div>
-          <div style="margin-top:4px;color:#cbd5e1">
-            الهاتف: <strong style="color:#fff;direction:ltr;display:inline-block">${escapeText(u.rawPhone)}</strong> •
-            الرصيد: <strong style="color:#4ade80">$${(Number(u.usd) || 0).toFixed(2)}</strong> / <strong style="color:#f7cf5b">${Math.round(Number(u.lbp) || 0).toLocaleString("en-US")} ل.ل</strong>
-          </div>
-        </div>
-      `).join("");
+        `).join("")
+        : `<div class="item-row" style="color:#94a3b8">لا توجد حسابات مطابقة للبحث.</div>`;
     }
 
     function checkNotFrozen() {
@@ -2457,20 +2698,23 @@
       const code = document.getElementById("ownerSecretInput").value.trim();
       if (code !== appState.ownerSecret) return showToast("رمز الدخول غير صحيح", true);
       appState.isOwnerAuthenticated = true;
-      document.body.classList.add("owner-authenticated");
+      persistOwnerFlag(true);
+      applyOwnerSessionClass();
       document.getElementById("ownerSecretInput").value = "";
       closeSideMenu();
       renderOwnerUsersList();
       renderAllOrders();
-      showToast("تم تفعيل الحساب الرسمي وأقلام التعديل ✏️ ✓");
+      showToast("تم تفعيل الحساب الرسمي (يبقى مفعّلاً حتى خروج الإدارة) ✓");
     }
 
     function logoutOwnerMode() {
       appState.isOwnerAuthenticated = false;
-      document.body.classList.remove("owner-authenticated");
+      appState.ownerSearchQuery = "";
+      persistOwnerFlag(false);
+      applyOwnerSessionClass();
       if (appState.currentView === "owner-users") goHome();
       renderAllOrders();
-      showToast("تم الخروج من وضع الإدارة");
+      showToast("تم الخروج من وضع الإدارة والعودة كزبون");
     }
 
     function toggleEmergencyFreeze() {
@@ -2547,6 +2791,7 @@
       }
 
       persistState();
+      applyOwnerSessionClass();
       closePencilModal();
       showToast("تم التعديل والحفظ فوراً ✓");
     }
@@ -2626,9 +2871,21 @@
       document.getElementById("historyHeaderTitle").textContent =
         appState.isOwnerAuthenticated ? "صندوق الطلبات الواردة (الحساب الرسمي)" : "سجل العمليات والطلبات";
 
-      const visibleOrders = appState.isOwnerAuthenticated
+      const q = appState.isOwnerAuthenticated ? (appState.ownerSearchQuery || "").toLowerCase() : "";
+      const visibleOrders = (appState.isOwnerAuthenticated
         ? appState.orders
-        : appState.orders.filter(o => o.userId === appState.activeUserId);
+        : appState.orders.filter(o => o.userId === appState.activeUserId)
+      ).filter(o => {
+        if (!q) return true;
+        return (
+          String(o.id || "").toLowerCase().includes(q) ||
+          String(o.title || "").toLowerCase().includes(q) ||
+          String(o.detail || "").toLowerCase().includes(q) ||
+          String(o.userName || "").toLowerCase().includes(q) ||
+          String(o.userId || "").toLowerCase().includes(q) ||
+          String(o.amountLabel || "").toLowerCase().includes(q)
+        );
+      });
 
       const box = document.getElementById("ordersListContainer");
       box.innerHTML = visibleOrders.length
@@ -2645,9 +2902,10 @@
                 <span style="font-weight:bold;color:${statusColor}">${statusText}</span>
               </div>
               <div style="margin-top:4px;color:#cbd5e1">${escapeText(o.detail)} • <strong style="color:#fff">${escapeText(o.amountLabel)}</strong></div>
+              ${o.receiptSizeLabel ? `<div style="color:#93c5fd;font-size:11px;margin-top:3px">📎 حجم الإشعار: ${escapeText(o.receiptSizeLabel)}</div>` : ""}
               ${o.waitReason && appState.isOwnerAuthenticated ? `<div style="color:#fcd34d;font-size:11px;margin-top:3px">⚠️ ${escapeText(o.waitReason)}</div>` : ""}
               ${isRejected ? `<div class="reject-reason-banner">سبب الرفض: ${escapeText(o.rejectReason || "تم رفض الطلب من الإدارة")}</div>` : ""}
-              ${o.receiptImg ? `<img src="${o.receiptImg}" alt="إشعار" style="max-width:150px;max-height:100px;border-radius:8px;margin-top:6px;display:block;border:1px solid rgba(255,255,255,0.2)" />` : ""}
+              ${o.receiptImg ? `<img src="${o.receiptImg}" alt="إشعار" style="max-width:180px;max-height:130px;border-radius:8px;margin-top:6px;display:block;border:1px solid rgba(255,255,255,0.2)" />` : ""}
               ${appState.isOwnerAuthenticated && o.status === "pending"
                 ? `
                   <div style="margin-top:8px">
@@ -2662,7 +2920,7 @@
             </div>
           `;
         }).join("")
-        : `<div class="item-row" style="color:#94a3b8">لا توجد طلبات مسجلة بعد.</div>`;
+        : `<div class="item-row" style="color:#94a3b8">لا توجد طلبات مسجلة مطابقة.</div>`;
     }
 
     function goHome() {
@@ -2672,6 +2930,7 @@
       document.getElementById("notifPopover").classList.remove("open");
       document.getElementById("dockHome").classList.add("active");
       document.getElementById("dockHistory").classList.remove("active");
+      applyOwnerSessionClass();
       closeSelectedPkg();
       closeSelectedTc();
     }
@@ -2684,6 +2943,7 @@
       if (el) el.classList.add("active");
       document.getElementById("dockHome").classList.remove("active");
       document.getElementById("dockHistory").classList.toggle("active", name === "history");
+      applyOwnerSessionClass();
       if (name === "history") renderAllOrders();
       if (name === "esim") renderEsimCountries();
       if (name === "owner-users") renderOwnerUsersList();
@@ -3111,18 +3371,50 @@
       reader.readAsDataURL(file);
     }
 
+    function renderSwapDirectionUI() {
+      const isUsdToLbp = appState.swapDirection === "USD_TO_LBP";
+      const badge = document.getElementById("swapDirectionBadge");
+      const btn = document.getElementById("execSwapBtn");
+      const usdBox = document.getElementById("swapUsdBox");
+      const lbpBox = document.getElementById("swapLbpBox");
+      if (badge) badge.textContent = isUsdToLbp ? "$ ➔ ل.ل" : "ل.ل ➔ $";
+      if (btn) btn.textContent = isUsdToLbp ? "تنفيذ التحويل ($ ➔ ل.ل) ✓" : "تنفيذ التحويل (ل.ل ➔ $) ✓";
+      if (usdBox) usdBox.classList.toggle("active-dir", isUsdToLbp);
+      if (lbpBox) lbpBox.classList.toggle("active-dir", !isUsdToLbp);
+    }
+
+    function flipSwapDirection() {
+      appState.swapDirection = appState.swapDirection === "USD_TO_LBP" ? "LBP_TO_USD" : "USD_TO_LBP";
+      renderSwapDirectionUI();
+      const usdVal = parseFloat(document.getElementById("swapUsdInput").value) || 0;
+      const lbpVal = parseFloat(document.getElementById("swapLbpInput").value) || 0;
+      if (appState.swapDirection === "USD_TO_LBP" && usdVal > 0) {
+        syncSwapCalc("usd");
+      } else if (appState.swapDirection === "LBP_TO_USD" && lbpVal > 0) {
+        syncSwapCalc("lbp");
+      }
+    }
+
     function syncSwapCalc(source) {
       const usdEl = document.getElementById("swapUsdInput");
       const lbpEl = document.getElementById("swapLbpInput");
       const buyRate = Number(appState.rates.usdToLbp) || 89500;
       const sellRate = Number(appState.rates.lbpToUsd) || 90000;
       if (source === "usd") {
+        appState.swapDirection = "USD_TO_LBP";
+        renderSwapDirectionUI();
         const u = Math.max(0, parseFloat(usdEl.value) || 0);
         lbpEl.value = u > 0 ? Math.round(u * buyRate) : "";
       } else {
+        appState.swapDirection = "LBP_TO_USD";
+        renderSwapDirectionUI();
         const l = Math.max(0, parseFloat(lbpEl.value) || 0);
         usdEl.value = l > 0 ? (l / sellRate).toFixed(2) : "";
       }
+    }
+
+    function executeCurrentSwap() {
+      executeSwap(appState.swapDirection);
     }
 
     function executeSwap(dir) {
@@ -3218,6 +3510,7 @@
       if (!m) return;
       appState.selectedCreditMethod = m;
       appState.receiptImgData = "";
+      appState.receiptSizeLabel = "";
       appState.receiptRejected = false;
       resetReceiptAlert();
       document.getElementById("drawerStepMethods").style.display = "none";
@@ -3249,6 +3542,7 @@
       const prev = document.getElementById("depReceiptPreview");
 
       appState.receiptImgData = "";
+      appState.receiptSizeLabel = "";
       appState.receiptRejected = false;
 
       if (!file) {
@@ -3268,7 +3562,7 @@
         prev.removeAttribute("src");
         if (alertBox) {
           alertBox.className = "receipt-size-alert err";
-          alertBox.textContent = `❌ مرفوض تلقائياً: حجم الصورة التي حاولت تحميلها (${uploadedLabel}) أكبر من الحد المسموح (${limitLabel}). اختر صورة أصغر.`;
+          alertBox.textContent = `❌ مرفوض تلقائياً: حجم الصورة (${uploadedLabel}) أكبر من الحد المسموح (${limitLabel}). اختر صورة أصغر.`;
         }
         showToast(`مرفوض: حجم الصورة (${uploadedLabel}) أكبر من ${limitLabel}`, true);
         return;
@@ -3277,6 +3571,7 @@
       const reader = new FileReader();
       reader.onload = function(e) {
         appState.receiptImgData = e.target.result || "";
+        appState.receiptSizeLabel = uploadedLabel;
         prev.src = appState.receiptImgData;
         prev.style.display = "block";
         if (alertBox) {
@@ -3293,7 +3588,7 @@
       if (!u) return showToast("سجّل الدخول أولاً", true);
 
       if (appState.receiptRejected) {
-        return showToast(`الصورة مرفوضة لأن حجمها تجاوز ${MAX_RECEIPT_SIZE_KB} KB`, true);
+        return showToast(`الصورة مرفوضة لأن حجمها تجاوز ${MAX_RECEIPT_SIZE_MB} MB`, true);
       }
 
       const m = appState.selectedCreditMethod;
@@ -3310,10 +3605,12 @@
         title: `تعبئة رصيد (${m.name} - ${m.sub})`,
         detail: `${notice || "إيداع رصيد"} • إلى الرقم ${m.target}`,
         amountLabel: formattedVal,
-        receiptImg: appState.receiptImgData
+        receiptImg: appState.receiptImgData,
+        receiptSizeLabel: appState.receiptSizeLabel || ""
       });
 
       appState.receiptImgData = "";
+      appState.receiptSizeLabel = "";
       appState.receiptRejected = false;
       resetReceiptAlert();
       closeCreditDrawer();
