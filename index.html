@@ -441,7 +441,6 @@
     .bal-box.usd strong { color: #4ade80; }
     .bal-box.lbp strong { color: var(--gold-bright); }
 
-    /* بطاقة التحويل / التصريف تحت الرصيد مباشرة مع زر قلب أنيق تحتها */
     .under-balance-swap-card {
       background: linear-gradient(150deg, #0f1c36, #18294a);
       border: 1px solid rgba(247, 207, 91, 0.38);
@@ -810,6 +809,55 @@
       font-size: 12px;
       font-weight: bold;
       color: var(--gold-bright);
+    }
+
+    .qr-optional-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #0b1222;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+    .qr-square-box {
+      width: 82px;
+      height: 82px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--gold-bright);
+      background: #090e1a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: bold;
+      color: #cbd5e1;
+      padding: 4px;
+    }
+    .qr-square-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+      display: none;
+    }
+    .qr-actions-col {
+      flex: 1;
+      min-width: 180px;
+    }
+    .qr-mini-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
     }
 
     label { display: block; font-size: 12px; font-weight: bold; color: #e2e8f0; margin: 8px 0 4px; }
@@ -1489,7 +1537,7 @@
                   <circle cx="12" cy="12" r="9" /><path d="M3 12h18M16 8l3 4-3 4" stroke="#f7cf5b" />
                 </svg>
               </div>
-              <div class="tile-name">حوالات سورية</div>
+              <div class="tile-name">حوالات سوريا</div>
             </div>
 
             <div class="mini-app-tile" onclick="openSubView('whish')">
@@ -1666,47 +1714,53 @@
 
       <section id="view-syria" class="sub-view">
         <div class="sub-header-banner">
-          <strong style="font-size:15px">حوالات سورية</strong>
+          <strong style="font-size:15px">
+            حوالات سوريا — الشام كاش
+            <button type="button" class="edit-pencil-btn" onclick="openPencilEdit('syriaFee', 'تعديل نسبة عمولة الشام كاش (%)', appState.rates.syriaExternal)">✏️</button>
+          </strong>
           <button type="button" class="btn-back-light" onclick="goHome()">← الرئيسية</button>
         </div>
+
         <div class="grid2">
           <div>
-            <label>
-              الجهة
-              <button type="button" class="edit-pencil-btn" onclick="openPencilEdit('syriaFee', 'تعديل نسبة عمولة الحوالة السورية (%)', getSyriaFeePct())">✏️</button>
-            </label>
-            <select id="syComp" onchange="recalcSyria('net')">
-              <option value="internal">حوالة داخلية</option>
-              <option value="sham">الشام كاش</option>
-              <option value="haram">الهرم</option>
-              <option value="fouad">الفؤاد</option>
-            </select>
+            <label>الجهة المعتمدة</label>
+            <input id="syComp" value="الشام كاش" readonly style="font-weight:bold;color:#f7cf5b" />
           </div>
           <div>
-            <label>الاسم الثلاثي للمستلم</label>
-            <input id="syRec" placeholder="الاسم الأول + الأب + الكنية" />
+            <label>اسم المستلم</label>
+            <input id="syRec" placeholder="الاسم الكامل للمستلم" />
           </div>
         </div>
+
         <div class="grid2">
           <div>
-            <label>رقم المستلم (09...)</label>
-            <input id="syPhone" placeholder="09XXXXXXXX" />
+            <label>رقم التليفون</label>
+            <input id="syPhone" placeholder="مثال: 09XXXXXXXX" />
           </div>
           <div>
-            <label>المحافظة</label>
-            <input id="syGov" placeholder="مثال: دمشق / حلب / حمص" />
+            <label>رقم المحفظة</label>
+            <input id="syWallet" style="direction:ltr;text-align:left" placeholder="رقم محفظة الشام كاش" />
           </div>
         </div>
-        <div class="grid2">
-          <div>
-            <label>المنطقة</label>
-            <input id="syArea" placeholder="مثال: المزة / الجابرية" />
-          </div>
-          <div>
-            <label>التفاصيل</label>
-            <input id="syDetails" placeholder="الفرع أو العنوان التفصيلي" />
+
+        <div class="qr-optional-row">
+          <label class="qr-square-box" for="syQrFileInput" title="إرفاق صورة QR كود الشام كاش (اختياري)">
+            <img id="syQrPreviewImg" alt="QR الشام كاش" />
+            <span id="syQrPlaceholderText">📷 QR كود<br/>(اختياري)</span>
+          </label>
+          <input id="syQrFileInput" type="file" accept="image/*" style="display:none" onchange="handleSyriaQrUpload(event)" />
+
+          <div class="qr-actions-col">
+            <strong style="font-size:12px;color:#f7cf5b;display:block">صورة QR كود الشام كاش (اختياري)</strong>
+            <span style="font-size:11px;color:#cbd5e1">يمكنك إرفاق صورة QR أو تركها فارغة، ونسخ أو لصق الكود/المحفظة مباشرة.</span>
+            <div class="qr-mini-btns">
+              <button type="button" class="btn-sm" onclick="copySyriaCodeOrWallet()">نسخ الكود 📋</button>
+              <button type="button" class="btn-back" onclick="pasteIntoSyriaWallet()">لصق 📥</button>
+              <button type="button" class="btn-back" id="clearSyQrBtn" style="display:none" onclick="clearSyriaQrImage()">إزالة الصورة ✕</button>
+            </div>
           </div>
         </div>
+
         <div class="calc-dual-box">
           <div class="grid2">
             <div>
@@ -1715,12 +1769,12 @@
             </div>
             <div>
               <label style="margin-top:0">المبلغ المدفوع / المرسل ($)</label>
-              <input id="syGrossInput" type="number" min="0" step="any" placeholder="مثلاً 102" oninput="recalcSyria('gross')" />
+              <input id="syGrossInput" type="number" min="0" step="any" placeholder="مثلاً 103" oninput="recalcSyria('gross')" />
             </div>
           </div>
           <div class="calc-breakdown" id="syBreakdown"></div>
         </div>
-        <button type="button" class="btn btn-green" onclick="submitSyriaOrder()">إرسال طلب الحوالة</button>
+        <button type="button" class="btn btn-green" onclick="submitSyriaOrder()">إرسال طلب حوالة الشام كاش</button>
       </section>
 
       <section id="view-whish" class="sub-view">
@@ -1928,7 +1982,6 @@
       document.documentElement.style.setProperty("--scroll-y", `${window.scrollY}px`);
     }, { passive: true });
 
-    // إعداد PWA (Manifest + Service Worker) ليعمل كتطبيق مستقل مع اللوغو
     (function setupPWA() {
       const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 150"><rect width="160" height="150" rx="34" fill="#0f172a"/><path d="M80 14 L136 42 L136 88 L80 122 L24 88 L24 42 Z" stroke="#f7cf5b" stroke-width="11" fill="none"/><path d="M114 48 H54 V72 H88 L110 88 V100 H52" stroke="#f7cf5b" stroke-width="10" stroke-linecap="square" fill="none"/></svg>`;
       const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
@@ -1998,7 +2051,6 @@
     const EMAILJS_TEMPLATE_ID = "template_vz412zb";
     try { emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); } catch (_) {}
 
-    // الحد الأقصى لحجم صورة الإشعار: 5 MB ليناسب صور الهواتف الحديثة
     const MAX_RECEIPT_SIZE_MB = 5;
     const MAX_RECEIPT_SIZE_BYTES = MAX_RECEIPT_SIZE_MB * 1024 * 1024;
     const SESSION_STORAGE_KEY = "saleh_services_active_session_v1";
@@ -2133,6 +2185,7 @@
       isOwnerAuthenticated: false,
       ownerSearchQuery: "",
       swapDirection: "USD_TO_LBP",
+      syriaQrImgData: "",
       nextSerialNum: 10002,
       users: [
         {
@@ -2168,6 +2221,7 @@
       selectedPkg: null,
       selectedCreditMethod: ADD_CREDIT_METHODS[0],
       receiptImgData: "",
+      receiptSizeLabel: "",
       receiptRejected: false,
       pencilTarget: null,
       notifications: [{ id: 1, text: "أهلاً بك في صالح سيرفس.", unread: true }],
@@ -2768,9 +2822,7 @@
         if (it && raw) it.title = raw;
         renderGamingItems();
       } else if (kind === "syriaFee") {
-        const val = Math.max(0, parseFloat(raw) || 0);
-        if (document.getElementById("syComp").value === "internal") appState.rates.syriaInternal = val;
-        else appState.rates.syriaExternal = val;
+        appState.rates.syriaExternal = Math.max(0, parseFloat(raw) || 0);
         recalcSyria("net");
       } else if (kind === "whishFee") {
         appState.rates.whish = Math.max(0, parseFloat(raw) || 0);
@@ -3201,7 +3253,71 @@
     }
 
     function getSyriaFeePct() {
-      return document.getElementById("syComp").value === "internal" ? appState.rates.syriaInternal : appState.rates.syriaExternal;
+      return Number(appState.rates.syriaExternal) || 3;
+    }
+
+    function handleSyriaQrUpload(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      if (file.size > MAX_RECEIPT_SIZE_BYTES) {
+        ev.target.value = "";
+        return showToast(`حجم صورة QR أكبر من ${MAX_RECEIPT_SIZE_MB} MB`, true);
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        appState.syriaQrImgData = e.target.result || "";
+        const img = document.getElementById("syQrPreviewImg");
+        const ph = document.getElementById("syQrPlaceholderText");
+        const clr = document.getElementById("clearSyQrBtn");
+        if (img) {
+          img.src = appState.syriaQrImgData;
+          img.style.display = "block";
+        }
+        if (ph) ph.style.display = "none";
+        if (clr) clr.style.display = "inline-block";
+        showToast("تم إرفاق صورة QR كود الشام كاش ✓");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearSyriaQrImage() {
+      appState.syriaQrImgData = "";
+      const inp = document.getElementById("syQrFileInput");
+      const img = document.getElementById("syQrPreviewImg");
+      const ph = document.getElementById("syQrPlaceholderText");
+      const clr = document.getElementById("clearSyQrBtn");
+      if (inp) inp.value = "";
+      if (img) {
+        img.style.display = "none";
+        img.removeAttribute("src");
+      }
+      if (ph) ph.style.display = "block";
+      if (clr) clr.style.display = "none";
+    }
+
+    function copySyriaCodeOrWallet() {
+      const w = (document.getElementById("syWallet").value || "").trim();
+      const ph = (document.getElementById("syPhone").value || "").trim();
+      const textToCopy = w || ph;
+      if (!textToCopy) return showToast("أدخل رقم المحفظة أو الكود أولاً للنسخ", true);
+      copyText(textToCopy);
+    }
+
+    async function pasteIntoSyriaWallet() {
+      const walletInp = document.getElementById("syWallet");
+      if (!navigator.clipboard || !navigator.clipboard.readText) {
+        walletInp.focus();
+        return showToast("اضغط لصق داخل خانة رقم المحفظة");
+      }
+      try {
+        const txt = (await navigator.clipboard.readText() || "").trim();
+        if (!txt) return showToast("الحافظة فارغة", true);
+        walletInp.value = txt;
+        showToast("تم اللصق في رقم المحفظة ✓");
+      } catch (_) {
+        walletInp.focus();
+        showToast("اختر لصق من لوحة المفاتيح داخل الحقل");
+      }
     }
 
     function recalcSyria(source) {
@@ -3227,28 +3343,39 @@
     function submitSyriaOrder() {
       if (!checkNotFrozen()) return;
       const u = getActiveUser();
-      const compText = document.getElementById("syComp").selectedOptions[0].text;
+      const compText = "الشام كاش";
       const rec = document.getElementById("syRec").value.trim();
       const ph = document.getElementById("syPhone").value.trim();
-      const gov = document.getElementById("syGov").value.trim();
-      const area = document.getElementById("syArea").value.trim();
-      const det = document.getElementById("syDetails").value.trim();
+      const wallet = document.getElementById("syWallet").value.trim();
       const net = Math.max(0, parseFloat(document.getElementById("syNetInput").value) || 0);
       const gross = Math.max(0, parseFloat(document.getElementById("syGrossInput").value) || 0);
-      if (!u || !rec || !ph || !gov || !area || gross <= 0) return showToast("أكمل الاسم والرقم والمحافظة والمنطقة والمبلغ", true);
+      if (!u || !rec || !ph || !wallet || gross <= 0) {
+        return showToast("أدخل اسم المستلم ورقم التليفون ورقم المحفظة والمبلغ", true);
+      }
       if ((Number(u.usd) || 0) < gross) return showToast("رصيد الدولار غير كافٍ", true);
 
       u.usd = Number(((Number(u.usd) || 0) - gross).toFixed(2));
       syncUserToCloud(u);
       persistState();
       syncUserUI();
+
+      const attachedQr = appState.syriaQrImgData || "";
       createPlatformOrder({
         type: "SYRIA",
-        title: `حوالة سورية (${compText})`,
-        detail: `المستلم: ${rec} (${ph}) • المحافظة: ${gov} • المنطقة: ${area} • التفاصيل: ${det || "-"} • صافي: $${net.toFixed(2)}`,
-        amountLabel: `$${gross.toFixed(2)}`
+        title: `حوالة سوريا (${compText})`,
+        detail: `المستلم: ${rec} • التليفون: ${ph} • المحفظة: ${wallet} • صافي: $${net.toFixed(2)}${attachedQr ? " • مرفق QR" : ""}`,
+        amountLabel: `$${gross.toFixed(2)}`,
+        receiptImg: attachedQr
       });
-      showToast("تم إرسال طلب الحوالة ✓");
+
+      document.getElementById("syRec").value = "";
+      document.getElementById("syPhone").value = "";
+      document.getElementById("syWallet").value = "";
+      document.getElementById("syNetInput").value = "";
+      document.getElementById("syGrossInput").value = "";
+      clearSyriaQrImage();
+      recalcSyria("net");
+      showToast("تم إرسال طلب حوالة الشام كاش ✓");
     }
 
     function recalcWhish(source) {
