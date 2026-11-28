@@ -7,15 +7,6 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Saleh Services" />
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Saleh Services" />
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
   <title>Saleh Services | مؤسسة صالح سيرفس</title>
@@ -195,6 +186,7 @@
       font-size: 19px;
       flex-shrink: 0;
       overflow: hidden;
+      cursor: pointer;
     }
 
     .auth-tabs {
@@ -1185,6 +1177,18 @@
     </div>
   </div>
 
+  <div class="confirm-center-backdrop" id="secretOwnerModalBackdrop">
+    <div class="confirm-center-box" style="max-width:360px;text-align:right">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <strong style="font-size:14px;color:#f7cf5b">👑 دخول الحساب الرسمي (المالك)</strong>
+        <button type="button" class="btn-back" onclick="closeSecretOwnerModal()">✕</button>
+      </div>
+      <label for="secretLogoOwnerInput" style="margin-top:4px">رمز الدخول</label>
+      <input id="secretLogoOwnerInput" type="password" placeholder="" onkeydown="if(event.key==='Enter')verifySecretLogoOwner()" />
+      <button type="button" class="btn btn-gold" style="width:100%;margin-top:12px" onclick="verifySecretLogoOwner()">دخول ✓</button>
+    </div>
+  </div>
+
   <div class="notif-popover" id="notifPopover">
     <div style="display:flex;justify-content:space-between;align-items:center">
       <strong style="font-size:13px;color:#f7cf5b">🔔 الإشعارات والتنبيهات</strong>
@@ -1226,7 +1230,7 @@
 
     <section class="auth-gate" id="authGate">
       <div class="auth-brand-top">
-        <div class="brand-logo">
+        <div class="brand-logo" onclick="registerSecretLogoTap()" title="Saleh Services">
           <svg width="34" height="34" viewBox="0 0 160 150" fill="none">
             <path d="M80 12 L138 40 L138 88 L80 122 L22 88 L22 40 Z" stroke="#f7cf5b" stroke-width="12" fill="none" />
             <path d="M114 48 H54 V72 H88 L110 88 V100 H52" stroke="#f7cf5b" stroke-width="11" stroke-linecap="square" fill="none" />
@@ -1328,13 +1332,13 @@
       <header class="site-header">
         <div class="header-right">
           <button type="button" class="menu-trigger" onclick="openSideMenu()" title="القائمة">≡</button>
+          <div class="brand-logo" style="width:40px;height:40px" onclick="registerSecretLogoTap()" title="Saleh Services">
+            <svg width="28" height="28" viewBox="0 0 160 150" fill="none">
+              <path d="M80 12 L138 40 L138 88 L80 122 L22 88 L22 40 Z" stroke="#f7cf5b" stroke-width="12" fill="none" />
+              <path d="M114 48 H54 V72 H88 L110 88 V100 H52" stroke="#f7cf5b" stroke-width="11" stroke-linecap="square" fill="none" />
+            </svg>
+          </div>
           <button type="button" class="brand-btn" onclick="goHome()">
-            <div class="brand-logo" style="width:40px;height:40px">
-              <svg width="28" height="28" viewBox="0 0 160 150" fill="none">
-                <path d="M80 12 L138 40 L138 88 L80 122 L22 88 L22 40 Z" stroke="#f7cf5b" stroke-width="12" fill="none" />
-                <path d="M114 48 H54 V72 H88 L110 88 V100 H52" stroke="#f7cf5b" stroke-width="11" stroke-linecap="square" fill="none" />
-              </svg>
-            </div>
             <div>
               <h1>صالح سيرفس • Saleh Services</h1>
               <span>اتصالات • حوالات • خدمات رقمية</span>
@@ -1949,20 +1953,6 @@
       </label>
       <input id="profilePhotoInput" type="file" accept="image/*" style="display:none" onchange="updateProfilePhoto(event)" />
     </div>
-
-    <div class="menu-group-label">الإدارة الخاصة</div>
-    <div class="menu-group-box">
-      <button type="button" class="menu-row-btn" onclick="toggleMenuSubpanel('panel-owner-login')">
-        <span class="menu-row-left"><span class="menu-row-icon">👑</span> دخول الحساب الرسمي (المالك)</span>
-        <span>‹</span>
-      </button>
-    </div>
-    <div class="menu-subpanel" id="panel-owner-login">
-      <strong style="font-size:13px;color:#f7cf5b">تسجيل دخول صاحب المؤسسة</strong>
-      <label>رمز الدخول الخاص</label>
-      <input id="ownerSecretInput" type="password" placeholder="أدخل رمز المالك (saleh2026)" />
-      <button type="button" class="btn btn-gold" style="width:100%;margin-top:10px" onclick="verifyOwnerLogin()">دخول وتفعيل أقلام التعديل ✓</button>
-    </div>
   </aside>
 
   <aside class="credit-drawer" id="creditDrawer">
@@ -2029,6 +2019,55 @@
     window.addEventListener("scroll", () => {
       document.documentElement.style.setProperty("--scroll-y", `${window.scrollY}px`);
     }, { passive: true });
+
+    let secretLogoTapCount = 0;
+    let secretLogoTapTimer = null;
+
+    function registerSecretLogoTap() {
+      secretLogoTapCount++;
+      clearTimeout(secretLogoTapTimer);
+      if (secretLogoTapCount >= 5) {
+        secretLogoTapCount = 0;
+        openSecretOwnerModal();
+      } else {
+        secretLogoTapTimer = setTimeout(() => {
+          secretLogoTapCount = 0;
+        }, 2000);
+      }
+    }
+
+    function openSecretOwnerModal() {
+      const inp = document.getElementById("secretLogoOwnerInput");
+      if (inp) inp.value = "";
+      document.getElementById("secretOwnerModalBackdrop").classList.add("open");
+      setTimeout(() => { if (inp) inp.focus(); }, 60);
+    }
+
+    function closeSecretOwnerModal() {
+      document.getElementById("secretOwnerModalBackdrop").classList.remove("open");
+    }
+
+    function verifySecretLogoOwner() {
+      const inp = document.getElementById("secretLogoOwnerInput");
+      const code = (inp ? inp.value : "").trim();
+      if (code !== appState.ownerSecret) {
+        return showToast("رمز الدخول غير صحيح", true);
+      }
+      closeSecretOwnerModal();
+      const ownerUser = appState.users.find(u => u.serialId === "SS-10001") || appState.users[0];
+      if (ownerUser) {
+        appState.activeUserId = ownerUser.serialId;
+        persistSessionId(ownerUser.serialId);
+        document.body.classList.add("program-entered");
+      }
+      appState.isOwnerAuthenticated = true;
+      persistOwnerFlag(true);
+      applyOwnerSessionClass();
+      syncUserUI();
+      renderOwnerUsersList();
+      renderAllOrders();
+      showToast("تم تفعيل الحساب الرسمي ✓");
+    }
 
     (function setupPWA() {
       const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 150"><rect width="160" height="150" rx="34" fill="#0f172a"/><path d="M80 14 L136 42 L136 88 L80 122 L24 88 L24 42 Z" stroke="#f7cf5b" stroke-width="11" fill="none"/><path d="M114 48 H54 V72 H88 L110 88 V100 H52" stroke="#f7cf5b" stroke-width="10" stroke-linecap="square" fill="none"/></svg>`;
@@ -2805,19 +2844,6 @@
 
     function toggleNotifPopover() { document.getElementById("notifPopover").classList.toggle("open"); }
     function markNotifsRead() { appState.notifications.forEach(n => { n.unread = false; }); persistState(); renderNotifications(); }
-
-    function verifyOwnerLogin() {
-      const code = document.getElementById("ownerSecretInput").value.trim();
-      if (code !== appState.ownerSecret) return showToast("رمز الدخول غير صحيح", true);
-      appState.isOwnerAuthenticated = true;
-      persistOwnerFlag(true);
-      applyOwnerSessionClass();
-      document.getElementById("ownerSecretInput").value = "";
-      closeSideMenu();
-      renderOwnerUsersList();
-      renderAllOrders();
-      showToast("تم تفعيل الحساب الرسمي (يبقى مفعّلاً حتى خروج الإدارة) ✓");
-    }
 
     function logoutOwnerMode() {
       appState.isOwnerAuthenticated = false;
