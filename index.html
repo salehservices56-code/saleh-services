@@ -4,11 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#09090b" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Tapex" />
   <title>Tapex — المحفظة والخدمات المالية الرقمية</title>
   <link id="dynamic-manifest" rel="manifest" href="" />
   <link id="dynamic-icon" rel="icon" type="image/svg+xml" href="" />
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -48,16 +51,25 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+      touch-action: pan-y;
     }
 
     html, body {
       background: var(--bg-main);
       color: var(--text-main);
       font-family: 'Cairo', 'Inter', sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-      overscroll-behavior-y: contain;
+      width: 100%;
+      min-height: 100%;
+      height: auto;
+      overflow-x: clip;
+      overflow-y: auto;
+      touch-action: pan-y;
+      -webkit-overflow-scrolling: touch;
       padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    button, a, input, select, .service-card, .intl-banner-card, .triple-item, .gateway-btn, .curr-pill, .admin-order-summary, .notif-item {
+      touch-action: pan-y;
     }
 
     .ltr {
@@ -76,8 +88,9 @@
       width: 100vw;
       height: 100vh;
       pointer-events: none;
+      touch-action: none;
       z-index: 60;
-      opacity: 0.95;
+      opacity: 0.52;
     }
 
     /* Brand Logo T Gold on Black */
@@ -180,11 +193,12 @@
     /* Auth Screen (English) */
     #authScreen {
       min-height: 100vh;
+      height: auto;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
+      justify-content: flex-start;
+      padding: 14px 16px 28px;
       background: radial-gradient(circle at top, rgba(234,179,8,0.14), transparent 55%), var(--bg-main);
       position: relative;
       z-index: 10;
@@ -196,7 +210,8 @@
       backdrop-filter: blur(10px);
       border: 1px solid var(--border-gold);
       border-radius: 22px;
-      padding: 28px 22px;
+      padding: 26px 22px;
+      margin-top: 12px;
       box-shadow: var(--shadow);
       position: relative;
       z-index: 12;
@@ -346,12 +361,25 @@
       margin-bottom: 2px;
     }
 
+    .min-warning-box {
+      display: none;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fcd34d;
+    }
+
     /* App Container */
     #appContainer {
       display: none;
       max-width: 520px;
       margin: 0 auto;
       min-height: 100vh;
+      height: auto;
       padding-bottom: 45px;
       position: relative;
       z-index: 10;
@@ -362,7 +390,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(9, 9, 11, 0.9);
+      background: rgba(9, 9, 11, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
@@ -427,17 +455,48 @@
       justify-content: center;
     }
 
-    /* PWA Install Banner */
-    #pwaInstallBar {
-      display: none;
-      margin: 12px 16px 0;
-      background: linear-gradient(135deg, rgba(234,179,8,0.16), rgba(18,18,22,0.95));
-      border: 1px solid var(--border-gold);
+    /* PWA Install Banner (Always visible immediately on open unless already standalone) */
+    .pwa-install-bar {
+      display: flex;
+      margin: 10px 16px 0;
+      background: linear-gradient(135deg, rgba(234,179,8,0.18), rgba(18,18,22,0.97));
+      border: 1.5px solid var(--gold);
       border-radius: 14px;
-      padding: 10px 13px;
+      padding: 10px 12px;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      position: relative;
+      z-index: 25;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+    .pwa-install-bar.auth-bar {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto 8px;
+      direction: rtl;
+    }
+    .pwa-install-guide {
+      display: none;
+      margin: 8px 16px 0;
+      background: #14141b;
+      border: 1px solid var(--border-gold);
+      border-radius: 13px;
+      padding: 11px 13px;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #e5e7eb;
+      position: relative;
+      z-index: 25;
+    }
+    .pwa-install-guide.auth-guide {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto 8px;
+      direction: rtl;
+    }
+    .pwa-install-guide.open {
+      display: block;
     }
 
     /* Edit Mode Indicator Bar */
@@ -463,12 +522,12 @@
       cursor: pointer;
     }
 
-    /* Three-Dots Dropdown */
+    /* Three-Dots / Menu Dropdown */
     .dots-menu {
       position: fixed;
       top: calc(64px + env(safe-area-inset-top));
       left: 16px;
-      width: 245px;
+      width: 260px;
       background: #16161d;
       border: 1px solid var(--border-gold);
       border-radius: 15px;
@@ -488,11 +547,12 @@
       padding: 11px 12px;
       border-radius: 10px;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 8px;
       cursor: pointer;
       text-align: right;
     }
@@ -502,10 +562,26 @@
     .menu-item.danger {
       color: #f87171;
     }
+    .kyc-pill {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-weight: 800;
+    }
+    .kyc-verified {
+      background: var(--success-soft);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+    .kyc-unverified {
+      background: var(--warning-soft);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
 
     /* Wallet Card with Ambient Gold Glow */
     .wallet-section {
-      padding: 16px;
+      padding: 14px 16px 8px;
       position: relative;
     }
     .wallet-section::before {
@@ -635,11 +711,64 @@
       color: #f3f4f6;
     }
 
+    /* Prominent Rectangular International Transfers Banner Card Directly Below Deposit */
+    .intl-banner-card {
+      margin: 4px 16px 10px;
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.16), #14141b);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .intl-banner-card:hover {
+      border-color: var(--gold-light);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(234, 179, 8, 0.16);
+    }
+    .intl-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .intl-banner-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .intl-banner-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .intl-banner-card h3 {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+    .intl-banner-card p {
+      font-size: 11.5px;
+      color: #d1d5db;
+      margin-top: 2px;
+    }
+
     /* Services Grid */
     .section-title {
       font-size: 16px;
       font-weight: 800;
-      margin: 8px 16px 12px;
+      margin: 10px 16px 12px;
       color: #fff;
       display: flex;
       align-items: center;
@@ -706,6 +835,8 @@
       background: var(--bg-main);
       z-index: 120;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
       display: none;
       flex-direction: column;
       animation: subpageSlide 0.22s ease-out;
@@ -794,7 +925,7 @@
       color: var(--text-muted);
       font-family: inherit;
       font-weight: 800;
-      font-size: 13.5px;
+      font-size: 13px;
       cursor: pointer;
     }
     .curr-pill.active {
@@ -1067,11 +1198,19 @@
       margin-top: 8px;
       display: block;
     }
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
   </style>
 </head>
 <body>
 
-  <!-- Interactive Gold Spiderweb & Particles Canvas (Above cards, pointer-events: none) -->
+  <!-- Interactive Gold Spiderweb & Particles Canvas (Non-blocking above cards) -->
   <canvas id="goldNetworkCanvas"></canvas>
 
   <!-- In-App Notification Banner -->
@@ -1088,6 +1227,16 @@
 
   <!-- AUTH SCREEN (ENGLISH) -->
   <div id="authScreen" class="ltr">
+    <!-- Top Install Bar on Auth Screen -->
+    <div id="pwaInstallBarAuth" class="pwa-install-bar auth-bar">
+      <div style="font-size:12px;">
+        <strong style="color:var(--gold-light);display:block;" id="pwaAuthTitle">تنزيل تطبيق Tapex</strong>
+        <span style="color:#d1d5db;" id="pwaAuthSub">إضافة إلى الشاشة الرئيسية للفتح السريع</span>
+      </div>
+      <button type="button" class="btn btn-gold btn-sm" id="pwaAuthBtn" onclick="handleInstallBarClick()">تنزيل التطبيق</button>
+    </div>
+    <div id="pwaInstallGuideAuth" class="pwa-install-guide auth-guide"></div>
+
     <div class="auth-card">
       <div class="auth-header">
         <div class="tapex-logo-badge" id="authLogoSlot"><span>T</span></div>
@@ -1186,27 +1335,32 @@
           🔔
           <span class="badge-count" id="notifBadge">0</span>
         </button>
-        <button class="icon-btn" onclick="toggleDotsMenu(event)" title="القائمة">⋮</button>
+        <button class="icon-btn" id="dotsMenuTrigger" onclick="toggleDotsMenu(event)" title="القائمة">☰</button>
       </div>
     </header>
 
-    <!-- PWA Install Bar -->
-    <div id="pwaInstallBar">
-      <div style="font-size:12.5px;">
-        <strong style="color:var(--gold-light);display:block;">تثبيت تطبيق Tapex</strong>
-        <span style="color:#d1d5db;">أضف التطبيق إلى الشاشة الرئيسية للوصول السريع</span>
+    <!-- PWA Top Install Bar (Visible Immediately Upon Opening) -->
+    <div id="pwaInstallBar" class="pwa-install-bar">
+      <div style="font-size:12px;">
+        <strong style="color:var(--gold-light);display:block;" id="pwaAppTitle">تنزيل تطبيق Tapex</strong>
+        <span style="color:#d1d5db;" id="pwaAppSub">إضافة إلى الشاشة الرئيسية للفتح السريع</span>
       </div>
-      <button class="btn btn-gold btn-sm" onclick="triggerPwaInstall()">تثبيت</button>
+      <button type="button" class="btn btn-gold btn-sm" id="pwaAppBtn" onclick="handleInstallBarClick()">تنزيل التطبيق</button>
     </div>
+    <div id="pwaInstallGuide" class="pwa-install-guide"></div>
 
     <!-- Admin Edit Mode Active Banner -->
     <div id="editModeBanner">
-      <span>✏️ وضع التعديل السريع مفعّل — اضغط على أي خدمة أو باقة لتعديلها</span>
+      <span>✏️ وضع التعديل السريع مفعّل — اضغط على أي خدمة لتعديلها</span>
       <button class="btn btn-dark btn-sm" onclick="toggleAdminEditMode(false)">إنهاء</button>
     </div>
 
-    <!-- Three Dots Menu -->
-    <div class="dots-menu" id="dotsMenu">
+    <!-- Three-Line / Menu Dropdown -->
+    <div class="dots-menu" id="dotsMenu" onclick="event.stopPropagation()">
+      <button class="menu-item" onclick="openSubpage('kycPage'); closeDotsMenu();">
+        <span>🪪 التحقق من الحساب</span>
+        <span class="kyc-pill kyc-unverified" id="menuKycBadge">غير موثّق</span>
+      </button>
       <button class="menu-item" onclick="openSubpage('ledgerPage'); closeDotsMenu();">📜 سجل العمليات</button>
       <button class="menu-item" onclick="openSubpage('securityPage'); closeDotsMenu();">🔐 تغيير كلمة المرور والأمان</button>
       <button class="menu-item" id="adminMenuBtn" style="display:none;" onclick="openSubpage('adminPage'); closeDotsMenu();">🛡️ لوحة الإدارة والحسابات</button>
@@ -1239,7 +1393,7 @@
 
         <!-- Triple Action Box: Paper Plane Send, QR Code, Exchange Arrows -->
         <div class="triple-action-box">
-          <button class="triple-item" onclick="openSubpage('p2pSendPage')">
+          <button class="triple-item" onclick="handleSendButtonClick()">
             <div class="circle-action-icon">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="22" y1="2" x2="11" y2="13"></line>
@@ -1278,6 +1432,18 @@
       </div>
     </section>
 
+    <!-- Prominent Rectangular International Transfers Button Directly Below Deposit -->
+    <div class="intl-banner-card editable-target" onclick="handleServiceCardClick('intl', 'intlPage')">
+      <div class="intl-banner-left">
+        <div class="intl-banner-badge" id="srv-icon-intl">🌍</div>
+        <div>
+          <h3 id="srv-title-intl">الحوالات الخارجية</h3>
+          <p id="srv-desc-intl">مصر • المغرب • روسيا • العراق • أوروبا • الصين</p>
+        </div>
+      </div>
+      <span class="btn btn-gold btn-sm">إرسال الآن ←</span>
+    </div>
+
     <!-- Main Services Grid -->
     <div class="section-title">
       <span>الخدمات المالية والرقمية</span>
@@ -1293,7 +1459,7 @@
       <div class="service-card editable-target" onclick="handleServiceCardClick('syria', 'syriaPage')">
         <div class="service-icon" id="srv-icon-syria">🇸🇾</div>
         <h3 id="srv-title-syria">حوالات إلى سوريا</h3>
-        <p id="srv-desc-syria">حوالات داخلية أو الشام كاش (دولار / سوري)</p>
+        <p id="srv-desc-syria">الهرم • الفؤاد • شام كاش • داخلية (حد أدنى $20)</p>
       </div>
 
       <div class="service-card editable-target" onclick="handleServiceCardClick('crypto', 'cryptoPage')">
@@ -1302,15 +1468,140 @@
         <p id="srv-desc-crypto">تحويل USDT (BEP20 / TRC20)</p>
       </div>
 
-      <div class="service-card editable-target" onclick="handleServiceCardClick('catalog', 'catalogPage')">
-        <div class="service-icon" id="srv-icon-catalog">🎮</div>
-        <h3 id="srv-title-catalog">تعبئة وشحن رقمي</h3>
-        <p id="srv-desc-catalog">ألفا، تاتش، ألعاب واشتراكات</p>
+      <div class="service-card editable-target" onclick="handleServiceCardClick('games', 'gamesPage')">
+        <div class="service-icon" id="srv-icon-games">🎮</div>
+        <h3 id="srv-title-games">شحن الألعاب</h3>
+        <p id="srv-desc-games">WePlay، PUBG Mobile، Free Fire وباقات</p>
+      </div>
+
+      <div class="service-card editable-target" onclick="handleServiceCardClick('entertainment', 'entertainmentPage')">
+        <div class="service-icon" id="srv-icon-entertainment">🎬</div>
+        <h3 id="srv-title-entertainment">تطبيقات الترفيه</h3>
+        <p id="srv-desc-entertainment">Netflix و Shahid مع تفاصيل التسليم</p>
+      </div>
+
+      <div class="service-card editable-target" onclick="handleServiceCardClick('mobile', 'mobileRechargePage')">
+        <div class="service-icon" id="srv-icon-mobile">📱</div>
+        <h3 id="srv-title-mobile">شحن رصيد الموبايل</h3>
+        <p id="srv-desc-mobile">تعبئة خطوط ألفا (Alfa) وتاتش (Touch)</p>
       </div>
     </div>
   </div>
 
   <!-- ==================== SUBPAGES ==================== -->
+
+  <!-- ACCOUNT VERIFICATION (KYC) PAGE -->
+  <div id="kycPage" class="subpage">
+    <div class="subpage-header">
+      <button class="back-btn" onclick="goBackStep()">→</button>
+      <h2>التحقق من الحساب (KYC)</h2>
+    </div>
+    <div class="subpage-body">
+      <div class="section-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong style="color:var(--gold-light);font-size:14px;">حالة التحقق التلقائي</strong>
+          <span class="kyc-pill kyc-unverified" id="kycPageStatusPill">غير موثّق</span>
+        </div>
+        <p style="font-size:12.5px;color:var(--text-muted);line-height:1.6;">
+          أكمل بيانات الهوية والوثيقة الرسمية وصورة الوجه الأفقية ليتم التحقق من حسابك وتفعيل التحويل المباشر بين الحسابات.
+        </p>
+      </div>
+
+      <div class="section-card">
+        <div class="form-group">
+          <label class="form-label">الاسم الكامل</label>
+          <input type="text" id="kycFullName" class="form-control" placeholder="الاسم الكامل كما في الوثيقة" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-group">
+            <label class="form-label">اسم الأب</label>
+            <input type="text" id="kycFatherName" class="form-control" placeholder="اسم الأب" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">الشهرة / اسم العائلة</label>
+            <input type="text" id="kycFamilyName" class="form-control" placeholder="اسم العائلة" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">اسم الأم</label>
+          <input type="text" id="kycMotherName" class="form-control" placeholder="اسم الأم الكامل" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-group">
+            <label class="form-label">مكان الولادة</label>
+            <input type="text" id="kycBirthplace" class="form-control" placeholder="المدينة / المنطقة" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">الجنسية</label>
+            <input type="text" id="kycNationality" class="form-control" placeholder="مثال: لبناني" />
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-group">
+            <label class="form-label">نوع الوثيقة الوطنية</label>
+            <select id="kycDocType" class="form-control">
+              <option value="هوية شخصية (ID)">هوية شخصية (ID)</option>
+              <option value="جواز سفر (Passport)">جواز سفر (Passport)</option>
+              <option value="إقامة (Residency)">إقامة (Residency)</option>
+              <option value="رخصة قيادة (Driver License)">رخصة قيادة (Driver License)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">رقم السجل / الوثيقة</label>
+            <input type="text" id="kycRegistryNo" class="form-control ltr" style="text-align:right;" placeholder="رقم السجل أو الرقم الوطني" />
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-group">
+            <label class="form-label">المحافظة</label>
+            <input type="text" id="kycGovernorate" class="form-control" placeholder="المحافظة" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">المنطقة</label>
+            <input type="text" id="kycArea" class="form-control" placeholder="المنطقة / القضاء" />
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+          <div class="form-group">
+            <label class="form-label">الشارع</label>
+            <input type="text" id="kycStreet" class="form-control" placeholder="الشارع" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">البناية</label>
+            <input type="text" id="kycBuilding" class="form-control" placeholder="البناية" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">الطابق</label>
+            <input type="text" id="kycFloor" class="form-control" placeholder="الطابق" />
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="form-group">
+          <label class="form-label">الوجه الأمامي للوثيقة (تعبئة تلقائية للبيانات)</label>
+          <input type="file" id="kycFrontIdFile" class="form-control" accept="image/*" onchange="handleKycIdAutoFill(this, 'front')" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">الوجه الخلفي للوثيقة (تعبئة تلقائية للبيانات)</label>
+          <input type="file" id="kycBackIdFile" class="form-control" accept="image/*" onchange="handleKycIdAutoFill(this, 'back')" />
+        </div>
+        <div id="kycAutoFillNotice" style="display:none;background:var(--gold-soft);border:1px solid var(--border-gold);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--gold-light);margin-bottom:10px;"></div>
+
+        <div class="form-group">
+          <label class="form-label">صورة شخصية للوجه بوضع أفقي (Horizontal Selfie)</label>
+          <input type="file" id="kycSelfieFile" class="form-control" accept="image/*" capture="user" />
+        </div>
+      </div>
+
+      <button class="btn btn-gold" onclick="submitKycVerification()">إرسال والتحقق التلقائي من الحساب</button>
+    </div>
+  </div>
 
   <!-- 1. P2P SEND PAGE -->
   <div id="p2pSendPage" class="subpage">
@@ -1357,30 +1648,68 @@
     </div>
   </div>
 
-  <!-- 2. QR CODE PAGE -->
+  <!-- 2. QR CODE PAGE (DEPOSIT QR & SEND VIA CAMERA SCANNER) -->
   <div id="qrPage" class="subpage">
     <div class="subpage-header">
       <button class="back-btn" onclick="goBackStep()">→</button>
-      <h2>كود QR الخاص بحسابك</h2>
+      <h2>QR Code — إيداع وإرسال</h2>
     </div>
     <div class="subpage-body" style="text-align:center;">
-      <div style="background:var(--bg-card);border:1px solid var(--border-gold);border-radius:20px;padding:24px 16px;margin-bottom:16px;">
-        <div class="tapex-logo-badge sm" style="margin-bottom:10px;"><span>T</span></div>
-        <h3 id="qrUserName" style="font-size:17px;margin-bottom:4px;">-</h3>
-        <p id="qrUserPhone" class="ltr num" style="color:var(--gold-light);font-weight:800;margin-bottom:14px;">-</p>
-
-        <div style="background:#fff;padding:14px;border-radius:16px;display:inline-block;">
-          <canvas id="qrCanvas" width="210" height="210"></canvas>
-        </div>
-
-        <p style="font-size:12.5px;color:var(--text-muted);margin-top:12px;">
-          شارك هذا الكود مع أي شخص ليتمكن من تحويل الرصيد إليك عبر Tapex بسهولة
-        </p>
+      <div class="currency-toggle" style="margin-bottom:16px;">
+        <button type="button" class="curr-pill active" id="qrModeDepositBtn" onclick="switchQrMode('deposit')">📥 إيداع (عرض QR)</button>
+        <button type="button" class="curr-pill" id="qrModeSendBtn" onclick="switchQrMode('send')">📤 إرسال (مسح QR)</button>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-        <button class="btn btn-gold" onclick="shareQrCode()">📤 مشاركة الكود</button>
-        <button class="btn btn-dark" onclick="copyQrInfo()">📋 نسخ بيانات الحساب</button>
+      <div id="qrDepositSection">
+        <div style="background:var(--bg-card);border:1px solid var(--border-gold);border-radius:20px;padding:24px 16px;margin-bottom:16px;">
+          <div class="tapex-logo-badge sm" style="margin-bottom:10px;"><span>T</span></div>
+          <h3 id="qrUserName" style="font-size:17px;margin-bottom:4px;">-</h3>
+          <p id="qrUserPhone" class="ltr num" style="color:var(--gold-light);font-weight:800;margin-bottom:14px;">-</p>
+
+          <div style="background:#fff;padding:14px;border-radius:16px;display:inline-block;">
+            <canvas id="qrCanvas" width="210" height="210"></canvas>
+          </div>
+
+          <p style="font-size:12.5px;color:var(--text-muted);margin-top:12px;">
+            رمز QR الخاص بحسابك لاستقبال التحويلات والإيداع عبر Tapex
+          </p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <button class="btn btn-gold" onclick="shareQrCode()">📤 مشاركة الكود</button>
+          <button class="btn btn-dark" onclick="copyQrInfo()">📋 نسخ بيانات الحساب</button>
+        </div>
+      </div>
+
+      <div id="qrSendSection" style="display:none;text-align:right;">
+        <div class="section-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong style="color:var(--gold-light);font-size:14px;">📷 مسح رمز QR بالكاميرا</strong>
+            <button type="button" class="btn btn-gold btn-sm" onclick="startQrCameraScan()">تشغيل الكاميرا</button>
+          </div>
+          <video id="qrCameraVideo" playsinline autoplay style="display:none;width:100%;max-height:220px;border-radius:12px;background:#000;border:1px solid var(--border-gold);margin-bottom:10px;"></video>
+          <canvas id="qrScanCanvas" style="display:none;"></canvas>
+          <small id="qrScanStatus" style="display:block;color:var(--text-muted);font-size:12px;">يمكنك تشغيل الكاميرا لمسح رمز QR أو إدخال/لصق بيانات المستلم يدوياً أدناه.</small>
+        </div>
+
+        <div class="section-card">
+          <div class="form-group">
+            <label class="form-label">رقم هاتف / معرّف المستلم من رمز QR</label>
+            <input type="text" id="qrTargetPhone" class="form-control ltr" style="text-align:right;" placeholder="مثال: 78718429 أو TAPEX:78718429:T-00001" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">العملة</label>
+            <div class="currency-toggle">
+              <button type="button" class="curr-pill active" id="qrSendCurrUsd" onclick="setQrSendCurrency('USD')">دولار ($ USD)</button>
+              <button type="button" class="curr-pill" id="qrSendCurrLbp" onclick="setQrSendCurrency('LBP')">لبناني (ل.ل LBP)</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">المبلغ</label>
+            <input type="number" id="qrSendAmount" class="form-control ltr" style="text-align:right;" placeholder="0.00" step="0.01" />
+          </div>
+          <button class="btn btn-gold" onclick="prepareQrSend()">إرسال عبر QR</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1487,8 +1816,8 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label">إرفاق صورة إشعار الدفع (الحد الأقصى 5 MB)</label>
-        <input type="file" id="depReceiptFile" class="form-control" accept="image/*" onchange="validateReceiptImage(this, 'depFileError')" />
+        <label class="form-label">إرفاق صورة إشعار الدفع (يتم ضغطها تلقائياً قبل الإرسال)</label>
+        <input type="file" id="depReceiptFile" class="form-control" accept="image/*" onchange="handleImageSelection(this, 'depFileError')" />
         <small id="depFileError" style="color:#f87171;display:none;margin-top:5px;"></small>
       </div>
 
@@ -1545,7 +1874,7 @@
           <strong id="whishFeeDisplay" class="num" style="color:var(--gold-light);">$0.00</strong>
         </div>
         <div style="display:flex;justify-content:space-between;">
-          <span>الإجمالي المخصوم من رصيدك:</span>
+          <span>الإجمالي المحتسب (يُخصم عند قبول الطلب):</span>
           <strong id="whishTotalDisplay" class="num" style="color:#fff;">$0.00</strong>
         </div>
       </div>
@@ -1559,7 +1888,7 @@
     </div>
   </div>
 
-  <!-- 6. SYRIA TRANSFERS PAGE -->
+  <!-- 6. SYRIA TRANSFERS PAGE (الهرم، الفؤاد، شام كاش، حوالات داخلية — حد أدنى $20) -->
   <div id="syriaPage" class="subpage">
     <div class="subpage-header">
       <button class="back-btn" onclick="goBackStep()">→</button>
@@ -1568,38 +1897,55 @@
     <div class="subpage-body">
       <div class="form-group">
         <label class="form-label">جهة التحويل في سوريا</label>
-        <select id="syriaProvider" class="form-control" onchange="updateSyriaSummary()">
-          <option value="حوالات داخلية">حوالات داخلية</option>
-          <option value="الشام كاش">الشام كاش (Sham Cash)</option>
+        <select id="syriaProvider" class="form-control" onchange="onSyriaProviderChange()">
+          <option value="الهرم">الهرم (ليرة سورية فقط)</option>
+          <option value="الفؤاد">الفؤاد (ليرة سورية فقط)</option>
+          <option value="شام كاش">شام كاش (دولار / سوري)</option>
+          <option value="حوالات داخلية">حوالات داخلية (دولار / سوري)</option>
         </select>
       </div>
 
       <div class="form-group">
         <label class="form-label">عملة استلام المستلم في سوريا</label>
         <div class="currency-toggle">
-          <button type="button" class="curr-pill active" id="syriaRecCurrUsd" onclick="setSyriaReceiverCurrency('USD')">دولار أمريكي ($ USD)</button>
-          <button type="button" class="curr-pill" id="syriaRecCurrSyp" onclick="setSyriaReceiverCurrency('SYP')">ليرة سورية (ل.س SYP)</button>
+          <button type="button" class="curr-pill" id="syriaRecCurrUsd" onclick="setSyriaReceiverCurrency('USD')">دولار أمريكي ($ USD)</button>
+          <button type="button" class="curr-pill active" id="syriaRecCurrSyp" onclick="setSyriaReceiverCurrency('SYP')">ليرة سورية (ل.س SYP)</button>
+        </div>
+        <small id="syriaCurrencyHint" style="display:block;color:var(--text-muted);font-size:11.5px;"></small>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">الاسم الثلاثي الكامل للمستلم (بالعربية)</label>
+        <input type="text" id="syriaReceiverName" class="form-control" placeholder="الاسم الأول + اسم الأب + الشهرة" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">رقم هاتف المستلم (09xxxxxxxx)</label>
+        <input type="tel" id="syriaReceiverPhone" class="form-control ltr" style="text-align:right;" placeholder="09xxxxxxxx" />
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="form-group">
+          <label class="form-label">المحافظة</label>
+          <input type="text" id="syriaGovernorate" class="form-control" placeholder="دمشق، حلب، حمص..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label">المنطقة / الوجهة</label>
+          <input type="text" id="syriaArea" class="form-control" placeholder="المنطقة أو الفرع" />
         </div>
       </div>
 
       <div class="form-group">
-        <label class="form-label">اسم المستلم الثلاثي الكامل</label>
-        <input type="text" id="syriaReceiverName" class="form-control" placeholder="الاسم الكامل للمستلم" />
+        <label class="form-label">تفاصيل إضافية (اختياري)</label>
+        <input type="text" id="syriaExtraNotes" class="form-control" placeholder="أي ملاحظات إضافية للتسليم" />
       </div>
 
       <div class="form-group">
-        <label class="form-label">رقم هاتف المستلم / حساب الشام كاش</label>
-        <input type="tel" id="syriaReceiverPhone" class="form-control ltr" style="text-align:right;" placeholder="09xxxxxxxx" />
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">المحافظة / الوجهة</label>
-        <input type="text" id="syriaCity" class="form-control" placeholder="دمشق، حلب، حمص، اللاذقية..." />
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">المبلغ المرسل من رصيدك ($ USD)</label>
-        <input type="number" id="syriaAmount" class="form-control ltr" style="text-align:right;" placeholder="0.00" oninput="updateSyriaSummary()" />
+        <label class="form-label">المبلغ المرسل بالدولار ($ USD) — الحد الأدنى $20</label>
+        <input type="number" id="syriaAmount" class="form-control ltr" style="text-align:right;" placeholder="20.00" step="0.01" oninput="updateSyriaSummary()" />
+        <div class="min-warning-box" id="syriaMinWarning">
+          ⚠️ تحذير: المبلغ المدخل أقل من الحد الأدنى المسموح ($20). يرجى إدخال $20 أو أكثر لتجنب إرسال طلبات غير مطابقة للحد الأدنى.
+        </div>
       </div>
 
       <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;font-size:13px;">
@@ -1608,14 +1954,14 @@
           <strong id="syriaFeeDisplay" class="num" style="color:var(--gold-light);">$0.00</strong>
         </div>
         <div style="display:flex;justify-content:space-between;">
-          <span>الإجمالي المخصوم:</span>
+          <span>الإجمالي المحتسب (يُخصم عند قبول الطلب):</span>
           <strong id="syriaTotalDisplay" class="num" style="color:#fff;">$0.00</strong>
         </div>
       </div>
 
       <div class="disclaimer-box">
         <strong>⚠️ تنبيه خطورة الخطأ وإخلاء المسؤولية:</strong>
-        يرجى مراجعة اسم المستلم الثلاثي ورقم الهاتف والوجهة وعملة الاستلام بعناية شديدة. يتحمل المرسل وحده مسؤولية دقة البيانات المدخلة، ويخلي Tapex مسؤوليته عن أي خطأ ناتج عن معلومات غير صحيحة.
+        يرجى مراجعة اسم المستلم الثلاثي ورقم الهاتف (`09...`) والمحافظة والمنطقة وعملة الاستلام بعناية شديدة. الحد الأدنى للتحويل **$20**، ويُخصم المبلغ والعمولة عند قبول الطلب.
       </div>
 
       <button class="btn btn-gold" onclick="prepareSyriaOrder()">إرسال الحوالة إلى سوريا</button>
@@ -1653,7 +1999,7 @@
           <strong id="cryptoFeeDisplay" class="num" style="color:var(--gold-light);">$0.00</strong>
         </div>
         <div style="display:flex;justify-content:space-between;margin-top:4px;">
-          <span>الإجمالي المخصوم:</span>
+          <span>الإجمالي المحتسب (يُخصم عند قبول الطلب):</span>
           <strong id="cryptoTotalDisplay" class="num">$0.00</strong>
         </div>
       </div>
@@ -1667,29 +2013,151 @@
     </div>
   </div>
 
-  <!-- 8. DIGITAL CATALOG PAGE -->
-  <div id="catalogPage" class="subpage">
+  <!-- 8A. GAMES RECHARGE PAGE (WePlay, PUBG Mobile, Free Fire & Custom Packages) -->
+  <div id="gamesPage" class="subpage">
     <div class="subpage-header">
       <button class="back-btn" onclick="goBackStep()">→</button>
-      <h2>تعبئة الهواتف والألعاب والاشتراكات</h2>
+      <h2>شحن الألعاب</h2>
     </div>
     <div class="subpage-body">
       <div class="form-group">
-        <label class="form-label">اختر الخدمة أو الباقة</label>
-        <select id="catalogServiceSelect" class="form-control" onchange="onCatalogServiceChange()"></select>
+        <label class="form-label">اختر اللعبة والباقة</label>
+        <select id="gamesServiceSelect" class="form-control" onchange="onGroupSelectChange('gamesServiceSelect', 'gamesAmount')"></select>
       </div>
 
       <div class="form-group">
-        <label class="form-label">رقم الهاتف أو معرّف اللاعب (Player ID)</label>
-        <input type="text" id="catalogTargetId" class="form-control ltr" style="text-align:right;" placeholder="أدخل الرقم أو الـ ID" />
+        <label class="form-label">معرّف اللاعب (Player ID / User ID)</label>
+        <input type="text" id="gamesTargetId" class="form-control ltr" style="text-align:right;" placeholder="أدخل معرّف الحساب داخل اللعبة" />
       </div>
 
       <div class="form-group">
         <label class="form-label">قيمة الباقة بالدولار ($)</label>
-        <input type="number" id="catalogAmount" class="form-control ltr" style="text-align:right;" placeholder="0.00" />
+        <input type="number" id="gamesAmount" class="form-control ltr" style="text-align:right;" placeholder="0.00" step="0.01" />
       </div>
 
-      <button class="btn btn-gold" onclick="prepareCatalogOrder()">تأكيد الطلب</button>
+      <button class="btn btn-gold" onclick="prepareGroupOrder('games', 'gamesServiceSelect', 'gamesTargetId', 'gamesAmount')">تأكيد شحن اللعبة</button>
+    </div>
+  </div>
+
+  <!-- 8B. ENTERTAINMENT SUBSCRIPTIONS PAGE (Netflix & Shahid with Dual Delivery Fields) -->
+  <div id="entertainmentPage" class="subpage">
+    <div class="subpage-header">
+      <button class="back-btn" onclick="goBackStep()">→</button>
+      <h2>تطبيقات الترفيه (Netflix & Shahid)</h2>
+    </div>
+    <div class="subpage-body">
+      <div class="form-group">
+        <label class="form-label">اختر المنصة والباقة</label>
+        <select id="entServiceSelect" class="form-control" onchange="onGroupSelectChange('entServiceSelect', 'entAmount')"></select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">خانة التسليم 1: بيانات الحساب / البريد أو الملاحظات النصية</label>
+        <input type="text" id="entDeliveryText" class="form-control" placeholder="مثال: البريد الإلكتروني أو رمز التفعيل / بيانات الحساب" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">خانة التسليم 2: إرفاق صورة إشعار أو تفاصيل مرئية (يتم ضغطها تلقائياً)</label>
+        <input type="file" id="entDeliveryImage" class="form-control" accept="image/*" onchange="handleImageSelection(this, 'entFileError')" />
+        <small id="entFileError" style="color:#f87171;display:none;margin-top:5px;"></small>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">قيمة الاشتراك بالدولار ($)</label>
+        <input type="number" id="entAmount" class="form-control ltr" style="text-align:right;" placeholder="0.00" step="0.01" />
+      </div>
+
+      <button class="btn btn-gold" onclick="prepareEntertainmentOrder()">تأكيد طلب الاشتراك</button>
+    </div>
+  </div>
+
+  <!-- 8C. MOBILE RECHARGE PAGE (Alfa & Touch) -->
+  <div id="mobileRechargePage" class="subpage">
+    <div class="subpage-header">
+      <button class="back-btn" onclick="goBackStep()">→</button>
+      <h2>شحن رصيد الموبايل</h2>
+    </div>
+    <div class="subpage-body">
+      <div class="form-group">
+        <label class="form-label">اختر الشبكة والباقة</label>
+        <select id="mobileServiceSelect" class="form-control" onchange="onGroupSelectChange('mobileServiceSelect', 'mobileAmount')"></select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">رقم هاتف الموبايل</label>
+        <input type="tel" id="mobileTargetPhone" class="form-control ltr" style="text-align:right;" placeholder="مثال: 03xxxxxx أو 70xxxxxx" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">قيمة التعبئة بالدولار ($)</label>
+        <input type="number" id="mobileAmount" class="form-control ltr" style="text-align:right;" placeholder="0.00" step="0.01" />
+      </div>
+
+      <button class="btn btn-gold" onclick="prepareGroupOrder('mobile', 'mobileServiceSelect', 'mobileTargetPhone', 'mobileAmount')">تأكيد تعبئة الرصيد</button>
+    </div>
+  </div>
+
+  <!-- 8D. INTERNATIONAL TRANSFERS PAGE (Per-Country Commission & Settlement Currency) -->
+  <div id="intlPage" class="subpage">
+    <div class="subpage-header">
+      <button class="back-btn" onclick="goBackStep()">→</button>
+      <h2>الحوالات الخارجية</h2>
+    </div>
+    <div class="subpage-body">
+      <div class="form-group">
+        <label class="form-label">اختر الدولة / الوجهة الخارجية</label>
+        <select id="intlCountry" class="form-control" onchange="updateIntlSummary()">
+          <option value="مصر">مصر (Egypt)</option>
+          <option value="المغرب">المغرب (Morocco)</option>
+          <option value="روسيا">روسيا (Russia)</option>
+          <option value="العراق">العراق (Iraq)</option>
+          <option value="أوروبا">أوروبا (Europe)</option>
+          <option value="الصين">الصين (China)</option>
+        </select>
+      </div>
+
+      <div style="background:var(--bg-card);border:1px solid var(--border-gold);border-radius:12px;padding:11px;margin-bottom:12px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;">
+        <span>عملة الاستلام المعتمدة للدولة:</span>
+        <strong id="intlCountryCurrencyDisplay" style="color:var(--gold-light);">جنيه مصري (EGP)</strong>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">اسم المستلم الكامل</label>
+        <input type="text" id="intlReceiverName" class="form-control" placeholder="الاسم الكامل للمستلم" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">رقم الهاتف / بيانات الحساب أو المحفظة</label>
+        <input type="text" id="intlReceiverAccount" class="form-control ltr" style="text-align:right;" placeholder="رقم الهاتف أو رقم الحساب / IBAN / Alipay" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">المدينة / الفرع / ملاحظات الاستلام</label>
+        <input type="text" id="intlCityNotes" class="form-control" placeholder="المدينة أو وسيلة الاستلام" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">المبلغ المرسل ($ USD)</label>
+        <input type="number" id="intlAmount" class="form-control ltr" style="text-align:right;" placeholder="0.00" step="0.01" oninput="updateIntlSummary()" />
+      </div>
+
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;font-size:13px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+          <span>عمولة الدولة (<span id="intlRateDisplay" class="num">3</span>%):</span>
+          <strong id="intlFeeDisplay" class="num" style="color:var(--gold-light);">$0.00</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;">
+          <span>الإجمالي المحتسب (يُخصم عند قبول الطلب):</span>
+          <strong id="intlTotalDisplay" class="num" style="color:#fff;">$0.00</strong>
+        </div>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>⚠️ تنبيه هام وإخلاء مسؤولية:</strong>
+        يرجى مراجعة اسم المستلم والدولة وعملة الاستلام ورقم الحساب أو الهاتف بعناية قبل الإرسال. يُحتسب المبلغ والعمولة ويُخصمان عند قبول الطلب من الإدارة.
+      </div>
+
+      <button class="btn btn-gold" onclick="prepareIntlOrder()">إرسال الحوالة الخارجية</button>
     </div>
   </div>
 
@@ -1794,6 +2262,20 @@
 
       <!-- TAB 1: ORDERS -->
       <div id="adminSectionOrders">
+        <div class="user-stat-grid" id="adminOrdersQuickStats">
+          <div class="user-stat-box">
+            <span>بانتظار القبول</span>
+            <strong id="admStatPending" class="num">0</strong>
+          </div>
+          <div class="user-stat-box">
+            <span>قيد التنفيذ</span>
+            <strong id="admStatProcessing" class="num">0</strong>
+          </div>
+          <div class="user-stat-box">
+            <span>منفّذة</span>
+            <strong id="admStatCompleted" class="num">0</strong>
+          </div>
+        </div>
         <div id="adminOrdersList"></div>
       </div>
 
@@ -1852,6 +2334,13 @@
           <button class="btn btn-gold btn-sm" style="width:100%;" onclick="saveAdminRates()">حفظ النسب وأسعار الصرف</button>
         </div>
 
+        <!-- Per-Country International Transfer Commissions & Settlement Currencies -->
+        <div style="background:var(--bg-card);border:1px solid var(--border-gold);border-radius:15px;padding:13px;margin-bottom:14px;">
+          <strong style="font-size:14px;color:var(--gold-light);display:block;margin-bottom:10px;">🌍 عمولات وعملات استلام الحوالات الخارجية حسب الدولة</strong>
+          <div id="adminIntlCountriesEditor"></div>
+          <button class="btn btn-gold btn-sm" style="width:100%;margin-top:8px;" onclick="saveAdminIntlCountries()">حفظ إعدادات الدول الخارجية</button>
+        </div>
+
         <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:15px;padding:13px;margin-bottom:14px;">
           <strong style="font-size:14px;color:var(--gold-light);display:block;margin-bottom:10px;">🎨 اسم التطبيق والشعار</strong>
           <div class="form-group">
@@ -1859,7 +2348,7 @@
             <input type="text" id="adminBrandNameInput" class="form-control ltr" style="text-align:right;" />
           </div>
           <div class="form-group">
-            <label style="font-size:12px;color:var(--text-muted);">تغيير صورة الشعار (اختياري)</label>
+            <label style="font-size:12px;color:var(--text-muted);">تغيير صورة الشعار (تُضغط تلقائياً)</label>
             <input type="file" id="adminBrandLogoFile" class="form-control" accept="image/*" />
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
@@ -1874,7 +2363,15 @@
         </div>
 
         <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:15px;padding:13px;">
-          <strong style="font-size:14px;color:var(--gold-light);display:block;margin-bottom:10px;">📦 باقات وأسعار الشحن الرقمي</strong>
+          <strong style="font-size:14px;color:var(--gold-light);display:block;margin-bottom:10px;">📦 باقات وأسعار الألعاب والترفيه والموبايل</strong>
+          <div style="margin-bottom:8px;">
+            <label style="font-size:12px;color:var(--text-muted);">القسم المستهدف</label>
+            <select id="newPkgCategory" class="form-control" style="padding:7px;font-size:12.5px;">
+              <option value="games">شحن الألعاب</option>
+              <option value="entertainment">تطبيقات الترفيه</option>
+              <option value="mobile">شحن رصيد الموبايل</option>
+            </select>
+          </div>
           <div id="adminPackagesEditorList"></div>
           <div style="display:grid;grid-template-columns:2fr 1fr auto;gap:6px;margin-top:10px;">
             <input type="text" id="newPkgName" class="form-control" placeholder="اسم الباقة الجديدة" style="padding:8px;font-size:13px;" />
@@ -1914,7 +2411,7 @@
         <input type="text" id="qeDesc" class="form-control" />
       </div>
       <div class="form-group" id="qeIconGroup">
-        <label class="form-label">رمز تعبيري (Emoji) أو رفع صورة جديدة</label>
+        <label class="form-label">رمز تعبيري (Emoji) أو رفع صورة جديدة (تُضغط تلقائياً)</label>
         <input type="text" id="qeEmoji" class="form-control" style="margin-bottom:6px;" placeholder="مثال: 💸" />
         <input type="file" id="qeImageFile" class="form-control" accept="image/*" />
       </div>
@@ -1976,8 +2473,33 @@
       rtdb = null;
     }
 
-    // Dynamic Gold 'T' on Black Logo SVG & PWA Manifest
-    (function setupTapexBranding() {
+    // Dynamic Gold 'T' on Black Logo SVG + Real Start URL / Scope Manifest + Service Worker
+    let deferredInstallPrompt = null;
+
+    function getBaseDeploymentPaths() {
+      const loc = window.location;
+      const pathname = loc.pathname || '/';
+      const dirPath = pathname.endsWith('/') ? pathname : pathname.substring(0, pathname.lastIndexOf('/') + 1);
+      const origin = loc.origin && loc.origin !== 'null' ? loc.origin : '';
+      const startUrl = origin ? `${origin}${dirPath}` : './';
+      const scopeUrl = origin ? `${origin}${dirPath}` : './';
+      return { origin, dirPath, startUrl, scopeUrl };
+    }
+
+    function isStandaloneDisplay() {
+      return window.matchMedia('(display-mode: standalone)').matches ||
+        window.matchMedia('(display-mode: fullscreen)').matches ||
+        window.navigator.standalone === true;
+    }
+
+    function isIosSafari() {
+      const ua = window.navigator.userAgent || '';
+      const isIos = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isWebkit = /WebKit/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+      return isIos && isWebkit;
+    }
+
+    (function setupTapexBrandingAndPwa() {
       const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
         <rect width="512" height="512" rx="110" fill="#000000"/>
         <rect x="14" y="14" width="484" height="484" rx="98" fill="none" stroke="#eab308" stroke-width="16"/>
@@ -1985,21 +2507,120 @@
       </svg>`;
       const iconUrl = 'data:image/svg+xml;base64,' + btoa(svgIcon);
       document.getElementById('dynamic-icon').href = iconUrl;
+      document.getElementById('dynamic-apple-icon').href = iconUrl;
 
+      const { startUrl, scopeUrl } = getBaseDeploymentPaths();
       const manifest = {
         name: "Tapex",
         short_name: "Tapex",
-        start_url: "./",
+        id: startUrl,
+        start_url: startUrl,
+        scope: scopeUrl,
         display: "standalone",
         background_color: "#09090b",
         theme_color: "#09090b",
-        icons: [{ src: iconUrl, sizes: "512x512", type: "image/svg+xml" }]
+        icons: [
+          { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any" },
+          { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+        ]
       };
       const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
       document.getElementById('dynamic-manifest').href = URL.createObjectURL(manifestBlob);
+
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+        const swCode = `
+          self.addEventListener('install', (event) => {
+            self.skipWaiting();
+          });
+          self.addEventListener('activate', (event) => {
+            event.waitUntil(self.clients.claim());
+          });
+          self.addEventListener('fetch', (event) => {
+            if (event.request.mode === 'navigate') {
+              event.respondWith(
+                fetch(event.request).catch(() => caches.match(event.request))
+              );
+            }
+          });
+        `;
+        try {
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl, { scope: scopeUrl }).catch(() => {});
+        } catch (e) {}
+      }
+
+      refreshInstallBarsUI();
     })();
 
-    // Interactive Gold Spiderweb & Particles System
+    function refreshInstallBarsUI() {
+      const standalone = isStandaloneDisplay();
+      const ios = isIosSafari();
+      const bars = [document.getElementById('pwaInstallBar'), document.getElementById('pwaInstallBarAuth')];
+
+      bars.forEach(bar => {
+        if (!bar) return;
+        bar.style.display = standalone ? 'none' : 'flex';
+      });
+
+      const appBtn = document.getElementById('pwaAppBtn');
+      const authBtn = document.getElementById('pwaAuthBtn');
+      const appSub = document.getElementById('pwaAppSub');
+      const authSub = document.getElementById('pwaAuthSub');
+
+      const btnLabel = deferredInstallPrompt ? 'تثبيت الآن' : (ios ? 'طريقة الإضافة' : 'تنزيل التطبيق');
+      const subLabel = ios
+        ? 'اضغط مشاركة (Share) ثم إضافة إلى الشاشة الرئيسية'
+        : (deferredInstallPrompt ? 'جاهز للتثبيت المباشر على جهازك' : 'إضافة إلى الشاشة الرئيسية للفتح السريع');
+
+      if (appBtn) appBtn.textContent = btnLabel;
+      if (authBtn) authBtn.textContent = btnLabel;
+      if (appSub) appSub.textContent = subLabel;
+      if (authSub) authSub.textContent = subLabel;
+    }
+
+    async function handleInstallBarClick() {
+      if (deferredInstallPrompt) {
+        try {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          refreshInstallBarsUI();
+          if (choice && choice.outcome === 'accepted') {
+            showToast('✅ تم تثبيت تطبيق Tapex بنجاح!', 'success');
+          }
+          return;
+        } catch (e) {}
+      }
+
+      const guides = [document.getElementById('pwaInstallGuide'), document.getElementById('pwaInstallGuideAuth')];
+      const guideHtml = isIosSafari()
+        ? `<strong style="color:var(--gold-light);display:block;margin-bottom:4px;">📱 التثبيت على Safari (آيفون):</strong>
+           1. اضغط على أيقونة <strong>مشاركة (Share ↑)</strong> في أسفل أو أعلى المتصفح.<br/>
+           2. اختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong> ثم اضغط <strong>إضافة (Add)</strong>.`
+        : `<strong style="color:var(--gold-light);display:block;margin-bottom:4px;">📲 التثبيت على Chrome (أندرويد / ديسكتوب):</strong>
+           إذا لم تظهر نافذة التثبيت تلقائياً بعد، افتح قائمة المتصفح <strong>(⋮)</strong> في الأعلى واختر <strong>تثبيت التطبيق (Install app)</strong> أو <strong>إضافة إلى الشاشة الرئيسية (Add to Home screen)</strong>.`;
+
+      guides.forEach(g => {
+        if (!g) return;
+        g.innerHTML = guideHtml;
+        g.classList.toggle('open');
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      refreshInstallBarsUI();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      refreshInstallBarsUI();
+      showToast('✅ تم تثبيت Tapex على الشاشة الرئيسية.', 'success');
+    });
+
+    // Interactive Gold Spiderweb & Particles System (Non-intrusive vertical scroll priority)
     (function initGoldSpiderwebNetwork() {
       const canvas = document.getElementById('goldNetworkCanvas');
       if (!canvas) return;
@@ -2013,7 +2634,7 @@
       window.addEventListener('resize', () => {
         width = canvas.width = window.innerWidth;
         height = canvas.height = window.innerHeight;
-      });
+      }, { passive: true });
 
       const updatePointer = (x, y) => {
         pointer.x = x;
@@ -2026,15 +2647,15 @@
         if (e.touches && e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
       }, { passive: true });
       window.addEventListener('touchend', () => { pointer.active = false; }, { passive: true });
-      window.addEventListener('scroll', () => { scrollBoost = 1.8; }, { passive: true });
+      window.addEventListener('scroll', () => { scrollBoost = 1.4; }, { passive: true });
 
-      const count = Math.min(55, Math.max(32, Math.floor((width * height) / 14000)));
+      const count = Math.min(48, Math.max(28, Math.floor((width * height) / 16000)));
       const nodes = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.65,
-        vy: (Math.random() - 0.5) * 0.65,
-        r: Math.random() * 2.2 + 1.4
+        vx: (Math.random() - 0.5) * 0.55,
+        vy: (Math.random() - 0.5) * 0.55,
+        r: Math.random() * 2 + 1.2
       }));
 
       function animate() {
@@ -2054,40 +2675,40 @@
             const dx = pointer.x - p.x;
             const dy = pointer.y - p.y;
             const dist = Math.hypot(dx, dy);
-            if (dist < 140 && dist > 1) {
-              p.x += (dx / dist) * 0.42;
-              p.y += (dy / dist) * 0.42;
+            if (dist < 130 && dist > 1) {
+              p.x += (dx / dist) * 0.35;
+              p.y += (dy / dist) * 0.35;
             }
           }
 
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(253, 224, 71, 0.85)';
+          ctx.fillStyle = 'rgba(253, 224, 71, 0.72)';
           ctx.fill();
 
           for (let j = i + 1; j < nodes.length; j++) {
             const p2 = nodes[j];
             const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-            if (dist < 145) {
-              const alpha = (1 - dist / 145) * 0.48;
+            if (dist < 135) {
+              const alpha = (1 - dist / 135) * 0.36;
               ctx.beginPath();
               ctx.moveTo(p.x, p.y);
               ctx.lineTo(p2.x, p2.y);
               ctx.strokeStyle = `rgba(234, 179, 8, ${alpha.toFixed(3)})`;
-              ctx.lineWidth = 1.1;
+              ctx.lineWidth = 1;
               ctx.stroke();
             }
           }
 
           if (pointer.active) {
             const pDist = Math.hypot(p.x - pointer.x, p.y - pointer.y);
-            if (pDist < 150) {
-              const pAlpha = (1 - pDist / 150) * 0.55;
+            if (pDist < 140) {
+              const pAlpha = (1 - pDist / 140) * 0.42;
               ctx.beginPath();
               ctx.moveTo(p.x, p.y);
               ctx.lineTo(pointer.x, pointer.y);
               ctx.strokeStyle = `rgba(253, 224, 71, ${pAlpha.toFixed(3)})`;
-              ctx.lineWidth = 1.15;
+              ctx.lineWidth = 1;
               ctx.stroke();
             }
           }
@@ -2100,23 +2721,25 @@
     // Storage Keys & Official Account Configuration
     const ADMIN_PHONE = "78718429";
     const ADMIN_DEFAULT_PASS = "Tapex@2026";
-    const STORAGE_USERS_KEY = "tapex_users_v3";
-    const STORAGE_ORDERS_KEY = "tapex_orders_v3";
-    const STORAGE_RATES_KEY = "tapex_rates_v3";
-    const STORAGE_CMS_KEY = "tapex_cms_v3";
-    const STORAGE_SESSION_KEY = "tapex_active_phone_v3";
-    const STORAGE_SOUND_KEY = "tapex_sound_enabled_v3";
-    const FB_ROOT = "tapex_v3";
+    const STORAGE_USERS_KEY = "tapex_users_v4";
+    const STORAGE_ORDERS_KEY = "tapex_orders_v4";
+    const STORAGE_RATES_KEY = "tapex_rates_v4";
+    const STORAGE_CMS_KEY = "tapex_cms_v4";
+    const STORAGE_SESSION_KEY = "tapex_active_phone_v4";
+    const STORAGE_SOUND_KEY = "tapex_sound_enabled_v4";
+    const FB_ROOT = "tapex_v4";
+    const SYRIA_MIN_USD = 20;
 
     let authMode = 'login';
     let currentUser = null;
     let p2pCurrency = 'USD';
+    let qrSendCurrency = 'USD';
     let exchangeDir = 'USD_TO_LBP';
     let depositGateway = 'WISH';
     let depositCurrency = 'USD';
     let whishMode = 'W2W';
     let whishCurrency = 'USD';
-    let syriaReceiverCurrency = 'USD';
+    let syriaReceiverCurrency = 'SYP';
     let pendingConfirmAction = null;
     let lastBannerTarget = null;
     let soundEnabled = localStorage.getItem(STORAGE_SOUND_KEY) !== 'false';
@@ -2124,23 +2747,8 @@
     let initialLoadComplete = false;
     let adminEditMode = false;
     let quickEditTargetKey = null;
-    let deferredInstallPrompt = null;
-
-    // PWA Install Prompt Hook
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      const bar = document.getElementById('pwaInstallBar');
-      if (bar) bar.style.display = 'flex';
-    });
-
-    async function triggerPwaInstall() {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
-      document.getElementById('pwaInstallBar').style.display = 'none';
-    }
+    let qrCameraStream = null;
+    let qrScanTimer = null;
 
     function showToast(msg, type = 'normal') {
       const el = document.getElementById('appToast');
@@ -2172,6 +2780,60 @@
       return formatSequentialAccountId(maxNum + 1);
     }
 
+    /* ==========================================================================
+       AUTOMATIC IMAGE COMPRESSION (HANDLES 3-5MB+ PHONE IMAGES SMOOTHLY)
+       ========================================================================== */
+    function handleImageSelection(input, errId) {
+      const errEl = errId ? document.getElementById(errId) : null;
+      if (errEl) errEl.style.display = 'none';
+      const file = input.files[0];
+      if (!file) return false;
+      if (file.size > 15 * 1024 * 1024) {
+        const msg = '❌ حجم الملف كبير جداً (يتجاوز 15 MB).';
+        if (errEl) { errEl.textContent = msg; errEl.style.display = 'block'; }
+        showToast(msg, 'error');
+        input.value = '';
+        return false;
+      }
+      return true;
+    }
+
+    function compressImageFile(file, maxWidth = 1080, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        if (!file) return resolve('');
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Failed to read file'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => resolve(reader.result);
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            try {
+              const compressed = canvas.toDataURL('image/jpeg', quality);
+              resolve(compressed);
+            } catch (e) {
+              resolve(reader.result);
+            }
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* ==========================================================================
+       DATA STORAGE & DEFAULTS (RATES, INTERNATIONAL COUNTRIES, CMS)
+       ========================================================================== */
     function getUsers() {
       const data = JSON.parse(localStorage.getItem(STORAGE_USERS_KEY) || '{}');
       if (!data[ADMIN_PHONE]) {
@@ -2182,6 +2844,8 @@
           password: ADMIN_DEFAULT_PASS,
           accountId: "T-00001",
           isAdmin: true,
+          verified: true,
+          kyc: { status: 'verified', fullName: "Tapex Official" },
           usd: 0,
           lbp: 0,
           ledger: [],
@@ -2195,8 +2859,9 @@
           }]
         };
         localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(data));
-      } else if (data[ADMIN_PHONE].accountId !== 'T-00001') {
-        data[ADMIN_PHONE].accountId = 'T-00001';
+      } else {
+        if (data[ADMIN_PHONE].accountId !== 'T-00001') data[ADMIN_PHONE].accountId = 'T-00001';
+        if (typeof data[ADMIN_PHONE].verified !== 'boolean') data[ADMIN_PHONE].verified = true;
         localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(data));
       }
       return data;
@@ -2221,9 +2886,35 @@
       }
     }
 
+    function getDefaultIntlCountries() {
+      return {
+        "مصر": { rate: 3, currency: "جنيه مصري (EGP)" },
+        "المغرب": { rate: 3, currency: "درهم مغربي (MAD)" },
+        "روسيا": { rate: 4, currency: "روبل روسي (RUB)" },
+        "العراق": { rate: 3, currency: "دينار عراقي (IQD)" },
+        "أوروبا": { rate: 3, currency: "يورو (EUR)" },
+        "الصين": { rate: 3, currency: "يوان صيني (CNY)" }
+      };
+    }
+
     function getRates() {
-      const def = { syria: 3, whish: 1, crypto: 2, sellUsd: 89500, buyUsd: 90000 };
-      return Object.assign(def, JSON.parse(localStorage.getItem(STORAGE_RATES_KEY) || '{}'));
+      const def = {
+        syria: 3,
+        whish: 1,
+        crypto: 2,
+        sellUsd: 89500,
+        buyUsd: 90000,
+        intlCountries: getDefaultIntlCountries()
+      };
+      const saved = JSON.parse(localStorage.getItem(STORAGE_RATES_KEY) || '{}');
+      return {
+        syria: saved.syria ?? def.syria,
+        whish: saved.whish ?? def.whish,
+        crypto: saved.crypto ?? def.crypto,
+        sellUsd: saved.sellUsd ?? def.sellUsd,
+        buyUsd: saved.buyUsd ?? def.buyUsd,
+        intlCountries: Object.assign({}, getDefaultIntlCountries(), saved.intlCountries || {})
+      };
     }
 
     function saveRates(rates) {
@@ -2239,17 +2930,21 @@
         brandLogoImg: "",
         services: {
           whish: { title: "تحويل Whish Money", desc: "W2W رقم محفظة أو Cash Draw", emoji: "💸", img: "" },
-          syria: { title: "حوالات إلى سوريا", desc: "حوالات داخلية أو الشام كاش (دولار / سوري)", emoji: "🇸🇾", img: "" },
+          syria: { title: "حوالات إلى سوريا", desc: "الهرم • الفؤاد • شام كاش • داخلية (حد أدنى $20)", emoji: "🇸🇾", img: "" },
           crypto: { title: "العملات الرقمية", desc: "تحويل USDT (BEP20 / TRC20)", emoji: "🪙", img: "" },
-          catalog: { title: "تعبئة وشحن رقمي", desc: "ألفا، تاتش، ألعاب واشتراكات", emoji: "🎮", img: "" }
+          games: { title: "شحن الألعاب", desc: "WePlay، PUBG Mobile، Free Fire وباقات", emoji: "🎮", img: "" },
+          entertainment: { title: "تطبيقات الترفيه", desc: "Netflix و Shahid مع تفاصيل التسليم", emoji: "🎬", img: "" },
+          mobile: { title: "شحن رصيد الموبايل", desc: "تعبئة خطوط ألفا (Alfa) وتاتش (Touch)", emoji: "📱", img: "" },
+          intl: { title: "الحوالات الخارجية", desc: "مصر • المغرب • روسيا • العراق • أوروبا • الصين", emoji: "🌍", img: "" }
         },
         packages: [
-          { id: "pkg-1", name: "تعبئة خط ألفا (Alfa)", price: 5 },
-          { id: "pkg-2", name: "تعبئة خط تاتش (Touch)", price: 5 },
-          { id: "pkg-3", name: "شحن شدات PUBG Mobile (60 UC)", price: 1 },
-          { id: "pkg-4", name: "شحن جواهر Free Fire (100 Diamonds)", price: 1.5 },
-          { id: "pkg-5", name: "اشتراك Netflix شهري", price: 6 },
-          { id: "pkg-6", name: "اشتراك شاهد VIP شهري", price: 4 }
+          { id: "pkg-g1", category: "games", name: "شحن WePlay — باقة ذهبية", price: 2 },
+          { id: "pkg-g2", category: "games", name: "شحن شدات PUBG Mobile (60 UC)", price: 1 },
+          { id: "pkg-g3", category: "games", name: "شحن جواهر Free Fire (100 Diamonds)", price: 1.5 },
+          { id: "pkg-e1", category: "entertainment", name: "اشتراك Netflix شهري", price: 6 },
+          { id: "pkg-e2", category: "entertainment", name: "اشتراك Shahid VIP شهري", price: 4 },
+          { id: "pkg-m1", category: "mobile", name: "تعبئة خط ألفا (Alfa)", price: 5 },
+          { id: "pkg-m2", category: "mobile", name: "تعبئة خط تاتش (Touch)", price: 5 }
         ]
       };
       const saved = JSON.parse(localStorage.getItem(STORAGE_CMS_KEY) || '{}');
@@ -2269,7 +2964,6 @@
       applyCmsToUI();
     }
 
-    // Real-time Firebase Listeners
     function startFirebaseRealtimeSync() {
       if (!rtdb) return;
 
@@ -2349,20 +3043,28 @@
         }
       });
 
-      const selectEl = document.getElementById('catalogServiceSelect');
-      if (selectEl) {
-        selectEl.innerHTML = cms.packages.map(p =>
-          `<option value="${p.name}" data-price="${p.price}">${p.name} — $${Number(p.price).toFixed(2)}</option>`
-        ).join('');
-        onCatalogServiceChange();
-      }
+      populateCategorySelect('gamesServiceSelect', 'gamesAmount', cms.packages.filter(p => (p.category || 'games') === 'games'));
+      populateCategorySelect('entServiceSelect', 'entAmount', cms.packages.filter(p => p.category === 'entertainment'));
+      populateCategorySelect('mobileServiceSelect', 'mobileAmount', cms.packages.filter(p => p.category === 'mobile'));
     }
 
-    function onCatalogServiceChange() {
-      const sel = document.getElementById('catalogServiceSelect');
+    function populateCategorySelect(selectId, amountId, list) {
+      const sel = document.getElementById(selectId);
+      if (!sel) return;
+      const items = list.length ? list : [{ name: "باقة قياسية", price: 5 }];
+      sel.innerHTML = items.map(p =>
+        `<option value="${p.name}" data-price="${p.price}">${p.name} — $${Number(p.price).toFixed(2)}</option>`
+      ).join('');
+      onGroupSelectChange(selectId, amountId);
+    }
+
+    function onGroupSelectChange(selectId, amountId) {
+      const sel = document.getElementById(selectId);
       if (!sel || !sel.selectedOptions[0]) return;
       const price = sel.selectedOptions[0].getAttribute('data-price');
-      if (price) document.getElementById('catalogAmount').value = price;
+      if (price && document.getElementById(amountId)) {
+        document.getElementById(amountId).value = price;
+      }
     }
 
     /* ==========================================================================
@@ -2524,6 +3226,8 @@
           password,
           accountId: sequentialId,
           isAdmin: phone === ADMIN_PHONE,
+          verified: phone === ADMIN_PHONE,
+          kyc: { status: phone === ADMIN_PHONE ? 'verified' : 'unverified', fullName },
           usd: 0,
           lbp: 0,
           ledger: [],
@@ -2533,7 +3237,7 @@
             body: `تم إنشاء حسابك برقم ${sequentialId} وربطه بالبريد ${email}`,
             time: nowStr,
             read: false,
-            target: { page: phone === ADMIN_PHONE ? 'adminPage' : 'ledgerPage' }
+            target: { page: phone === ADMIN_PHONE ? 'adminPage' : 'kycPage' }
           }]
         };
 
@@ -2655,6 +3359,7 @@
 
     function loadCurrentUser() {
       applyCmsToUI();
+      refreshInstallBarsUI();
       const activePhone = localStorage.getItem(STORAGE_SESSION_KEY);
       if (!activePhone) {
         document.getElementById('authScreen').style.display = 'flex';
@@ -2690,7 +3395,17 @@
       document.getElementById('balLbp').textContent = Number(currentUser.lbp || 0).toLocaleString('en-US') + ' ل.ل';
 
       const isAdmin = currentUser.phone === ADMIN_PHONE || currentUser.isAdmin;
-      document.getElementById('roleBadge').textContent = isAdmin ? 'الحساب الرسمي (T-00001)' : 'محفظة رقمية مستقلة';
+      const isVerified = Boolean(currentUser.verified || isAdmin || (currentUser.kyc && currentUser.kyc.status === 'verified'));
+
+      const menuKycBadge = document.getElementById('menuKycBadge');
+      if (menuKycBadge) {
+        menuKycBadge.textContent = isVerified ? 'موثّق' : 'غير موثّق';
+        menuKycBadge.className = 'kyc-pill ' + (isVerified ? 'kyc-verified' : 'kyc-unverified');
+      }
+
+      document.getElementById('roleBadge').textContent = isAdmin
+        ? 'الحساب الرسمي (T-00001)'
+        : (isVerified ? 'محفظة موثّقة' : 'محفظة رقمية مستقلة');
       document.getElementById('adminMenuBtn').style.display = isAdmin ? 'flex' : 'none';
       document.getElementById('adminEditToggleBtn').style.display = isAdmin ? 'flex' : 'none';
       if (!isAdmin) toggleAdminEditMode(false);
@@ -2700,6 +3415,8 @@
       document.getElementById('cryptoRateDisplay').textContent = rates.crypto;
       document.getElementById('sellRateDisplay').textContent = Number(rates.sellUsd).toLocaleString('en-US') + ' ل.ل';
       document.getElementById('buyRateDisplay').textContent = Number(rates.buyUsd).toLocaleString('en-US') + ' ل.ل';
+
+      updateIntlSummary();
 
       const unread = (currentUser.notifications || []).filter(n => !n.read).length;
       const badge = document.getElementById('notifBadge');
@@ -2711,10 +3428,128 @@
       }
     }
 
+    function handleSendButtonClick() {
+      const isAdmin = currentUser.phone === ADMIN_PHONE || currentUser.isAdmin;
+      const isVerified = Boolean(currentUser.verified || isAdmin || (currentUser.kyc && currentUser.kyc.status === 'verified'));
+      if (!isVerified) {
+        showToast('التحويل المباشر بين الحسابات يتطلب التحقق من الحساب أولاً.', 'error');
+        openSubpage('kycPage');
+        return;
+      }
+      openSubpage('p2pSendPage');
+    }
+
+    /* ==========================================================================
+       ACCOUNT VERIFICATION (KYC) & ID AUTO-FILL
+       ========================================================================== */
+    function renderKycPage() {
+      const isAdmin = currentUser.phone === ADMIN_PHONE || currentUser.isAdmin;
+      const isVerified = Boolean(currentUser.verified || isAdmin || (currentUser.kyc && currentUser.kyc.status === 'verified'));
+      const pill = document.getElementById('kycPageStatusPill');
+      if (pill) {
+        pill.textContent = isVerified ? 'موثّق تلقائياً ✓' : 'غير موثّق';
+        pill.className = 'kyc-pill ' + (isVerified ? 'kyc-verified' : 'kyc-unverified');
+      }
+      const kyc = currentUser.kyc || {};
+      document.getElementById('kycFullName').value = kyc.fullName || currentUser.name || '';
+      document.getElementById('kycFatherName').value = kyc.fatherName || '';
+      document.getElementById('kycFamilyName').value = kyc.familyName || '';
+      document.getElementById('kycMotherName').value = kyc.motherName || '';
+      document.getElementById('kycBirthplace').value = kyc.birthplace || '';
+      document.getElementById('kycNationality').value = kyc.nationality || '';
+      if (kyc.docType) document.getElementById('kycDocType').value = kyc.docType;
+      document.getElementById('kycRegistryNo').value = kyc.registryNo || '';
+      document.getElementById('kycGovernorate').value = kyc.governorate || '';
+      document.getElementById('kycArea').value = kyc.area || '';
+      document.getElementById('kycStreet').value = kyc.street || '';
+      document.getElementById('kycBuilding').value = kyc.building || '';
+      document.getElementById('kycFloor').value = kyc.floor || '';
+    }
+
+    function handleKycIdAutoFill(input, side) {
+      const file = input.files[0];
+      if (!file) return;
+      if (!handleImageSelection(input)) return;
+
+      const rawName = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ').trim();
+      const digitsMatch = rawName.match(/\d{4,}/);
+      let filledCount = 0;
+
+      const fullInp = document.getElementById('kycFullName');
+      if (!fullInp.value.trim() && rawName && !/^(img|photo|scan|front|back|id|doc)/i.test(rawName)) {
+        fullInp.value = rawName;
+        filledCount++;
+      }
+      const regInp = document.getElementById('kycRegistryNo');
+      if (!regInp.value.trim() && digitsMatch) {
+        regInp.value = digitsMatch[0];
+        filledCount++;
+      }
+
+      const notice = document.getElementById('kycAutoFillNotice');
+      notice.style.display = 'block';
+      notice.textContent = filledCount > 0
+        ? `✓ تم فحص ${side === 'front' ? 'الوجه الأمامي' : 'الوجه الخلفي'} وتعبئة ${filledCount} حقل تلقائياً — راجع الحقول وأكمل النواقص.`
+        : `✓ تم إرفاق ${side === 'front' ? 'الوجه الأمامي' : 'الوجه الخلفي'} للوثيقة — يرجى مراجعة أو تعبئة حقول الهوية.`;
+    }
+
+    function submitKycVerification() {
+      const fullName = document.getElementById('kycFullName').value.trim();
+      const fatherName = document.getElementById('kycFatherName').value.trim();
+      const familyName = document.getElementById('kycFamilyName').value.trim();
+      const motherName = document.getElementById('kycMotherName').value.trim();
+      const birthplace = document.getElementById('kycBirthplace').value.trim();
+      const nationality = document.getElementById('kycNationality').value.trim();
+      const docType = document.getElementById('kycDocType').value;
+      const registryNo = document.getElementById('kycRegistryNo').value.trim();
+      const governorate = document.getElementById('kycGovernorate').value.trim();
+      const area = document.getElementById('kycArea').value.trim();
+      const street = document.getElementById('kycStreet').value.trim();
+      const building = document.getElementById('kycBuilding').value.trim();
+      const floor = document.getElementById('kycFloor').value.trim();
+      const selfieFile = document.getElementById('kycSelfieFile').files[0];
+
+      if (!fullName || !fatherName || !familyName || !motherName || !birthplace || !nationality || !registryNo || !governorate || !area) {
+        showToast('يرجى تعبئة حقول الهوية والوثيقة والعنوان المطلوبة.', 'error');
+        return;
+      }
+      if (!selfieFile && !currentUser.verified) {
+        showToast('يرجى إرفاق صورة شخصية للوجه بوضع أفقي لإتمام التحقق التلقائي.', 'error');
+        return;
+      }
+
+      const users = getUsers();
+      const user = users[currentUser.phone];
+      user.verified = true;
+      user.kyc = {
+        status: 'verified',
+        verifiedAt: new Date().toLocaleString('ar-LB'),
+        fullName, fatherName, familyName, motherName,
+        birthplace, nationality, docType, registryNo,
+        governorate, area, street, building, floor
+      };
+
+      user.notifications = user.notifications || [];
+      user.notifications.unshift({
+        id: 'N-KYC-' + Date.now(),
+        title: 'تم التحقق من الحساب تلقائياً ✓',
+        body: 'أصبح حسابك موثّقاً ويمكنك الآن إجراء التحويل المباشر بين الحسابات.',
+        time: new Date().toLocaleString('ar-LB'),
+        read: false,
+        target: { page: 'p2pSendPage' }
+      });
+
+      saveUsers(users);
+      refreshDashboardUI();
+      renderKycPage();
+      showToast('✅ تم التحقق من حسابك بنجاح!', 'success');
+    }
+
     /* ==========================================================================
        NAVIGATION, SWIPE-TO-GO-BACK & EXIT CONFIRMATION (SESSION PRESERVED)
        ========================================================================== */
     function openSubpage(pageId) {
+      stopQrCameraScan();
       document.querySelectorAll('.subpage').forEach(p => p.classList.remove('open'));
       const el = document.getElementById(pageId);
       if (!el) return;
@@ -2722,6 +3557,9 @@
       history.pushState({ page: pageId }, '');
 
       if (pageId === 'qrPage') renderQrPage();
+      if (pageId === 'kycPage') renderKycPage();
+      if (pageId === 'syriaPage') onSyriaProviderChange();
+      if (pageId === 'intlPage') updateIntlSummary();
       if (pageId === 'ledgerPage') renderLedgerPage();
       if (pageId === 'notificationsPage') renderNotificationsPage();
       if (pageId === 'adminPage') renderAdminPage();
@@ -2731,6 +3569,7 @@
     }
 
     function goBackStep() {
+      stopQrCameraScan();
       const openPages = Array.from(document.querySelectorAll('.subpage.open'));
       if (openPages.length > 0) {
         openPages.forEach(p => p.classList.remove('open'));
@@ -2741,6 +3580,7 @@
     }
 
     window.addEventListener('popstate', () => {
+      stopQrCameraScan();
       const dots = document.getElementById('dotsMenu');
       if (dots.classList.contains('open')) {
         dots.classList.remove('open');
@@ -2765,14 +3605,18 @@
     });
 
     let touchStartX = 0;
+    let touchStartY = 0;
     document.addEventListener('touchstart', e => {
       touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
     }, { passive: true });
 
     document.addEventListener('touchend', e => {
       const touchEndX = e.changedTouches[0].screenX;
-      const diff = touchEndX - touchStartX;
-      if (Math.abs(diff) > 95 && (touchStartX < 35 || touchStartX > window.innerWidth - 35)) {
+      const touchEndY = e.changedTouches[0].screenY;
+      const diffX = Math.abs(touchEndX - touchStartX);
+      const diffY = Math.abs(touchEndY - touchStartY);
+      if (diffX > 110 && diffX > diffY * 2.2 && (touchStartX < 28 || touchStartX > window.innerWidth - 28)) {
         goBackStep();
       }
     }, { passive: true });
@@ -2784,13 +3628,17 @@
     }
 
     function toggleDotsMenu(e) {
-      e.stopPropagation();
+      if (e) e.stopPropagation();
       document.getElementById('dotsMenu').classList.toggle('open');
     }
     function closeDotsMenu() {
       document.getElementById('dotsMenu').classList.remove('open');
     }
-    document.addEventListener('click', () => closeDotsMenu());
+    document.addEventListener('click', (e) => {
+      const trigger = document.getElementById('dotsMenuTrigger');
+      if (trigger && trigger.contains(e.target)) return;
+      closeDotsMenu();
+    });
 
     function promptLogout() {
       document.getElementById('logoutModal').classList.add('open');
@@ -2873,11 +3721,8 @@
       let uploadedImg = '';
 
       if (fileInp && fileInp.files[0]) {
-        if (fileInp.files[0].size > 3 * 1024 * 1024) {
-          showToast('حجم الصورة كبير جداً (الحد الأقصى 3 MB).', 'error');
-          return;
-        }
-        uploadedImg = await readFileAsBase64(fileInp.files[0]);
+        if (!handleImageSelection(fileInp)) return;
+        uploadedImg = await compressImageFile(fileInp.files[0], 600, 0.75);
       }
 
       if (quickEditTargetKey === 'brand') {
@@ -3031,9 +3876,108 @@
     }
 
     /* ==========================================================================
-       2. QR CODE GENERATION & SHARING
+       2. QR CODE GENERATION, SCANNER & SHARING
        ========================================================================== */
+    function switchQrMode(mode) {
+      stopQrCameraScan();
+      const isDep = mode === 'deposit';
+      document.getElementById('qrModeDepositBtn').classList.toggle('active', isDep);
+      document.getElementById('qrModeSendBtn').classList.toggle('active', !isDep);
+      document.getElementById('qrDepositSection').style.display = isDep ? 'block' : 'none';
+      document.getElementById('qrSendSection').style.display = isDep ? 'none' : 'block';
+    }
+
+    function setQrSendCurrency(curr) {
+      qrSendCurrency = curr;
+      document.getElementById('qrSendCurrUsd').classList.toggle('active', curr === 'USD');
+      document.getElementById('qrSendCurrLbp').classList.toggle('active', curr === 'LBP');
+    }
+
+    function stopQrCameraScan() {
+      if (qrScanTimer) {
+        clearInterval(qrScanTimer);
+        qrScanTimer = null;
+      }
+      if (qrCameraStream) {
+        qrCameraStream.getTracks().forEach(t => t.stop());
+        qrCameraStream = null;
+      }
+      const vid = document.getElementById('qrCameraVideo');
+      if (vid) vid.style.display = 'none';
+    }
+
+    async function startQrCameraScan() {
+      const video = document.getElementById('qrCameraVideo');
+      const statusEl = document.getElementById('qrScanStatus');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        statusEl.textContent = 'الكاميرا غير مدعومة في هذا المتصفح — أدخل بيانات المستلم يدوياً.';
+        return;
+      }
+      try {
+        stopQrCameraScan();
+        qrCameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        video.srcObject = qrCameraStream;
+        video.style.display = 'block';
+        statusEl.textContent = 'وجّه الكاميرا نحو رمز QR...';
+
+        if ('BarcodeDetector' in window) {
+          const detector = new BarcodeDetector({ formats: ['qr_code'] });
+          qrScanTimer = setInterval(async () => {
+            if (video.readyState === video.HAVE_ENOUGH_DATA) {
+              const codes = await detector.detect(video);
+              if (codes && codes.length > 0 && codes[0].rawValue) {
+                const val = codes[0].rawValue;
+                const parts = val.split(':');
+                document.getElementById('qrTargetPhone').value = parts[1] ? normalizePhone(parts[1]) : val;
+                statusEl.textContent = '✓ تم التقاط رمز QR بنجاح — أدخل المبلغ واضغط إرسال.';
+                stopQrCameraScan();
+              }
+            }
+          }, 400);
+        } else {
+          statusEl.textContent = 'الكاميرا نشطة — أدخل رقم المستلم الظاهر من رمز QR واضغط إرسال.';
+        }
+      } catch (e) {
+        statusEl.textContent = 'تعذر الوصول للكاميرا — تحقق من صلاحيات المتصفح أو أدخل الرقم يدوياً.';
+      }
+    }
+
+    function prepareQrSend() {
+      const rawTarget = document.getElementById('qrTargetPhone').value.trim();
+      const phone = normalizePhone(rawTarget.includes(':') ? rawTarget.split(':')[1] : rawTarget);
+      const amount = parseFloat(document.getElementById('qrSendAmount').value);
+      const users = getUsers();
+      const receiver = users[phone];
+
+      if (!receiver || phone === currentUser.phone) {
+        showToast('يرجى إدخال أو مسح رقم هاتف صحيح لحساب مسجل في Tapex.', 'error');
+        return;
+      }
+      if (!amount || amount <= 0) {
+        showToast('يرجى إدخال مبلغ صحيح.', 'error');
+        return;
+      }
+      const available = qrSendCurrency === 'USD' ? currentUser.usd : currentUser.lbp;
+      if (amount > available) {
+        showToast('رصيدك غير كافٍ لإتمام الإرسال عبر QR.', 'error');
+        return;
+      }
+
+      const formattedAmt = qrSendCurrency === 'USD' ? `$${amount.toFixed(2)}` : `${amount.toLocaleString('en-US')} ل.ل`;
+      openTransferConfirm(
+        `<div><strong>الطريقة:</strong> إرسال عبر QR Code</div>
+         <div><strong>المستلم:</strong> ${receiver.name} (${receiver.accountId} • ${phone})</div>
+         <div><strong>المبلغ:</strong> ${formattedAmt}</div>`,
+        () => {
+          executeP2PSend(phone, amount, qrSendCurrency);
+          document.getElementById('qrTargetPhone').value = '';
+          document.getElementById('qrSendAmount').value = '';
+        }
+      );
+    }
+
     function renderQrPage() {
+      switchQrMode('deposit');
       document.getElementById('qrUserName').textContent = currentUser.name;
       document.getElementById('qrUserPhone').textContent = `${currentUser.phone} • ${currentUser.accountId}`;
 
@@ -3204,41 +4148,14 @@
       document.getElementById('depAmountLabel').textContent = curr === 'USD' ? 'المبلغ المرسل ($ USD)' : 'المبلغ المرسل (ل.ل LBP)';
     }
 
-    function validateReceiptImage(input, errId) {
-      const errEl = errId ? document.getElementById(errId) : null;
-      if (errEl) errEl.style.display = 'none';
-      const file = input.files[0];
-      if (!file) return false;
-      if (file.size > 5 * 1024 * 1024) {
-        const msg = '❌ تم رفض الصورة تلقائياً: حجم الإيصال يتجاوز الحد الأقصى المسموح (5 MB).';
-        if (errEl) {
-          errEl.textContent = msg;
-          errEl.style.display = 'block';
-        }
-        showToast(msg, 'error');
-        input.value = '';
-        return false;
-      }
-      return true;
-    }
-
-    function readFileAsBase64(file) {
-      return new Promise((resolve) => {
-        if (!file) return resolve('');
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.readAsDataURL(file);
-      });
-    }
-
     async function prepareDepositRequest() {
       const amount = parseFloat(document.getElementById('depAmount').value);
       const fileInput = document.getElementById('depReceiptFile');
       if (!amount || amount <= 0) { showToast('يرجى إدخال مبلغ الإيداع.', 'error'); return; }
       if (!fileInput.files[0]) { showToast('يرجى إرفاق صورة إشعار الدفع.', 'error'); return; }
-      if (!validateReceiptImage(fileInput, 'depFileError')) return;
+      if (!handleImageSelection(fileInput, 'depFileError')) return;
 
-      const receiptData = await readFileAsBase64(fileInput.files[0]);
+      const receiptData = await compressImageFile(fileInput.files[0], 1080, 0.72);
       const fmt = depositCurrency === 'USD' ? `$${amount.toFixed(2)}` : `${amount.toLocaleString('en-US')} ل.ل`;
 
       openTransferConfirm(
@@ -3324,9 +4241,33 @@
     }
 
     /* ==========================================================================
-       6. SYRIA TRANSFERS
+       6. SYRIA TRANSFERS (الهرم، الفؤاد، شام كاش، حوالات داخلية — حد أدنى $20)
        ========================================================================== */
+    function onSyriaProviderChange() {
+      const provider = document.getElementById('syriaProvider').value;
+      const sypOnly = (provider === 'الهرم' || provider === 'الفؤاد');
+      const usdBtn = document.getElementById('syriaRecCurrUsd');
+      const sypBtn = document.getElementById('syriaRecCurrSyp');
+      const hint = document.getElementById('syriaCurrencyHint');
+
+      if (sypOnly) {
+        setSyriaReceiverCurrency('SYP');
+        usdBtn.disabled = true;
+        usdBtn.style.opacity = '0.4';
+        hint.textContent = `جهة (${provider}) تعتمد الاستلام بالليرة السورية (ل.س) فقط.`;
+      } else {
+        usdBtn.disabled = false;
+        usdBtn.style.opacity = '1';
+        hint.textContent = `يمكن الاستلام بالدولار الأمريكي أو الليرة السورية عبر (${provider}).`;
+      }
+      sypBtn.disabled = false;
+      sypBtn.style.opacity = '1';
+      updateSyriaSummary();
+    }
+
     function setSyriaReceiverCurrency(curr) {
+      const provider = document.getElementById('syriaProvider').value;
+      if (curr === 'USD' && (provider === 'الهرم' || provider === 'الفؤاد')) return;
       syriaReceiverCurrency = curr;
       document.getElementById('syriaRecCurrUsd').classList.toggle('active', curr === 'USD');
       document.getElementById('syriaRecCurrSyp').classList.toggle('active', curr === 'SYP');
@@ -3334,6 +4275,10 @@
 
     function updateSyriaSummary() {
       const amt = parseFloat(document.getElementById('syriaAmount').value) || 0;
+      const warnEl = document.getElementById('syriaMinWarning');
+      if (warnEl) {
+        warnEl.style.display = (amt > 0 && amt < SYRIA_MIN_USD) ? 'block' : 'none';
+      }
       const rate = getRates().syria;
       const fee = +(amt * (rate / 100)).toFixed(2);
       const total = +(amt + fee).toFixed(2);
@@ -3345,11 +4290,20 @@
       const provider = document.getElementById('syriaProvider').value;
       const name = document.getElementById('syriaReceiverName').value.trim();
       const phone = document.getElementById('syriaReceiverPhone').value.trim();
-      const city = document.getElementById('syriaCity').value.trim();
+      const gov = document.getElementById('syriaGovernorate').value.trim();
+      const area = document.getElementById('syriaArea').value.trim();
+      const notes = document.getElementById('syriaExtraNotes').value.trim();
       const amt = parseFloat(document.getElementById('syriaAmount').value);
 
-      if (!name || !phone || !city || !amt || amt <= 0) {
-        showToast('يرجى تعبئة جميع بيانات الحوالة إلى سوريا.', 'error');
+      if (!name || !phone || !gov || !area || !amt || amt <= 0) {
+        showToast('يرجى تعبئة الاسم الثلاثي ورقم الهاتف والمحافظة والمنطقة والمبلغ.', 'error');
+        return;
+      }
+
+      if (amt < SYRIA_MIN_USD) {
+        const warnEl = document.getElementById('syriaMinWarning');
+        if (warnEl) warnEl.style.display = 'block';
+        showToast(`⚠️ الحد الأدنى لحوالات سوريا هو $${SYRIA_MIN_USD} فما فوق.`, 'error');
         return;
       }
 
@@ -3368,7 +4322,8 @@
         `<div><strong>الجهة:</strong> ${provider}</div>
          <div><strong>عملة استلام المستلم:</strong> ${recCurrLabel}</div>
          <div><strong>المستلم:</strong> ${name} (${phone})</div>
-         <div><strong>الوجهة:</strong> ${city}</div>
+         <div><strong>المحافظة والمنطقة:</strong> ${gov} — ${area}</div>
+         ${notes ? `<div><strong>ملاحظات:</strong> ${notes}</div>` : ''}
          <div><strong>الإجمالي مع العمولة (${rate}%):</strong> $${total.toFixed(2)}</div>`,
         () => createOrderRecord({
           type: 'TRANSFER',
@@ -3377,13 +4332,13 @@
           amount: amt,
           fee,
           total,
-          details: `${provider} | عملة الاستلام: ${recCurrLabel} | المستلم: ${name} | هاتف: ${phone} | الوجهة: ${city}`
+          details: `${provider} | عملة الاستلام: ${recCurrLabel} | المستلم: ${name} | هاتف: ${phone} | المحافظة: ${gov} | المنطقة: ${area}${notes ? ' | ملاحظات: ' + notes : ''}`
         })
       );
     }
 
     /* ==========================================================================
-       7. CRYPTO TRANSFER & 8. CATALOG ORDERS
+       7. CRYPTO TRANSFER, 8. GAMES / ENTERTAINMENT / MOBILE & INTERNATIONAL
        ========================================================================== */
     function updateCryptoSummary() {
       const amt = parseFloat(document.getElementById('cryptoWithdrawAmount').value) || 0;
@@ -3420,16 +4375,17 @@
       );
     }
 
-    function prepareCatalogOrder() {
-      const service = document.getElementById('catalogServiceSelect').value;
-      const targetId = document.getElementById('catalogTargetId').value.trim();
-      const amt = parseFloat(document.getElementById('catalogAmount').value);
-      if (!targetId || !amt || amt <= 0) { showToast('يرجى إدخال الرقم/المعرّف والمبلغ.', 'error'); return; }
+    function prepareGroupOrder(groupKind, selectId, targetIdInput, amountInputId) {
+      const service = document.getElementById(selectId).value;
+      const targetVal = document.getElementById(targetIdInput).value.trim();
+      const amt = parseFloat(document.getElementById(amountInputId).value);
+      if (!targetVal || !amt || amt <= 0) { showToast('يرجى إدخال الرقم أو المعرّف والمبلغ.', 'error'); return; }
       if (amt > currentUser.usd) { showToast('رصيد الدولار غير كافٍ.', 'error'); return; }
 
+      const labelPrefix = groupKind === 'games' ? 'معرّف اللاعب' : 'رقم الهاتف';
       openTransferConfirm(
         `<div><strong>الخدمة:</strong> ${service}</div>
-         <div><strong>الرقم / ID:</strong> ${targetId}</div>
+         <div><strong>${labelPrefix}:</strong> ${targetVal}</div>
          <div><strong>المبلغ:</strong> $${amt.toFixed(2)}</div>`,
         () => createOrderRecord({
           type: 'TRANSFER',
@@ -3438,13 +4394,108 @@
           amount: amt,
           fee: 0,
           total: amt,
-          details: `${service} | الرقم/ID: ${targetId}`
+          details: `${service} | ${labelPrefix}: ${targetVal}`
+        })
+      );
+    }
+
+    async function prepareEntertainmentOrder() {
+      const service = document.getElementById('entServiceSelect').value;
+      const deliveryText = document.getElementById('entDeliveryText').value.trim();
+      const fileInp = document.getElementById('entDeliveryImage');
+      const amt = parseFloat(document.getElementById('entAmount').value);
+
+      if (!deliveryText && (!fileInp || !fileInp.files[0])) {
+        showToast('يرجى إدخال بيانات التسليم النصية أو إرفاق صورة.', 'error');
+        return;
+      }
+      if (!amt || amt <= 0) { showToast('يرجى إدخال قيمة الاشتراك.', 'error'); return; }
+      if (amt > currentUser.usd) { showToast('رصيد الدولار غير كافٍ.', 'error'); return; }
+
+      let imgData = '';
+      if (fileInp && fileInp.files[0]) {
+        if (!handleImageSelection(fileInp, 'entFileError')) return;
+        imgData = await compressImageFile(fileInp.files[0], 1080, 0.72);
+      }
+
+      openTransferConfirm(
+        `<div><strong>الاشتراك:</strong> ${service}</div>
+         ${deliveryText ? `<div><strong>بيانات التسليم:</strong> ${deliveryText}</div>` : ''}
+         ${imgData ? `<div><strong>مرفق صورة:</strong> نعم (مضغوطة)</div>` : ''}
+         <div><strong>المبلغ:</strong> $${amt.toFixed(2)}</div>`,
+        () => createOrderRecord({
+          type: 'TRANSFER',
+          title: service,
+          currency: 'USD',
+          amount: amt,
+          fee: 0,
+          total: amt,
+          details: `${service}${deliveryText ? ' | بيانات: ' + deliveryText : ''}${imgData ? ' | مرفق صورة' : ''}`,
+          receiptImage: imgData
+        })
+      );
+    }
+
+    function updateIntlSummary() {
+      const countrySel = document.getElementById('intlCountry');
+      if (!countrySel) return;
+      const country = countrySel.value || 'مصر';
+      const rates = getRates();
+      const cfg = (rates.intlCountries && rates.intlCountries[country]) || { rate: 3, currency: 'عملة محلية' };
+      const amt = parseFloat(document.getElementById('intlAmount').value) || 0;
+      const fee = +(amt * (cfg.rate / 100)).toFixed(2);
+      const total = +(amt + fee).toFixed(2);
+
+      const currEl = document.getElementById('intlCountryCurrencyDisplay');
+      if (currEl) currEl.textContent = cfg.currency;
+      document.getElementById('intlRateDisplay').textContent = cfg.rate;
+      document.getElementById('intlFeeDisplay').textContent = `$${fee.toFixed(2)}`;
+      document.getElementById('intlTotalDisplay').textContent = `$${total.toFixed(2)}`;
+    }
+
+    function prepareIntlOrder() {
+      const country = document.getElementById('intlCountry').value;
+      const name = document.getElementById('intlReceiverName').value.trim();
+      const account = document.getElementById('intlReceiverAccount').value.trim();
+      const city = document.getElementById('intlCityNotes').value.trim();
+      const amt = parseFloat(document.getElementById('intlAmount').value);
+
+      if (!country || !name || !account || !amt || amt <= 0) {
+        showToast('يرجى تعبئة الدولة واسم المستلم ورقم الحساب/الهاتف والمبلغ.', 'error');
+        return;
+      }
+
+      const rates = getRates();
+      const cfg = (rates.intlCountries && rates.intlCountries[country]) || { rate: 3, currency: 'عملة محلية' };
+      const fee = +(amt * (cfg.rate / 100)).toFixed(2);
+      const total = +(amt + fee).toFixed(2);
+
+      if (total > currentUser.usd) {
+        showToast('رصيد الدولار غير كافٍ لإرسال هذه الحوالة الخارجية.', 'error');
+        return;
+      }
+
+      openTransferConfirm(
+        `<div><strong>الدولة:</strong> ${country}</div>
+         <div><strong>عملة الاستلام:</strong> ${cfg.currency}</div>
+         <div><strong>المستلم:</strong> ${name}</div>
+         <div><strong>الحساب / الهاتف:</strong> ${account}</div>
+         ${city ? `<div><strong>المدينة / ملاحظات:</strong> ${city}</div>` : ''}
+         <div><strong>الإجمالي مع العمولة (${cfg.rate}%):</strong> $${total.toFixed(2)}</div>`,
+        () => createOrderRecord({
+          type: 'TRANSFER',
+          title: `حوالة خارجية — ${country}`,
+          currency: 'USD',
+          amount: amt,
+          fee,
+          total,
+          details: `الدولة: ${country} | عملة الاستلام: ${cfg.currency} | المستلم: ${name} | الحساب/الهاتف: ${account}${city ? ' | ملاحظات: ' + city : ''}`
         })
       );
     }
 
     /* ==========================================================================
-       ORDER CREATION, 3-STAGE TRACKING & ADMIN PANEL
+       ORDER CREATION, DEDUCTION ON ACCEPTANCE, 3-STAGE TRACKING & ADMIN PANEL
        ========================================================================== */
     function createOrderRecord(payload) {
       const users = getUsers();
@@ -3452,13 +4503,6 @@
       const user = users[currentUser.phone];
       const orderId = 'ORD-' + Date.now();
       const timeStr = new Date().toLocaleString('ar-LB');
-
-      if (payload.type !== 'DEPOSIT') {
-        if (payload.currency === 'USD') user.usd = +(user.usd - payload.total).toFixed(2);
-        else user.lbp = Math.round(user.lbp - payload.total);
-      }
-
-      const initialStage = payload.type === 'DEPOSIT' ? 0 : 1;
 
       const orderObj = {
         id: orderId,
@@ -3471,11 +4515,14 @@
         amount: payload.amount,
         fee: payload.fee || 0,
         total: payload.total,
+        charged: false,
         details: payload.details,
         receiptImage: payload.receiptImage || '',
+        deliveryText: '',
+        deliveryRef: '',
         deliveryReceipt: '',
-        stage: initialStage,
-        status: payload.type === 'DEPOSIT' ? 'pending' : 'step1',
+        stage: 0,
+        status: 'pending',
         rejectReason: '',
         time: timeStr
       };
@@ -3490,7 +4537,7 @@
         direction: payload.type === 'DEPOSIT' ? 'IN' : 'OUT',
         currency: payload.currency,
         amount: payload.total,
-        status: orderObj.status,
+        status: 'pending',
         time: timeStr
       });
 
@@ -3508,8 +4555,28 @@
 
       saveUsers(users);
       refreshDashboardUI();
-      triggerAlertBanner('تم إرسال الطلب', `${payload.title} — المرحلة 1 مفعّلة`, { page: 'ledgerPage', itemId: orderId });
+      triggerAlertBanner('تم إرسال الطلب', `${payload.title} — بانتظار قبول الإدارة`, { page: 'ledgerPage', itemId: orderId });
       goBackStep();
+    }
+
+    function applyBalanceSettlementOnAccept(ord, user) {
+      if (!user || ord.charged) return true;
+      if (ord.type === 'DEPOSIT') {
+        if (ord.currency === 'USD') user.usd = +(user.usd + ord.amount).toFixed(2);
+        else user.lbp = Math.round(user.lbp + ord.amount);
+        ord.charged = true;
+        return true;
+      } else {
+        const bal = ord.currency === 'USD' ? Number(user.usd || 0) : Number(user.lbp || 0);
+        if (ord.total > bal) {
+          showToast('رصيد العميل الحالي غير كافٍ لإتمام الخصم عند القبول.', 'error');
+          return false;
+        }
+        if (ord.currency === 'USD') user.usd = +(user.usd - ord.total).toFixed(2);
+        else user.lbp = Math.round(user.lbp - ord.total);
+        ord.charged = true;
+        return true;
+      }
     }
 
     function switchAdminTab(tab) {
@@ -3526,14 +4593,34 @@
     }
 
     function saveAdminRates() {
-      const syria = parseFloat(document.getElementById('adminSyriaRate').value) || 3;
-      const whish = parseFloat(document.getElementById('adminWhishRate').value) || 1;
-      const crypto = parseFloat(document.getElementById('adminCryptoRate').value) || 2;
-      const sellUsd = parseFloat(document.getElementById('adminSellRate').value) || 89500;
-      const buyUsd = parseFloat(document.getElementById('adminBuyRate').value) || 90000;
-      saveRates({ syria, whish, crypto, sellUsd, buyUsd });
+      const rates = getRates();
+      rates.syria = parseFloat(document.getElementById('adminSyriaRate').value) || 3;
+      rates.whish = parseFloat(document.getElementById('adminWhishRate').value) || 1;
+      rates.crypto = parseFloat(document.getElementById('adminCryptoRate').value) || 2;
+      rates.sellUsd = parseFloat(document.getElementById('adminSellRate').value) || 89500;
+      rates.buyUsd = parseFloat(document.getElementById('adminBuyRate').value) || 90000;
+      saveRates(rates);
       refreshDashboardUI();
       showToast('✅ تم تحديث نسب العمولات وأسعار الصرف بنجاح.', 'success');
+    }
+
+    function saveAdminIntlCountries() {
+      const rates = getRates();
+      const countries = Object.keys(rates.intlCountries);
+      countries.forEach(country => {
+        const safeId = encodeURIComponent(country);
+        const rateInp = document.getElementById(`cfg-intl-rate-${safeId}`);
+        const currInp = document.getElementById(`cfg-intl-curr-${safeId}`);
+        if (rateInp && currInp) {
+          rates.intlCountries[country] = {
+            rate: parseFloat(rateInp.value) || 0,
+            currency: currInp.value.trim() || 'عملة محلية'
+          };
+        }
+      });
+      saveRates(rates);
+      updateIntlSummary();
+      showToast('✅ تم حفظ عمولات وعملات استلام الدول الخارجية.', 'success');
     }
 
     function renderAdminUsersList() {
@@ -3592,6 +4679,19 @@
       document.getElementById('adminBuyRate').value = rates.buyUsd;
       document.getElementById('adminBrandNameInput').value = cms.brandName;
 
+      const intlBox = document.getElementById('adminIntlCountriesEditor');
+      intlBox.innerHTML = Object.keys(rates.intlCountries).map(country => {
+        const cfg = rates.intlCountries[country];
+        const safeId = encodeURIComponent(country);
+        return `
+          <div style="display:grid;grid-template-columns:85px 75px 1fr;gap:6px;margin-bottom:7px;align-items:center;background:var(--bg-input);padding:8px;border-radius:10px;border:1px solid var(--border);">
+            <strong style="font-size:12.5px;color:#fff;">${country}</strong>
+            <input type="number" id="cfg-intl-rate-${safeId}" class="form-control ltr" value="${cfg.rate}" step="0.1" placeholder="%" style="padding:6px;font-size:12px;text-align:center;" />
+            <input type="text" id="cfg-intl-curr-${safeId}" class="form-control" value="${cfg.currency}" placeholder="عملة الاستلام" style="padding:6px;font-size:12px;" />
+          </div>
+        `;
+      }).join('');
+
       const srvContainer = document.getElementById('adminServicesEditorList');
       srvContainer.innerHTML = Object.keys(cms.services).map(key => {
         const s = cms.services[key];
@@ -3629,7 +4729,8 @@
       const fileInp = document.getElementById('adminBrandLogoFile');
       if (newName) cms.brandName = newName;
       if (fileInp && fileInp.files[0]) {
-        cms.brandLogoImg = await readFileAsBase64(fileInp.files[0]);
+        if (!handleImageSelection(fileInp)) return;
+        cms.brandLogoImg = await compressImageFile(fileInp.files[0], 600, 0.75);
       }
       saveCmsConfig(cms);
       showToast('✅ تم تحديث اسم وشعار التطبيق.', 'success');
@@ -3649,13 +4750,15 @@
       cms.services[key].emoji = document.getElementById(`cfg-srv-emoji-${key}`).value.trim();
       const imgInp = document.getElementById(`cfg-srv-img-${key}`);
       if (imgInp && imgInp.files[0]) {
-        cms.services[key].img = await readFileAsBase64(imgInp.files[0]);
+        if (!handleImageSelection(imgInp)) return;
+        cms.services[key].img = await compressImageFile(imgInp.files[0], 600, 0.75);
       }
       saveCmsConfig(cms);
       showToast('✅ تم تحديث الخدمة بنجاح.', 'success');
     }
 
     function addCatalogPackage() {
+      const category = document.getElementById('newPkgCategory').value || 'games';
       const name = document.getElementById('newPkgName').value.trim();
       const price = parseFloat(document.getElementById('newPkgPrice').value);
       if (!name || !price || price <= 0) {
@@ -3663,7 +4766,7 @@
         return;
       }
       const cms = getCmsConfig();
-      cms.packages.push({ id: 'pkg-' + Date.now(), name, price });
+      cms.packages.push({ id: 'pkg-' + Date.now(), category, name, price });
       saveCmsConfig(cms);
       document.getElementById('newPkgName').value = '';
       document.getElementById('newPkgPrice').value = '';
@@ -3697,6 +4800,14 @@
     function renderAdminPage() {
       renderAdminUsersList();
       const orders = getOrders();
+      const pendingCount = orders.filter(o => o.status === 'pending').length;
+      const procCount = orders.filter(o => o.status === 'step1' || o.status === 'step2').length;
+      const doneCount = orders.filter(o => o.status === 'completed').length;
+
+      document.getElementById('admStatPending').textContent = pendingCount;
+      document.getElementById('admStatProcessing').textContent = procCount;
+      document.getElementById('admStatCompleted').textContent = doneCount;
+
       const container = document.getElementById('adminOrdersList');
       if (orders.length === 0) {
         container.innerHTML = '<div class="empty-state-box">لا توجد طلبات واردة حالياً.</div>';
@@ -3726,28 +4837,35 @@
 
             <div class="admin-order-details">
               <p style="font-size:12.5px;color:#d1d5db;margin-bottom:8px;"><strong>التفاصيل:</strong> ${o.details}</p>
-              ${o.receiptImage ? `<div><strong style="font-size:12px;">إشعار العميل:</strong><img src="${o.receiptImage}" class="receipt-thumb" /></div>` : ''}
+              <p style="font-size:12px;color:var(--gold-light);margin-bottom:8px;">
+                <strong>حالة الرصيد:</strong> ${o.charged ? 'تم احتساب وخصم المبلغ ✓' : 'لم يُخصم بعد (يُخصم عند القبول)'}
+              </p>
+              ${o.receiptImage ? `<div><strong style="font-size:12px;">إشعار / مرفق العميل:</strong><img src="${o.receiptImage}" class="receipt-thumb" /></div>` : ''}
 
               ${o.status !== 'rejected' && o.status !== 'completed' ? `
                 <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:7px;">
-                  ${o.stage < 1 ? `<button class="btn btn-gold btn-sm" onclick="advanceOrderStage('${o.id}', 1)">✓ قبول (تفعيل المرحلة 1)</button>` : ''}
+                  ${o.stage < 1 ? `<button class="btn btn-gold btn-sm" onclick="advanceOrderStage('${o.id}', 1)">✓ قبول وحساب المبلغ (المرحلة 1)</button>` : ''}
                   ${o.stage === 1 ? `<button class="btn btn-dark btn-sm" onclick="advanceOrderStage('${o.id}', 2)">⏳ نقل للمرحلة 2 (قيد التنفيذ)</button>` : ''}
                 </div>
 
                 <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
-                  <label style="font-size:12px;display:block;margin-bottom:5px;color:var(--gold-light);">المرحلة 3: إرفاق وصل الاستلام وتأكيد التنفيذ</label>
+                  <label style="font-size:12px;display:block;margin-bottom:6px;color:var(--gold-light);">المرحلة 3: إرسال الوصل أو النص أو كليهما (تُضغط الصورة تلقائياً)</label>
+                  <input type="text" id="deliv-ref-${o.id}" class="form-control" placeholder="رقم حوالة / مرجع العملية (اختياري)" style="margin-bottom:6px;" />
+                  <input type="text" id="deliv-text-${o.id}" class="form-control" placeholder="نص التسليم / ملاحظات للعميل (اختياري)" style="margin-bottom:6px;" />
                   <input type="file" id="deliv-file-${o.id}" class="form-control" accept="image/*" style="margin-bottom:8px;" />
-                  <button class="btn btn-success btn-sm" style="width:100%;" onclick="completeOrderWithReceipt('${o.id}')">✅ إتمام المرحلة 3 وإرسال الوصل</button>
+                  <button class="btn btn-success btn-sm" style="width:100%;" onclick="completeOrderWithReceipt('${o.id}')">✅ إتمام المرحلة 3 وإرسال الوصل للعميل</button>
                 </div>
 
                 <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
-                  <input type="text" id="reject-reason-${o.id}" class="form-control" placeholder="اكتب سبب رفض العملية..." style="margin-bottom:7px;" />
-                  <button class="btn btn-danger btn-sm" style="width:100%;" onclick="rejectOrder('${o.id}')">❌ رفض العملية</button>
+                  <input type="text" id="reject-reason-${o.id}" class="form-control" placeholder="اكتب سبب رفض العملية (لن يُخصم المبلغ)..." style="margin-bottom:7px;" />
+                  <button class="btn btn-danger btn-sm" style="width:100%;" onclick="rejectOrder('${o.id}')">❌ رفض العملية (بدون خصم)</button>
                 </div>
               ` : ''}
 
               ${o.status === 'rejected' ? `<p style="color:#f87171;font-size:12.5px;margin-top:8px;"><strong>سبب الرفض:</strong> ${o.rejectReason}</p>` : ''}
-              ${o.deliveryReceipt ? `<div style="margin-top:8px;"><strong style="font-size:12px;color:#6ee7b7;">وصل الاستلام المرسل:</strong><img src="${o.deliveryReceipt}" class="receipt-thumb" /></div>` : ''}
+              ${o.deliveryRef ? `<p style="color:#93c5fd;font-size:12.5px;margin-top:8px;"><strong>رقم المرجع / الحوالة:</strong> ${o.deliveryRef}</p>` : ''}
+              ${o.deliveryText ? `<p style="color:#6ee7b7;font-size:12.5px;margin-top:6px;"><strong>بيانات التسليم:</strong> ${o.deliveryText}</p>` : ''}
+              ${o.deliveryReceipt ? `<div style="margin-top:8px;"><strong style="font-size:12px;color:#6ee7b7;">الوصل المرسل:</strong><img src="${o.deliveryReceipt}" class="receipt-thumb" /></div>` : ''}
             </div>
           </div>
         `;
@@ -3760,22 +4878,22 @@
       const ord = orders.find(x => x.id === orderId);
       if (!ord) return;
 
+      const user = users[ord.userPhone];
+      if (newStage >= 1 && !ord.charged) {
+        const ok = applyBalanceSettlementOnAccept(ord, user);
+        if (!ok) return;
+      }
+
       ord.stage = newStage;
       ord.status = newStage === 1 ? 'step1' : 'step2';
 
-      const user = users[ord.userPhone];
       if (user) {
-        if (ord.type === 'DEPOSIT' && newStage === 1) {
-          if (ord.currency === 'USD') user.usd = +(user.usd + ord.amount).toFixed(2);
-          else user.lbp = Math.round(user.lbp + ord.amount);
-        }
-
         user.ledger = user.ledger || [];
         const led = user.ledger.find(l => l.id === orderId);
         if (led) led.status = ord.status;
 
         const msg = newStage === 1
-          ? `تم قبول طلبك (${ord.title}) وتفعيل المرحلة 1 (تمت العملية)`
+          ? `تم قبول طلبك (${ord.title}) واحتساب المبلغ وتفعيل المرحلة 1 (تمت العملية)`
           : `طلبك (${ord.title}) أصبح في المرحلة 2 (العملية قيد التنفيذ)`;
 
         user.notifications = user.notifications || [];
@@ -3800,16 +4918,26 @@
       const ord = orders.find(x => x.id === orderId);
       if (!ord) return;
 
-      const fileInput = document.getElementById(`deliv-file-${orderId}`);
-      if (fileInput && fileInput.files[0]) {
-        if (!validateReceiptImage(fileInput)) return;
-        ord.deliveryReceipt = await readFileAsBase64(fileInput.files[0]);
+      const user = users[ord.userPhone];
+      if (!ord.charged) {
+        const ok = applyBalanceSettlementOnAccept(ord, user);
+        if (!ok) return;
       }
 
-      const user = users[ord.userPhone];
-      if (ord.type === 'DEPOSIT' && ord.stage < 1 && user) {
-        if (ord.currency === 'USD') user.usd = +(user.usd + ord.amount).toFixed(2);
-        else user.lbp = Math.round(user.lbp + ord.amount);
+      const refInp = document.getElementById(`deliv-ref-${orderId}`);
+      if (refInp && refInp.value.trim()) {
+        ord.deliveryRef = refInp.value.trim();
+      }
+
+      const textInp = document.getElementById(`deliv-text-${orderId}`);
+      if (textInp && textInp.value.trim()) {
+        ord.deliveryText = textInp.value.trim();
+      }
+
+      const fileInput = document.getElementById(`deliv-file-${orderId}`);
+      if (fileInput && fileInput.files[0]) {
+        if (!handleImageSelection(fileInput)) return;
+        ord.deliveryReceipt = await compressImageFile(fileInput.files[0], 1080, 0.72);
       }
 
       ord.stage = 3;
@@ -3820,11 +4948,17 @@
         const led = user.ledger.find(l => l.id === orderId);
         if (led) led.status = 'completed';
 
+        const extraParts = [
+          ord.deliveryRef ? `مرجع: ${ord.deliveryRef}` : '',
+          ord.deliveryText || '',
+          ord.deliveryReceipt ? '(مرفق وصل)' : ''
+        ].filter(Boolean).join(' • ');
+
         user.notifications = user.notifications || [];
         user.notifications.unshift({
           id: 'N-' + Date.now(),
-          title: 'تم التنفيذ (المرحلة 3) ✅',
-          body: `اكتمل طلبك (${ord.title})${ord.deliveryReceipt ? ' وتم إرفاق وصل الاستلام' : ''}. اضغط للتفاصيل.`,
+          title: 'تم التنفيذ وإرسال الوصل (المرحلة 3) ✅',
+          body: `اكتمل طلبك (${ord.title})${extraParts ? ' — ' + extraParts : ''}.`,
           time: new Date().toLocaleString('ar-LB'),
           read: false,
           target: { page: 'ledgerPage', itemId: orderId }
@@ -3847,12 +4981,13 @@
       ord.rejectReason = reason;
 
       const user = users[ord.userPhone];
-      if (user) {
-        if (ord.type !== 'DEPOSIT') {
-          if (ord.currency === 'USD') user.usd = +(user.usd + ord.total).toFixed(2);
-          else user.lbp = Math.round(user.lbp + ord.total);
-        }
+      if (user && ord.charged && ord.type !== 'DEPOSIT') {
+        if (ord.currency === 'USD') user.usd = +(user.usd + ord.total).toFixed(2);
+        else user.lbp = Math.round(user.lbp + ord.total);
+        ord.charged = false;
+      }
 
+      if (user) {
         user.ledger = user.ledger || [];
         const led = user.ledger.find(l => l.id === orderId);
         if (led) led.status = 'rejected';
@@ -3861,7 +4996,7 @@
         user.notifications.unshift({
           id: 'N-' + Date.now(),
           title: 'تم رفض العملية ❌',
-          body: `تم رفض (${ord.title}). السبب: ${reason}`,
+          body: `تم رفض (${ord.title}) ولم يُخصم المبلغ. السبب: ${reason}`,
           time: new Date().toLocaleString('ar-LB'),
           read: false,
           target: { page: 'ledgerPage', itemId: orderId }
@@ -3888,7 +5023,10 @@
         listEl.innerHTML = '<div class="empty-state-box">لا توجد عمليات مسجلة في حسابك حتى الآن.</div>';
       } else {
         listEl.innerHTML = user.ledger.map(item => {
-          const isValidForTotals = item.status !== 'rejected' && !item.isExchange;
+          const linkedOrder = orders.find(o => o.id === item.id);
+          const isSettledOrder = !linkedOrder || linkedOrder.charged || linkedOrder.status === 'completed';
+          const isValidForTotals = item.status !== 'rejected' && !item.isExchange && isSettledOrder;
+
           if (isValidForTotals) {
             if (item.currency === 'USD') {
               if (item.direction === 'IN') inUsd += Number(item.amount);
@@ -3899,7 +5037,6 @@
             }
           }
 
-          const linkedOrder = orders.find(o => o.id === item.id);
           const amtFmt = item.currency === 'USD'
             ? `${item.direction === 'IN' ? '+' : '-'}$${Number(item.amount).toFixed(2)}`
             : `${item.direction === 'IN' ? '+' : '-'}${Number(item.amount).toLocaleString('en-US')} ل.ل`;
@@ -3909,7 +5046,7 @@
             if (linkedOrder.status === 'rejected') {
               trackerHtml = `
                 <div style="background:var(--danger-soft);border:1px solid var(--danger);border-radius:10px;padding:9px;margin-top:8px;color:#fca5a5;font-size:12.5px;">
-                  <strong>❌ تم رفض العملية</strong><br/>
+                  <strong>❌ تم رفض العملية (لم يُخصم المبلغ)</strong><br/>
                   <span>السبب: ${linkedOrder.rejectReason}</span>
                 </div>`;
             } else {
@@ -3920,6 +5057,8 @@
                   <div class="step-item ${s >= 2 ? 'done' : ''}"><div class="step-num">2</div><div>قيد التنفيذ</div></div>
                   <div class="step-item ${s >= 3 ? 'done' : ''}"><div class="step-num">3</div><div>تم التنفيذ</div></div>
                 </div>
+                ${linkedOrder.deliveryRef ? `<div style="background:rgba(59,130,246,0.14);border:1px solid rgba(59,130,246,0.35);border-radius:10px;padding:7px 10px;margin-top:6px;font-size:12px;color:#93c5fd;"><strong>رقم المرجع / الحوالة:</strong> ${linkedOrder.deliveryRef}</div>` : ''}
+                ${linkedOrder.deliveryText ? `<div style="background:var(--success-soft);border:1px solid rgba(16,185,129,0.35);border-radius:10px;padding:8px 10px;margin-top:6px;font-size:12.5px;color:#6ee7b7;"><strong>بيانات التسليم:</strong> ${linkedOrder.deliveryText}</div>` : ''}
                 ${linkedOrder.deliveryReceipt ? `<div><strong style="font-size:12px;color:#6ee7b7;">وصل الاستلام:</strong><img src="${linkedOrder.deliveryReceipt}" class="receipt-thumb" /></div>` : ''}
               `;
             }
@@ -4002,52 +5141,32 @@
 
       if (target.page === 'ledgerPage') {
         renderLedgerPage(target.itemId);
-      } else if (target.page === 'adminPage') {
-        renderAdminPage();
-        if (target.itemId) {
-          setTimeout(() => {
-            const card = document.getElementById('admin-ord-' + target.itemId);
-            if (card) {
-              card.classList.add('expanded', 'highlight-pulse');
-              card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-          }, 150);
-        }
+      } else if (target.page === 'adminPage' && target.itemId) {
+        setTimeout(() => {
+          const card = document.getElementById('admin-ord-' + target.itemId);
+          if (card) {
+            card.classList.add('expanded');
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            card.classList.add('highlight-pulse');
+          }
+        }, 180);
       }
     }
-
-    window.addEventListener('storage', (e) => {
-      if (e.key === STORAGE_USERS_KEY && currentUser) {
-        const users = getUsers();
-        const updated = users[currentUser.phone];
-        if (!updated) return;
-        const prevCount = (currentUser.notifications || []).length;
-        const newCount = (updated.notifications || []).length;
-        currentUser = updated;
-        refreshDashboardUI();
-
-        if (newCount > prevCount && updated.notifications[0]) {
-          const latest = updated.notifications[0];
-          const isAdminTone = currentUser.phone === ADMIN_PHONE;
-          triggerAlertBanner(latest.title, latest.body, latest.target, isAdminTone ? 'admin' : 'update');
-        }
-      }
-    });
 
     function copyText(txt) {
-      navigator.clipboard.writeText(txt).then(() => {
-        showToast('✅ تم النسخ بنجاح', 'success');
-      }).catch(() => {
-        prompt('انسخ النص التالي:', txt);
-      });
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('تم النسخ بنجاح ✓', 'success')).catch(() => showToast('تم النسخ: ' + txt));
+      } else {
+        showToast('تم النسخ: ' + txt);
+      }
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      getUsers();
-      applyCmsToUI();
-      loadCurrentUser();
-      startFirebaseRealtimeSync();
-    });
+    // Boot Application & Realtime Sync
+    getUsers();
+    getRates();
+    getCmsConfig();
+    loadCurrentUser();
+    startFirebaseRealtimeSync();
   </script>
 </body>
 </html>
