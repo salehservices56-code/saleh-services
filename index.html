@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#09090b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -24,7 +24,7 @@
       --gold-dark: #ca8a04;
       --gold-soft: rgba(234, 179, 8, 0.14);
       --border: rgba(255, 255, 255, 0.08);
-      --border-gold: rgba(234, 179, 8, 0.35);
+      --border-gold: rgba(234, 179, 8, 0.36);
       --text-main: #f4f4f6;
       --text-muted: #9ca3af;
       --success: #10b981;
@@ -53,6 +53,7 @@
       min-height: 100vh;
       overflow-x: hidden;
       overscroll-behavior-y: contain;
+      padding-bottom: env(safe-area-inset-bottom);
     }
 
     .ltr {
@@ -60,18 +61,34 @@
       font-family: 'Inter', 'Cairo', sans-serif;
     }
 
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Interactive Gold Spiderweb & Particles Overlay (Non-blocking above cards) */
+    #goldNetworkCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.95;
+    }
+
     /* Brand Logo T Gold on Black */
     .tapex-logo-badge {
-      width: 54px;
-      height: 54px;
+      width: 56px;
+      height: 56px;
       border-radius: 16px;
       background: #000000;
       border: 1.5px solid var(--gold);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 20px rgba(234, 179, 8, 0.22);
+      box-shadow: 0 6px 24px rgba(234, 179, 8, 0.28);
       flex-shrink: 0;
+      overflow: hidden;
     }
     .tapex-logo-badge.sm {
       width: 38px;
@@ -81,7 +98,7 @@
     .tapex-logo-badge span {
       font-family: 'Inter', sans-serif;
       font-weight: 900;
-      font-size: 30px;
+      font-size: 31px;
       line-height: 1;
       background: linear-gradient(135deg, #fef08a 0%, #eab308 50%, #a16207 100%);
       -webkit-background-clip: text;
@@ -91,21 +108,27 @@
     .tapex-logo-badge.sm span {
       font-size: 21px;
     }
+    .tapex-logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
-    /* In-App Toast Banner */
+    /* In-App Toast & Banner */
     #inAppBanner {
       position: fixed;
-      top: -110px;
+      top: -120px;
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 24px);
       max-width: 460px;
-      background: #16161d;
+      background: rgba(22, 22, 29, 0.96);
+      backdrop-filter: blur(12px);
       border: 1.5px solid var(--gold);
       border-radius: 14px;
       padding: 12px 14px;
       z-index: 9999;
-      box-shadow: 0 14px 34px rgba(0,0,0,0.75);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.8);
       display: flex;
       align-items: center;
       gap: 11px;
@@ -113,7 +136,41 @@
       transition: top 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
     #inAppBanner.show {
-      top: 14px;
+      top: calc(14px + env(safe-area-inset-top));
+    }
+
+    #appToast {
+      position: fixed;
+      bottom: -90px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 430px;
+      background: #181820;
+      border: 1px solid var(--border-gold);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      z-index: 9998;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+      transition: bottom 0.28s ease;
+      pointer-events: none;
+    }
+    #appToast.show {
+      bottom: calc(22px + env(safe-area-inset-bottom));
+    }
+    #appToast.error {
+      border-color: var(--danger);
+      background: #231215;
+      color: #fca5a5;
+    }
+    #appToast.success {
+      border-color: var(--success);
+      background: #10241d;
+      color: #6ee7b7;
     }
 
     /* Auth Screen (English) */
@@ -124,16 +181,21 @@
       align-items: center;
       justify-content: center;
       padding: 24px 16px;
-      background: radial-gradient(circle at top, rgba(234,179,8,0.12), transparent 55%), var(--bg-main);
+      background: radial-gradient(circle at top, rgba(234,179,8,0.14), transparent 55%), var(--bg-main);
+      position: relative;
+      z-index: 10;
     }
     .auth-card {
       width: 100%;
       max-width: 420px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: rgba(18, 18, 22, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-gold);
       border-radius: 22px;
       padding: 28px 22px;
       box-shadow: var(--shadow);
+      position: relative;
+      z-index: 12;
     }
     .auth-header {
       text-align: center;
@@ -203,10 +265,11 @@
       font-size: 14px;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
     .form-control:focus {
       border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.12);
     }
     .eye-btn {
       position: absolute;
@@ -233,7 +296,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.12s, opacity 0.2s;
+      transition: transform 0.12s, opacity 0.2s, box-shadow 0.2s;
     }
     .btn:active {
       transform: scale(0.98);
@@ -241,6 +304,7 @@
     .btn-gold {
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
       color: #000;
+      box-shadow: 0 6px 18px rgba(234, 179, 8, 0.22);
     }
     .btn-dark {
       background: var(--bg-card-2);
@@ -284,7 +348,9 @@
       max-width: 520px;
       margin: 0 auto;
       min-height: 100vh;
-      padding-bottom: 40px;
+      padding-bottom: 45px;
+      position: relative;
+      z-index: 10;
     }
 
     /* Top Header */
@@ -292,10 +358,10 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(9, 9, 11, 0.92);
-      backdrop-filter: blur(12px);
+      background: rgba(9, 9, 11, 0.9);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -335,6 +401,10 @@
       cursor: pointer;
       position: relative;
       font-size: 18px;
+      transition: border-color 0.2s;
+    }
+    .icon-btn:active {
+      border-color: var(--gold);
     }
     .badge-count {
       position: absolute;
@@ -353,12 +423,48 @@
       justify-content: center;
     }
 
+    /* PWA Install Banner */
+    #pwaInstallBar {
+      display: none;
+      margin: 12px 16px 0;
+      background: linear-gradient(135deg, rgba(234,179,8,0.16), rgba(18,18,22,0.95));
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 10px 13px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Edit Mode Indicator Bar */
+    #editModeBanner {
+      display: none;
+      margin: 12px 16px 0;
+      background: rgba(234, 179, 8, 0.16);
+      border: 1.5px dashed var(--gold);
+      border-radius: 13px;
+      padding: 9px 12px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--gold-light);
+      font-weight: 800;
+    }
+    body.edit-mode-active #editModeBanner {
+      display: flex;
+    }
+    body.edit-mode-active .editable-target {
+      outline: 1.5px dashed var(--gold);
+      outline-offset: 3px;
+      cursor: pointer;
+    }
+
     /* Three-Dots Dropdown */
     .dots-menu {
       position: fixed;
-      top: 64px;
+      top: calc(64px + env(safe-area-inset-top));
       left: 16px;
-      width: 235px;
+      width: 245px;
       background: #16161d;
       border: 1px solid var(--border-gold);
       border-radius: 15px;
@@ -393,16 +499,31 @@
       color: #f87171;
     }
 
-    /* Wallet Card */
+    /* Wallet Card with Ambient Gold Glow */
     .wallet-section {
       padding: 16px;
+      position: relative;
+    }
+    .wallet-section::before {
+      content: "";
+      position: absolute;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 82%;
+      height: 140px;
+      background: radial-gradient(circle, rgba(234,179,8,0.16) 0%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
     }
     .wallet-card {
+      position: relative;
+      z-index: 1;
       background: linear-gradient(145deg, #17171f 0%, #0d0d11 100%);
       border: 1px solid var(--border-gold);
       border-radius: 22px;
       padding: 18px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.5);
     }
     .wallet-user-row {
       display: flex;
@@ -428,9 +549,9 @@
       background: var(--gold-soft);
       color: var(--gold-light);
       border: 1px solid var(--border-gold);
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 99px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 800;
       direction: ltr;
     }
@@ -464,7 +585,7 @@
       color: var(--gold-light);
     }
 
-    /* Triple Action Box (Send Paper Plane, QR Code, Exchange Arrows) */
+    /* Triple Action Box */
     .triple-action-box {
       background: #0d0d11;
       border: 1px solid var(--border);
@@ -537,15 +658,19 @@
       text-align: center;
       gap: 8px;
       cursor: pointer;
-      transition: border-color 0.2s, transform 0.15s;
+      transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
     }
     .service-card:hover {
       border-color: var(--gold);
       transform: translateY(-2px);
     }
+    .service-card:active {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 18px rgba(234, 179, 8, 0.2);
+    }
     .service-icon {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 14px;
       background: var(--gold-soft);
       color: var(--gold-light);
@@ -553,6 +678,12 @@
       align-items: center;
       justify-content: center;
       font-size: 22px;
+      overflow: hidden;
+    }
+    .service-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
     .service-card h3 {
       font-size: 14px;
@@ -573,6 +704,11 @@
       overflow-y: auto;
       display: none;
       flex-direction: column;
+      animation: subpageSlide 0.22s ease-out;
+    }
+    @keyframes subpageSlide {
+      from { opacity: 0.7; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .subpage.open {
       display: flex;
@@ -583,7 +719,7 @@
       background: rgba(9, 9, 11, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 13px 16px;
+      padding: calc(13px + env(safe-area-inset-top)) 16px 13px;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -603,7 +739,7 @@
       justify-content: center;
     }
     .subpage-body {
-      padding: 16px;
+      padding: 16px 16px calc(30px + env(safe-area-inset-bottom));
       max-width: 520px;
       width: 100%;
       margin: 0 auto;
@@ -654,7 +790,7 @@
       color: var(--text-muted);
       font-family: inherit;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13.5px;
       cursor: pointer;
     }
     .curr-pill.active {
@@ -663,7 +799,7 @@
       color: var(--gold-light);
     }
 
-    /* Crypto Network Cards */
+    /* Crypto Network Cards (Used on Deposit Page) */
     .crypto-net-card {
       background: var(--bg-card);
       border: 1px solid var(--border-gold);
@@ -723,7 +859,33 @@
       color: #000;
     }
 
-    /* Admin Accordion Orders */
+    /* Admin Tabs & Accordion */
+    .admin-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-card);
+      padding: 5px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .admin-tab-btn {
+      padding: 9px 6px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .admin-tab-btn.active {
+      background: var(--gold);
+      color: #000;
+    }
+
     .admin-order-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -755,6 +917,39 @@
     }
     .admin-order-card.expanded .chevron-icon {
       transform: rotate(180deg);
+    }
+
+    /* Registered Users List Cards */
+    .user-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .user-stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 13px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .user-stat-box span {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+    }
+    .user-stat-box strong {
+      font-size: 14px;
+      color: var(--gold-light);
+      display: block;
+      margin-top: 3px;
+    }
+    .registered-user-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      margin-bottom: 9px;
     }
 
     /* Status Badges */
@@ -807,6 +1002,17 @@
       margin-top: 5px;
     }
 
+    /* Empty State Card */
+    .empty-state-box {
+      background: var(--bg-card);
+      border: 1px dashed var(--border-gold);
+      border-radius: 16px;
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
     /* Modals */
     .modal-backdrop {
       position: fixed;
@@ -830,6 +1036,8 @@
       border-radius: 20px;
       padding: 20px;
       box-shadow: var(--shadow);
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     /* Notification Item */
@@ -859,50 +1067,101 @@
 </head>
 <body>
 
+  <!-- Interactive Gold Spiderweb & Particles Canvas (Above cards, pointer-events: none) -->
+  <canvas id="goldNetworkCanvas"></canvas>
+
   <!-- In-App Notification Banner -->
   <div id="inAppBanner" onclick="handleBannerClick()">
-    <div class="tapex-logo-badge sm"><span>T</span></div>
+    <div class="tapex-logo-badge sm" id="bannerLogoSlot"><span>T</span></div>
     <div style="flex:1;">
       <strong id="bannerTitle" style="font-size:13.5px;color:#fff;display:block;">تنبيه جديد</strong>
       <span id="bannerBody" style="font-size:12px;color:#d1d5db;">اضغط لعرض التفاصيل</span>
     </div>
   </div>
 
+  <!-- Non-blocking In-App Toast -->
+  <div id="appToast"></div>
+
   <!-- AUTH SCREEN (ENGLISH) -->
   <div id="authScreen" class="ltr">
     <div class="auth-card">
       <div class="auth-header">
-        <div class="tapex-logo-badge"><span>T</span></div>
-        <div class="auth-title">Tapex</div>
-        <div class="auth-sub">Digital Financial & Transfer Wallet</div>
+        <div class="tapex-logo-badge" id="authLogoSlot"><span>T</span></div>
+        <div class="auth-title" id="authBrandTitle">Tapex</div>
+        <div class="auth-sub" id="authBrandSub">Digital Financial & Transfer Wallet</div>
       </div>
 
-      <div class="auth-tabs">
+      <div class="auth-tabs" id="authTabsBar">
         <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Sign In</button>
         <button class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Create Account</button>
       </div>
 
-      <div id="registerNameGroup" class="form-group" style="display:none;">
-        <label class="form-label">Full Name</label>
-        <input type="text" id="authFullName" class="form-control" placeholder="Enter your full name" />
-      </div>
+      <!-- Sign In / Register Fields -->
+      <div id="authStandardForm">
+        <div id="registerNameGroup" class="form-group" style="display:none;">
+          <label class="form-label">Full Name</label>
+          <input type="text" id="authFullName" class="form-control" placeholder="Enter your full name" />
+        </div>
 
-      <div class="form-group">
-        <label class="form-label">Phone Number</label>
-        <input type="tel" id="authPhone" class="form-control" placeholder="e.g. 78718429" />
-      </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" id="authPhone" class="form-control" placeholder="e.g. 78718429" />
+        </div>
 
-      <div class="form-group">
-        <label class="form-label">Password (min 8 chars, 1 uppercase, 1 number, 1 symbol like $ @ #)</label>
-        <div class="input-wrap">
-          <input type="password" id="authPassword" class="form-control" placeholder="Enter password" />
-          <button type="button" class="eye-btn" onclick="togglePasswordVisibility('authPassword', this)">👁️</button>
+        <div id="registerEmailGroup" class="form-group" style="display:none;">
+          <label class="form-label">Recovery Email Address</label>
+          <input type="email" id="authEmail" class="form-control" placeholder="name@example.com" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password (min 8 chars, 1 uppercase, 1 number, 1 symbol like $ @ #)</label>
+          <div class="input-wrap">
+            <input type="password" id="authPassword" class="form-control" placeholder="Enter password" />
+            <button type="button" class="eye-btn" onclick="togglePasswordVisibility('authPassword', this)">👁️</button>
+          </div>
+        </div>
+
+        <div id="authError" style="color:#f87171;font-size:12.5px;margin-bottom:10px;display:none;"></div>
+
+        <button class="btn btn-gold" id="authSubmitBtn" onclick="submitAuth()">Sign In to Tapex</button>
+
+        <div id="forgotLinkWrap" style="text-align:center;margin-top:12px;">
+          <button type="button" onclick="toggleForgotView(true)" style="background:none;border:none;color:var(--gold-light);font-size:13px;font-weight:700;cursor:pointer;text-decoration:underline;">
+            Forgot Password? Recover via Email
+          </button>
         </div>
       </div>
 
-      <div id="authError" style="color:#f87171;font-size:12.5px;margin-bottom:10px;display:none;"></div>
+      <!-- Password Recovery From Outside via Linked Email -->
+      <div id="authRecoveryForm" style="display:none;">
+        <h3 style="font-size:16px;color:var(--gold-light);margin-bottom:6px;text-align:center;">Reset Password via Email</h3>
+        <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:14px;text-align:center;">
+          Enter your registered phone number and linked recovery email to set a new password.
+        </p>
 
-      <button class="btn btn-gold" id="authSubmitBtn" onclick="submitAuth()">Sign In to Tapex</button>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" id="recPhone" class="form-control" placeholder="e.g. 78718429" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Linked Email Address</label>
+          <input type="email" id="recEmail" class="form-control" placeholder="name@example.com" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">New Password (8+ chars, 1 uppercase, 1 number, 1 symbol)</label>
+          <div class="input-wrap">
+            <input type="password" id="recNewPassword" class="form-control" placeholder="Enter new password" />
+            <button type="button" class="eye-btn" onclick="togglePasswordVisibility('recNewPassword', this)">👁️</button>
+          </div>
+        </div>
+
+        <div id="recError" style="color:#f87171;font-size:12.5px;margin-bottom:10px;display:none;"></div>
+
+        <button class="btn btn-gold" onclick="submitPasswordRecovery()">Reset Password</button>
+        <button type="button" class="btn btn-dark" style="margin-top:8px;" onclick="toggleForgotView(false)">Back to Sign In</button>
+      </div>
     </div>
   </div>
 
@@ -911,9 +1170,9 @@
     <!-- Top Bar -->
     <header class="top-bar">
       <div class="brand-cluster">
-        <div class="tapex-logo-badge sm"><span>T</span></div>
-        <div class="brand-title-wrap">
-          <h1>Tapex</h1>
+        <div class="tapex-logo-badge sm editable-target" id="headerLogoSlot" onclick="handleHeaderBrandClick()"><span>T</span></div>
+        <div class="brand-title-wrap editable-target" onclick="handleHeaderBrandClick()">
+          <h1 id="headerBrandName">Tapex</h1>
           <span id="roleBadge">محفظة رقمية</span>
         </div>
       </div>
@@ -927,10 +1186,27 @@
       </div>
     </header>
 
+    <!-- PWA Install Bar -->
+    <div id="pwaInstallBar">
+      <div style="font-size:12.5px;">
+        <strong style="color:var(--gold-light);display:block;">تثبيت تطبيق Tapex</strong>
+        <span style="color:#d1d5db;">أضف التطبيق إلى الشاشة الرئيسية للوصول السريع</span>
+      </div>
+      <button class="btn btn-gold btn-sm" onclick="triggerPwaInstall()">تثبيت</button>
+    </div>
+
+    <!-- Admin Edit Mode Active Banner -->
+    <div id="editModeBanner">
+      <span>✏️ وضع التعديل السريع مفعّل — اضغط على أي خدمة أو باقة لتعديلها</span>
+      <button class="btn btn-dark btn-sm" onclick="toggleAdminEditMode(false)">إنهاء</button>
+    </div>
+
     <!-- Three Dots Menu -->
     <div class="dots-menu" id="dotsMenu">
       <button class="menu-item" onclick="openSubpage('ledgerPage'); closeDotsMenu();">📜 سجل العمليات</button>
-      <button class="menu-item" id="adminMenuBtn" style="display:none;" onclick="openSubpage('adminPage'); closeDotsMenu();">🛡️ لوحة الإدارة والطلبات</button>
+      <button class="menu-item" onclick="openSubpage('securityPage'); closeDotsMenu();">🔐 تغيير كلمة المرور والأمان</button>
+      <button class="menu-item" id="adminMenuBtn" style="display:none;" onclick="openSubpage('adminPage'); closeDotsMenu();">🛡️ لوحة الإدارة والحسابات</button>
+      <button class="menu-item" id="adminEditToggleBtn" style="display:none;" onclick="toggleAdminEditMode(); closeDotsMenu();">✏️ تفعيل وضع التعديل السريع</button>
       <button class="menu-item" onclick="toggleSoundSetting(); closeDotsMenu();" id="menuSoundBtn">🔊 صوت الإشعارات: مفعّل</button>
       <button class="menu-item danger" onclick="promptLogout(); closeDotsMenu();">🚪 تسجيل الخروج</button>
     </div>
@@ -943,17 +1219,17 @@
             <strong id="displayUserName">المستخدم</strong>
             <small id="displayUserPhone" class="ltr" style="text-align:right;">-</small>
           </div>
-          <span class="acc-id-pill" id="displayAccountId">TX-0000</span>
+          <span class="acc-id-pill num" id="displayAccountId">T-00001</span>
         </div>
 
         <div class="balances-grid">
           <div class="bal-box usd">
             <span>الرصيد بالدولار</span>
-            <strong id="balUsd">$0.00</strong>
+            <strong id="balUsd" class="num">$0.00</strong>
           </div>
           <div class="bal-box">
             <span>الرصيد باللبناني</span>
-            <strong id="balLbp">0 ل.ل</strong>
+            <strong id="balLbp" class="num">0 ل.ل</strong>
           </div>
         </div>
 
@@ -1003,36 +1279,36 @@
       <span>الخدمات المالية والرقمية</span>
     </div>
 
-    <div class="services-grid">
-      <div class="service-card" onclick="openSubpage('whishPage')">
-        <div class="service-icon">💸</div>
-        <h3>تحويل Whish Money</h3>
-        <p>W2W رقم محفظة أو Cash Draw</p>
+    <div class="services-grid" id="servicesGridContainer">
+      <div class="service-card editable-target" onclick="handleServiceCardClick('whish', 'whishPage')">
+        <div class="service-icon" id="srv-icon-whish">💸</div>
+        <h3 id="srv-title-whish">تحويل Whish Money</h3>
+        <p id="srv-desc-whish">W2W رقم محفظة أو Cash Draw</p>
       </div>
 
-      <div class="service-card" onclick="openSubpage('syriaPage')">
-        <div class="service-icon">🇸🇾</div>
-        <h3>حوالات إلى سوريا</h3>
-        <p>الهرم، الفؤاد، الشام كاش، داخلية</p>
+      <div class="service-card editable-target" onclick="handleServiceCardClick('syria', 'syriaPage')">
+        <div class="service-icon" id="srv-icon-syria">🇸🇾</div>
+        <h3 id="srv-title-syria">حوالات إلى سوريا</h3>
+        <p id="srv-desc-syria">حوالات داخلية، الشام كاش، الهرم وفؤاد</p>
       </div>
 
-      <div class="service-card" onclick="openSubpage('cryptoPage')">
-        <div class="service-icon">🪙</div>
-        <h3>العملات الرقمية</h3>
-        <p>Binance USDT (BEP20 / TRC20)</p>
+      <div class="service-card editable-target" onclick="handleServiceCardClick('crypto', 'cryptoPage')">
+        <div class="service-icon" id="srv-icon-crypto">🪙</div>
+        <h3 id="srv-title-crypto">العملات الرقمية</h3>
+        <p id="srv-desc-crypto">تحويل USDT (BEP20 / TRC20)</p>
       </div>
 
-      <div class="service-card" onclick="openSubpage('catalogPage')">
-        <div class="service-icon">🎮</div>
-        <h3>تعبئة وشحن رقمي</h3>
-        <p>ألفا، تاتش، ألعاب واشتراكات</p>
+      <div class="service-card editable-target" onclick="handleServiceCardClick('catalog', 'catalogPage')">
+        <div class="service-icon" id="srv-icon-catalog">🎮</div>
+        <h3 id="srv-title-catalog">تعبئة وشحن رقمي</h3>
+        <p id="srv-desc-catalog">ألفا، تاتش، ألعاب واشتراكات</p>
       </div>
     </div>
   </div>
 
   <!-- ==================== SUBPAGES ==================== -->
 
-  <!-- 1. P2P SEND PAGE (Account to Account by Phone, 0% Fee) -->
+  <!-- 1. P2P SEND PAGE -->
   <div id="p2pSendPage" class="subpage">
     <div class="subpage-header">
       <button class="back-btn" onclick="goBackStep()">→</button>
@@ -1087,7 +1363,7 @@
       <div style="background:var(--bg-card);border:1px solid var(--border-gold);border-radius:20px;padding:24px 16px;margin-bottom:16px;">
         <div class="tapex-logo-badge sm" style="margin-bottom:10px;"><span>T</span></div>
         <h3 id="qrUserName" style="font-size:17px;margin-bottom:4px;">-</h3>
-        <p id="qrUserPhone" class="ltr" style="color:var(--gold-light);font-weight:800;margin-bottom:14px;">-</p>
+        <p id="qrUserPhone" class="ltr num" style="color:var(--gold-light);font-weight:800;margin-bottom:14px;">-</p>
 
         <div style="background:#fff;padding:14px;border-radius:16px;display:inline-block;">
           <canvas id="qrCanvas" width="210" height="210"></canvas>
@@ -1105,7 +1381,7 @@
     </div>
   </div>
 
-  <!-- 3. CURRENCY EXCHANGE PAGE (89,500 / 90,000) -->
+  <!-- 3. CURRENCY EXCHANGE PAGE -->
   <div id="exchangePage" class="subpage">
     <div class="subpage-header">
       <button class="back-btn" onclick="goBackStep()">→</button>
@@ -1115,12 +1391,12 @@
       <div style="background:var(--bg-card);border:1px solid var(--border-gold);border-radius:14px;padding:12px;margin-bottom:14px;display:flex;justify-content:space-around;text-align:center;">
         <div>
           <span style="font-size:12px;color:var(--text-muted);display:block;">بيع الدولار ($ ➔ ل.ل)</span>
-          <strong style="color:var(--gold-light);font-size:16px;">89,500 ل.ل</strong>
+          <strong class="num" id="sellRateDisplay" style="color:var(--gold-light);font-size:16px;">89,500 ل.ل</strong>
         </div>
         <div style="width:1px;background:var(--border);"></div>
         <div>
           <span style="font-size:12px;color:var(--text-muted);display:block;">شراء الدولار (ل.ل ➔ $)</span>
-          <strong style="color:var(--success);font-size:16px;">90,000 ل.ل</strong>
+          <strong class="num" id="buyRateDisplay" style="color:var(--success);font-size:16px;">90,000 ل.ل</strong>
         </div>
       </div>
 
@@ -1139,14 +1415,14 @@
 
       <div style="background:var(--bg-card-2);border:1px solid var(--border);border-radius:13px;padding:13px;margin-bottom:14px;">
         <span style="font-size:12px;color:var(--text-muted);display:block;">المبلغ الناتج الذي سيُضاف لرصيدك:</span>
-        <strong id="exResultPreview" style="font-size:20px;color:var(--gold-light);display:block;margin-top:4px;">0 ل.ل</strong>
+        <strong id="exResultPreview" class="num" style="font-size:20px;color:var(--gold-light);display:block;margin-top:4px;">0 ل.ل</strong>
       </div>
 
       <button class="btn btn-gold" onclick="executeExchange()">تنفيذ تصريف الرصيد</button>
     </div>
   </div>
 
-  <!-- 4. DEPOSIT / ADD CREDIT PAGE (Unified Gateways + USD/LBP + Binance BEP20/TRC20) -->
+  <!-- 4. DEPOSIT / ADD CREDIT PAGE (KEPT UNCHANGED AS REQUESTED) -->
   <div id="depositPage" class="subpage">
     <div class="subpage-header">
       <button class="back-btn" onclick="goBackStep()">→</button>
@@ -1169,7 +1445,6 @@
         </button>
       </div>
 
-      <!-- Fiat Currency Selection (Shown for WISH, BOB Finance, OMT) -->
       <div id="fiatDepositBox">
         <label class="form-label">اختر عملة الإيداع</label>
         <div class="currency-toggle">
@@ -1177,11 +1452,11 @@
           <button type="button" class="curr-pill" id="depCurrLbp" onclick="setDepositCurrency('LBP')">لبناني (ل.ل LBP)</button>
         </div>
         <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:11px;margin-bottom:12px;font-size:13px;">
-          رقم التحويل المعتمد: <strong class="ltr" style="color:var(--gold-light);">78718429</strong>
+          رقم التحويل المعتمد: <strong class="ltr num" style="color:var(--gold-light);">78718429</strong>
         </div>
       </div>
 
-      <!-- Binance USDT Dual Networks Box -->
+      <!-- Binance USDT Dual Networks Box on Deposit Page -->
       <div id="binanceDepositBox" style="display:none;margin-bottom:12px;">
         <div class="crypto-net-card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -1222,7 +1497,7 @@
     </div>
   </div>
 
-  <!-- 5. WHISH MONEY TRANSFER PAGE (W2W & Cash Draw, 1% Fee) -->
+  <!-- 5. WHISH MONEY TRANSFER PAGE -->
   <div id="whishPage" class="subpage">
     <div class="subpage-header">
       <button class="back-btn" onclick="goBackStep()">→</button>
@@ -1262,12 +1537,12 @@
 
       <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;font-size:13px;">
         <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
-          <span>عمولة Whish (<span id="whishRateDisplay">1</span>%):</span>
-          <strong id="whishFeeDisplay" style="color:var(--gold-light);">$0.00</strong>
+          <span>عمولة Whish (<span id="whishRateDisplay" class="num">1</span>%):</span>
+          <strong id="whishFeeDisplay" class="num" style="color:var(--gold-light);">$0.00</strong>
         </div>
         <div style="display:flex;justify-content:space-between;">
           <span>الإجمالي المخصوم من رصيدك:</span>
-          <strong id="whishTotalDisplay" style="color:#fff;">$0.00</strong>
+          <strong id="whishTotalDisplay" class="num" style="color:#fff;">$0.00</strong>
         </div>
       </div>
 
@@ -1280,7 +1555,7 @@
     </div>
   </div>
 
-  <!-- 6. SYRIA TRANSFERS PAGE (3% Default Commission) -->
+  <!-- 6. SYRIA TRANSFERS PAGE -->
   <div id="syriaPage" class="subpage">
     <div class="subpage-header">
       <button class="back-btn" onclick="goBackStep()">→</button>
@@ -1289,82 +1564,82 @@
     <div class="subpage-body">
       <div class="form-group">
         <label class="form-label">جهة التحويل في سوريا</label>
-        <select id="syriaProvider" class="form-control" onchange="updateSyriaSummary()">
-          <option value="الهرم">شركة الهرم</option>
-          <option value="الفؤاد">شركة الفؤاد</option>
-          <option value="الشام كاش">الشام كاش (Sham Cash)</option>
-          <option value="حوالات داخلية">حوالات داخلية</option>
+        <select id="syriaProvider" class="form-control" onchange="onSyriaProviderChange()">
+          <option value="حوالات داخلية">حوالات داخلية (استلام سوري / $)</option>
+          <option value="الشام كاش">الشام كاش (استلام سوري / $)</option>
+          <option value="الهرم">الهرم (حصراً بالعملة السورية)</option>
+          <option value="فؤاد">فؤاد (حصراً بالعملة السورية)</option>
         </select>
       </div>
 
-      <div class="form-group">
-        <label class="form-label">اسم المستلم الثلاثي الكامل</label>
-        <input type="text" id="syriaReceiverName" class="form-control" placeholder="الاسم الكامل للمستلم" />
+      <div class="form-group" id="syriaCurrencyGroup">
+        <label class="form-label">عملة استلام المستلم في سوريا</label>
+        <div class="currency-toggle">
+          <button type="button" class="curr-pill active" id="syriaRecCurrUsd" onclick="setSyriaReceiverCurrency('USD')">دولار أمريكي ($ USD)</button>
+          <button type="button" class="curr-pill" id="syriaRecCurrSyp" onclick="setSyriaReceiverCurrency('SYP')">ليرة سورية (ل.س SYP)</button>
+        </div>
+        <small id="syriaCurrencyHint" style="display:block;margin-top:5px;font-size:12px;color:var(--gold-light);"></small>
       </div>
 
       <div class="form-group">
-        <label class="form-label">رقم هاتف المستلم / المحفظة</label>
-        <input type="tel" id="syriaReceiverPhone" class="form-control ltr" style="text-align:right;" placeholder="09xxxxxxxx" />
+        <label class="form-label">اسم المستلم بالعربي</label>
+        <input type="text" id="syriaReceiverName" class="form-control" placeholder="اكتب اسم المستلم الثلاثي بالعربي" />
       </div>
 
       <div class="form-group">
-        <label class="form-label">المحافظة / الوجهة</label>
-        <input type="text" id="syriaCity" class="form-control" placeholder="دمشق، حلب، حمص، اللاذقية..." />
+        <label class="form-label">الرقم (09**********)</label>
+        <input type="tel" id="syriaReceiverPhone" class="form-control ltr" style="text-align:right;" placeholder="09xxxxxxxx" maxlength="10" />
       </div>
 
       <div class="form-group">
-        <label class="form-label">المبلغ بالدولار ($ USD)</label>
+        <label class="form-label">المحافظة</label>
+        <input type="text" id="syriaGovernorate" class="form-control" placeholder="مثال: دمشق، ريف دمشق، حلب، حمص، طرطوس، اللاذقية..." />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">المنطقة</label>
+        <input type="text" id="syriaArea" class="form-control" placeholder="أدخل المنطقة أو الحي" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">تفاصيل أخرى</label>
+        <textarea id="syriaExtraDetails" class="form-control" rows="2" placeholder="أي ملاحظات أو تفاصيل إضافية للتسليم"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">المبلغ المرسل من رصيدك ($ USD)</label>
         <input type="number" id="syriaAmount" class="form-control ltr" style="text-align:right;" placeholder="0.00" oninput="updateSyriaSummary()" />
       </div>
 
       <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;font-size:13px;">
         <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
-          <span>العمولة (<span id="syriaRateDisplay">3</span>%):</span>
-          <strong id="syriaFeeDisplay" style="color:var(--gold-light);">$0.00</strong>
+          <span>العمولة (<span id="syriaRateDisplay" class="num">3</span>%):</span>
+          <strong id="syriaFeeDisplay" class="num" style="color:var(--gold-light);">$0.00</strong>
         </div>
         <div style="display:flex;justify-content:space-between;">
           <span>الإجمالي المخصوم:</span>
-          <strong id="syriaTotalDisplay" style="color:#fff;">$0.00</strong>
+          <strong id="syriaTotalDisplay" class="num" style="color:#fff;">$0.00</strong>
         </div>
       </div>
 
       <div class="disclaimer-box">
         <strong>⚠️ تنبيه خطورة الخطأ وإخلاء المسؤولية:</strong>
-        يرجى مراجعة اسم المستلم الثلاثي ورقم الهاتف والوجهة بعناية شديدة. يتحمل المرسل وحده مسؤولية دقة البيانات المدخلة، ويخلي Tapex مسؤوليته عن أي خطأ ناتج عن معلومات غير صحيحة.
+        يرجى مراجعة اسم المستلم بالعربي، الرقم (09**********)، المحافظة، المنطقة، وعملة الاستلام بدقة. يتحمل المرسل وحده مسؤولية أي خطأ في البيانات المدخلة.
       </div>
 
       <button class="btn btn-gold" onclick="prepareSyriaOrder()">إرسال الحوالة إلى سوريا</button>
     </div>
   </div>
 
-  <!-- 7. CRYPTO TRANSFERS PAGE -->
+  <!-- 7. CRYPTO TRANSFERS PAGE (ONLY NETWORK SELECTION, TARGET WALLET INPUT, AMOUNT, FEE & SEND) -->
   <div id="cryptoPage" class="subpage">
     <div class="subpage-header">
       <button class="back-btn" onclick="goBackStep()">→</button>
-      <h2>العملات الرقمية (Binance USDT)</h2>
+      <h2>تحويل العملات الرقمية (USDT)</h2>
     </div>
     <div class="subpage-body">
-      <div style="background:var(--bg-card);border:1px solid var(--border-gold);border-radius:14px;padding:12px;margin-bottom:14px;">
-        <strong style="font-size:13.5px;color:var(--gold-light);display:block;margin-bottom:8px;">عناوين محفظة Tapex الرسمية على Binance:</strong>
-        <div class="crypto-net-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="font-size:12.5px;">BEP20 (BNB Smart Chain)</strong>
-            <button type="button" class="btn btn-dark btn-sm" onclick="copyText('0x5bfe13f0e034ab83430454f0e21888e8d30072ef')">نسخ</button>
-          </div>
-          <div class="crypto-addr-box">0x5bfe13f0e034ab83430454f0e21888e8d30072ef</div>
-        </div>
-        <div class="crypto-net-card" style="margin-bottom:0;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="font-size:12.5px;">TRC20 (Tron)</strong>
-            <button type="button" class="btn btn-dark btn-sm" onclick="copyText('TCirV9DBbawSi1Ycjky8JAQwtEq97szpgk')">نسخ</button>
-          </div>
-          <div class="crypto-addr-box">TCirV9DBbawSi1Ycjky8JAQwtEq97szpgk</div>
-        </div>
-      </div>
-
-      <h3 style="font-size:15px;margin-bottom:10px;">طلب سحب / إرسال USDT إلى محفظتك</h3>
       <div class="form-group">
-        <label class="form-label">اختر الشبكة</label>
+        <label class="form-label">اختر طريقة / شبكة التحويل</label>
         <select id="cryptoWithdrawNet" class="form-control">
           <option value="BEP20">BEP20 (BNB Smart Chain)</option>
           <option value="TRC20">TRC20 (Tron)</option>
@@ -1372,7 +1647,7 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label">عنوان محفظتك المستلمة (Wallet Address)</label>
+        <label class="form-label">عنوان المحفظة المراد التحويل إليها</label>
         <input type="text" id="cryptoWithdrawAddr" class="form-control ltr" placeholder="0x... أو T..." />
       </div>
 
@@ -1383,12 +1658,12 @@
 
       <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:11px;margin-bottom:12px;font-size:13px;">
         <div style="display:flex;justify-content:space-between;">
-          <span>العمولة (<span id="cryptoRateDisplay">2</span>%):</span>
-          <strong id="cryptoFeeDisplay" style="color:var(--gold-light);">$0.00</strong>
+          <span>العمولة (<span id="cryptoRateDisplay" class="num">2</span>%):</span>
+          <strong id="cryptoFeeDisplay" class="num" style="color:var(--gold-light);">$0.00</strong>
         </div>
         <div style="display:flex;justify-content:space-between;margin-top:4px;">
           <span>الإجمالي المخصوم:</span>
-          <strong id="cryptoTotalDisplay">$0.00</strong>
+          <strong id="cryptoTotalDisplay" class="num">$0.00</strong>
         </div>
       </div>
 
@@ -1409,15 +1684,8 @@
     </div>
     <div class="subpage-body">
       <div class="form-group">
-        <label class="form-label">اختر الخدمة</label>
-        <select id="catalogServiceSelect" class="form-control">
-          <option value="تعبئة خط ألفا (Alfa)">تعبئة خط ألفا (Alfa)</option>
-          <option value="تعبئة خط تاتش (Touch)">تعبئة خط تاتش (Touch)</option>
-          <option value="شحن شدات PUBG Mobile">شحن شدات PUBG Mobile</option>
-          <option value="شحن جواهر Free Fire">شحن جواهر Free Fire</option>
-          <option value="اشتراك Netflix">اشتراك Netflix</option>
-          <option value="اشتراك شاهد VIP">اشتراك شاهد VIP</option>
-        </select>
+        <label class="form-label">اختر الخدمة أو الباقة</label>
+        <select id="catalogServiceSelect" class="form-control" onchange="onCatalogServiceChange()"></select>
       </div>
 
       <div class="form-group">
@@ -1434,7 +1702,7 @@
     </div>
   </div>
 
-  <!-- 9. FULLSCREEN OPERATIONS LEDGER PAGE (سجل العمليات) -->
+  <!-- 9. FULLSCREEN OPERATIONS LEDGER PAGE -->
   <div id="ledgerPage" class="subpage">
     <div class="subpage-header">
       <button class="back-btn" onclick="goBackStep()">→</button>
@@ -1443,21 +1711,21 @@
     <div class="subpage-body">
       <div id="ledgerList"></div>
 
-      <!-- Bottom Dual-Currency Summary (المُدخَل / المَسحوب / الرصيد المتبقي) -->
+      <!-- Bottom Dual-Currency Summary -->
       <div class="ledger-summary-card">
         <strong style="font-size:14px;color:var(--gold-light);">ملخص حركة الحساب الكاملة</strong>
         <div class="ledger-cols">
           <div class="ledger-col">
             <strong style="color:var(--gold-light);display:block;margin-bottom:4px;">بالدولار ($ USD)</strong>
-            <div class="ledger-row"><span>المُدخَل:</span><strong id="sumInUsd" style="color:var(--success);">$0.00</strong></div>
-            <div class="ledger-row"><span>المَسحوب:</span><strong id="sumOutUsd" style="color:var(--danger);">$0.00</strong></div>
-            <div class="ledger-row" style="border-top:1px solid var(--border);padding-top:4px;"><span>المتبقي:</span><strong id="sumRemUsd">$0.00</strong></div>
+            <div class="ledger-row"><span>المُدخَل:</span><strong id="sumInUsd" class="num" style="color:var(--success);">$0.00</strong></div>
+            <div class="ledger-row"><span>المَسحوب:</span><strong id="sumOutUsd" class="num" style="color:var(--danger);">$0.00</strong></div>
+            <div class="ledger-row" style="border-top:1px solid var(--border);padding-top:4px;"><span>المتبقي:</span><strong id="sumRemUsd" class="num">$0.00</strong></div>
           </div>
           <div class="ledger-col">
             <strong style="color:#fff;display:block;margin-bottom:4px;">باللبناني (ل.ل LBP)</strong>
-            <div class="ledger-row"><span>المُدخَل:</span><strong id="sumInLbp" style="color:var(--success);">0</strong></div>
-            <div class="ledger-row"><span>المَسحوب:</span><strong id="sumOutLbp" style="color:var(--danger);">0</strong></div>
-            <div class="ledger-row" style="border-top:1px solid var(--border);padding-top:4px;"><span>المتبقي:</span><strong id="sumRemLbp">0</strong></div>
+            <div class="ledger-row"><span>المُدخَل:</span><strong id="sumInLbp" class="num" style="color:var(--success);">0</strong></div>
+            <div class="ledger-row"><span>المَسحوب:</span><strong id="sumOutLbp" class="num" style="color:var(--danger);">0</strong></div>
+            <div class="ledger-row" style="border-top:1px solid var(--border);padding-top:4px;"><span>المتبقي:</span><strong id="sumRemLbp" class="num">0</strong></div>
           </div>
         </div>
       </div>
@@ -1478,41 +1746,158 @@
     </div>
   </div>
 
-  <!-- 11. ADMIN PANEL PAGE (Accordion Orders, Stage 1 Auto, Stage 2, Stage 3 + Receipt Upload, Commission Edit) -->
+  <!-- 11. SECURITY & CHANGE PASSWORD FROM INSIDE -->
+  <div id="securityPage" class="subpage">
+    <div class="subpage-header">
+      <button class="back-btn" onclick="goBackStep()">→</button>
+      <h2>تغيير كلمة المرور والأمان</h2>
+    </div>
+    <div class="subpage-body">
+      <div style="background:var(--bg-card);border:1px solid var(--border-gold);border-radius:16px;padding:16px;">
+        <div class="form-group">
+          <label class="form-label">البريد الإلكتروني المرتبط للاسترجاع</label>
+          <input type="email" id="secLinkedEmail" class="form-control ltr" style="text-align:right;" placeholder="name@example.com" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">كلمة المرور القديمة (إلزامي للتحقق)</label>
+          <div class="input-wrap">
+            <input type="password" id="secOldPassword" class="form-control ltr" style="text-align:right;" placeholder="أدخل كلمة المرور الحالية" />
+            <button type="button" class="eye-btn" style="left:12px;right:auto;" onclick="togglePasswordVisibility('secOldPassword', this)">👁️</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">كلمة المرور الجديدة (8 خانات+، حرف كبير، رقم، ورمز مثل $ @ #)</label>
+          <div class="input-wrap">
+            <input type="password" id="secNewPassword" class="form-control ltr" style="text-align:right;" placeholder="أدخل كلمة المرور الجديدة" />
+            <button type="button" class="eye-btn" style="left:12px;right:auto;" onclick="togglePasswordVisibility('secNewPassword', this)">👁️</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">تأكيد كلمة المرور الجديدة</label>
+          <div class="input-wrap">
+            <input type="password" id="secConfirmPassword" class="form-control ltr" style="text-align:right;" placeholder="أعد إدخال كلمة المرور الجديدة" />
+            <button type="button" class="eye-btn" style="left:12px;right:auto;" onclick="togglePasswordVisibility('secConfirmPassword', this)">👁️</button>
+          </div>
+        </div>
+
+        <button class="btn btn-gold" onclick="savePasswordAndEmailChange()">حفظ التغييرات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12. ADMIN PANEL PAGE (Orders, Registered Accounts & Balances, Full Control CMS) -->
   <div id="adminPage" class="subpage">
     <div class="subpage-header">
       <button class="back-btn" onclick="goBackStep()">→</button>
-      <h2>لوحة إدارة الطلبات والعمولات</h2>
+      <h2>لوحة الإدارة والتحكم الكامل</h2>
     </div>
     <div class="subpage-body">
-      <!-- Editable Commissions -->
-      <div style="background:var(--bg-card);border:1px solid var(--border-gold);border-radius:15px;padding:13px;margin-bottom:16px;">
-        <strong style="font-size:14px;color:var(--gold-light);display:block;margin-bottom:10px;">✏️ تعديل نسب العمولات</strong>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-          <div>
-            <label style="font-size:11px;color:var(--text-muted);">سوريا (%)</label>
-            <input type="number" id="adminSyriaRate" class="form-control ltr" style="padding:7px;text-align:center;" value="3" />
-          </div>
-          <div>
-            <label style="font-size:11px;color:var(--text-muted);">Whish (%)</label>
-            <input type="number" id="adminWhishRate" class="form-control ltr" style="padding:7px;text-align:center;" value="1" />
-          </div>
-          <div>
-            <label style="font-size:11px;color:var(--text-muted);">Crypto (%)</label>
-            <input type="number" id="adminCryptoRate" class="form-control ltr" style="padding:7px;text-align:center;" value="2" />
-          </div>
-        </div>
-        <button class="btn btn-gold btn-sm" style="width:100%;margin-top:10px;" onclick="saveAdminRates()">حفظ نسب العمولات</button>
+      <div class="admin-tabs">
+        <button class="admin-tab-btn active" id="admTabOrders" onclick="switchAdminTab('orders')">📋 الطلبات</button>
+        <button class="admin-tab-btn" id="admTabUsers" onclick="switchAdminTab('users')">👥 الحسابات</button>
+        <button class="admin-tab-btn" id="admTabConfig" onclick="switchAdminTab('config')">⚙️ التحكم الشامل</button>
       </div>
 
-      <h3 style="font-size:15px;margin-bottom:10px;">الطلبات الواردة (اضغط على الطلب للتوسيع)</h3>
-      <div id="adminOrdersList"></div>
+      <!-- TAB 1: ORDERS -->
+      <div id="adminSectionOrders">
+        <div id="adminOrdersList"></div>
+      </div>
+
+      <!-- TAB 2: REGISTERED ACCOUNTS & BALANCES -->
+      <div id="adminSectionUsers" style="display:none;">
+        <div class="user-stat-grid">
+          <div class="user-stat-box">
+            <span>عدد الحسابات</span>
+            <strong id="statTotalAccounts" class="num">0</strong>
+          </div>
+          <div class="user-stat-box">
+            <span>إجمالي الدولار</span>
+            <strong id="statTotalUsd" class="num">$0.00</strong>
+          </div>
+          <div class="user-stat-box">
+            <span>إجمالي اللبناني</span>
+            <strong id="statTotalLbp" class="num">0</strong>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <input type="text" id="adminUserSearch" class="form-control" placeholder="🔍 ابحث بالاسم، رقم الهاتف، أو رقم الحساب (T-00002)..." oninput="renderAdminUsersList()" />
+        </div>
+
+        <div id="adminUsersList"></div>
+      </div>
+
+      <!-- TAB 3: FULL CONTROL CMS -->
+      <div id="adminSectionConfig" style="display:none;">
+        <div style="background:var(--bg-card);border:1px solid var(--border-gold);border-radius:15px;padding:13px;margin-bottom:14px;">
+          <strong style="font-size:14px;color:var(--gold-light);display:block;margin-bottom:10px;">📊 العمولات وأسعار الصرف</strong>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;">
+            <div>
+              <label style="font-size:11px;color:var(--text-muted);">سوريا (%)</label>
+              <input type="number" id="adminSyriaRate" class="form-control ltr" style="padding:7px;text-align:center;" />
+            </div>
+            <div>
+              <label style="font-size:11px;color:var(--text-muted);">Whish (%)</label>
+              <input type="number" id="adminWhishRate" class="form-control ltr" style="padding:7px;text-align:center;" />
+            </div>
+            <div>
+              <label style="font-size:11px;color:var(--text-muted);">Crypto (%)</label>
+              <input type="number" id="adminCryptoRate" class="form-control ltr" style="padding:7px;text-align:center;" />
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+            <div>
+              <label style="font-size:11px;color:var(--text-muted);">سعر بيع الدولار ($ ➔ ل.ل)</label>
+              <input type="number" id="adminSellRate" class="form-control ltr" style="padding:7px;text-align:center;" />
+            </div>
+            <div>
+              <label style="font-size:11px;color:var(--text-muted);">سعر شراء الدولار (ل.ل ➔ $)</label>
+              <input type="number" id="adminBuyRate" class="form-control ltr" style="padding:7px;text-align:center;" />
+            </div>
+          </div>
+          <button class="btn btn-gold btn-sm" style="width:100%;" onclick="saveAdminRates()">حفظ النسب وأسعار الصرف</button>
+        </div>
+
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:15px;padding:13px;margin-bottom:14px;">
+          <strong style="font-size:14px;color:var(--gold-light);display:block;margin-bottom:10px;">🎨 اسم التطبيق والشعار</strong>
+          <div class="form-group">
+            <label style="font-size:12px;color:var(--text-muted);">اسم التطبيق الظاهر</label>
+            <input type="text" id="adminBrandNameInput" class="form-control ltr" style="text-align:right;" />
+          </div>
+          <div class="form-group">
+            <label style="font-size:12px;color:var(--text-muted);">تغيير صورة الشعار (اختياري)</label>
+            <input type="file" id="adminBrandLogoFile" class="form-control" accept="image/*" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button class="btn btn-gold btn-sm" onclick="saveBrandCustomization()">حفظ الاسم والشعار</button>
+            <button class="btn btn-dark btn-sm" onclick="resetBrandLogo()">إعادة حرف T الذهبي</button>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:15px;padding:13px;margin-bottom:14px;">
+          <strong style="font-size:14px;color:var(--gold-light);display:block;margin-bottom:10px;">🧩 تعديل أسماء وصور الخدمات</strong>
+          <div id="adminServicesEditorList"></div>
+        </div>
+
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:15px;padding:13px;">
+          <strong style="font-size:14px;color:var(--gold-light);display:block;margin-bottom:10px;">📦 باقات وأسعار الشحن الرقمي</strong>
+          <div id="adminPackagesEditorList"></div>
+          <div style="display:grid;grid-template-columns:2fr 1fr auto;gap:6px;margin-top:10px;">
+            <input type="text" id="newPkgName" class="form-control" placeholder="اسم الباقة الجديدة" style="padding:8px;font-size:13px;" />
+            <input type="number" id="newPkgPrice" class="form-control ltr" placeholder="السعر $" style="padding:8px;font-size:13px;text-align:center;" />
+            <button class="btn btn-gold btn-sm" onclick="addCatalogPackage()">+ إضافة</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
   <!-- ==================== MODALS ==================== -->
 
-  <!-- Transfer Confirmation Modal ("هل أنت متأكد من المعلومات؟") -->
+  <!-- Transfer Confirmation Modal -->
   <div id="confirmTransferModal" class="modal-backdrop">
     <div class="modal-box">
       <h3 style="color:var(--gold-light);font-size:17px;margin-bottom:8px;">⚠️ هل أنت متأكد من المعلومات؟</h3>
@@ -1525,12 +1910,36 @@
     </div>
   </div>
 
-  <!-- Exit Confirmation Modal (Swipe Back on Home) -->
+  <!-- Quick Edit Modal (For Admin Edit Mode) -->
+  <div id="quickEditModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="color:var(--gold-light);font-size:16px;margin-bottom:10px;" id="quickEditTitle">تعديل العنصر</h3>
+      <div class="form-group">
+        <label class="form-label">الاسم / العنوان</label>
+        <input type="text" id="qeName" class="form-control" />
+      </div>
+      <div class="form-group" id="qeDescGroup">
+        <label class="form-label">الوصف المختصر</label>
+        <input type="text" id="qeDesc" class="form-control" />
+      </div>
+      <div class="form-group" id="qeIconGroup">
+        <label class="form-label">رمز تعبيري (Emoji) أو رفع صورة جديدة</label>
+        <input type="text" id="qeEmoji" class="form-control" style="margin-bottom:6px;" placeholder="مثال: 💸" />
+        <input type="file" id="qeImageFile" class="form-control" accept="image/*" />
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <button class="btn btn-gold" onclick="saveQuickEdit()">حفظ التعديل</button>
+        <button class="btn btn-dark" onclick="closeModal('quickEditModal')">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exit Confirmation Modal (Does NOT wipe session on Yes) -->
   <div id="exitConfirmModal" class="modal-backdrop">
     <div class="modal-box" style="text-align:center;">
       <div class="tapex-logo-badge sm" style="margin-bottom:10px;"><span>T</span></div>
       <h3 style="font-size:17px;margin-bottom:6px;">هل تريد الخروج من Tapex؟</h3>
-      <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">سيتم إغلاق الجلسة الحالية أو العودة للخلف.</p>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">سيبقى حسابك مسجلاً للدخول عند العودة.</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
         <button class="btn btn-danger" onclick="confirmAppExit()">نعم</button>
         <button class="btn btn-dark" onclick="closeModal('exitConfirmModal')">لا</button>
@@ -1552,7 +1961,7 @@
 
   <script>
     /* ==========================================================================
-       TAPEX CORE ARCHITECTURE — FRESH WIPE, OFFICIAL ACCOUNT & PWA
+       TAPEX CORE ARCHITECTURE — SEQUENTIAL ACCOUNTS (T-00001+), CMS & NETWORK UI
        ========================================================================== */
 
     // Dynamic Gold 'T' on Black Logo SVG & PWA Manifest
@@ -1578,28 +1987,113 @@
       document.getElementById('dynamic-manifest').href = URL.createObjectURL(manifestBlob);
     })();
 
-    // Clean Tapex Namespace & Fresh Reset Flag
+    // Interactive Gold Spiderweb & Particles System (Clear visible gold particles & spiderweb lines)
+    (function initGoldSpiderwebNetwork() {
+      const canvas = document.getElementById('goldNetworkCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      const pointer = { x: -9999, y: -9999, active: false };
+      let scrollBoost = 0;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const updatePointer = (x, y) => {
+        pointer.x = x;
+        pointer.y = y;
+        pointer.active = true;
+      };
+
+      window.addEventListener('mousemove', e => updatePointer(e.clientX, e.clientY), { passive: true });
+      window.addEventListener('touchmove', e => {
+        if (e.touches && e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      window.addEventListener('touchend', () => { pointer.active = false; }, { passive: true });
+      window.addEventListener('scroll', () => { scrollBoost = 1.8; }, { passive: true });
+
+      const count = Math.min(55, Math.max(32, Math.floor((width * height) / 14000)));
+      const nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.65,
+        vy: (Math.random() - 0.5) * 0.65,
+        r: Math.random() * 2.2 + 1.4
+      }));
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        scrollBoost *= 0.92;
+        const speedFactor = 1 + scrollBoost;
+
+        for (let i = 0; i < nodes.length; i++) {
+          const p = nodes[i];
+          p.x += p.vx * speedFactor;
+          p.y += p.vy * speedFactor;
+
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          if (pointer.active) {
+            const dx = pointer.x - p.x;
+            const dy = pointer.y - p.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 140 && dist > 1) {
+              p.x += (dx / dist) * 0.42;
+              p.y += (dy / dist) * 0.42;
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(253, 224, 71, 0.85)';
+          ctx.fill();
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const p2 = nodes[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 145) {
+              const alpha = (1 - dist / 145) * 0.48;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(234, 179, 8, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 1.1;
+              ctx.stroke();
+            }
+          }
+
+          if (pointer.active) {
+            const pDist = Math.hypot(p.x - pointer.x, p.y - pointer.y);
+            if (pDist < 150) {
+              const pAlpha = (1 - pDist / 150) * 0.55;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(pointer.x, pointer.y);
+              ctx.strokeStyle = `rgba(253, 224, 71, ${pAlpha.toFixed(3)})`;
+              ctx.lineWidth = 1.15;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    // Storage Keys & Official Account Configuration
     const ADMIN_PHONE = "78718429";
     const ADMIN_DEFAULT_PASS = "Tapex@2026";
-    const FRESH_RESET_KEY = "tapex_fresh_wiped_v2";
-    const STORAGE_USERS_KEY = "tapex_users_v2";
-    const STORAGE_ORDERS_KEY = "tapex_orders_v2";
-    const STORAGE_RATES_KEY = "tapex_rates_v2";
-    const STORAGE_SESSION_KEY = "tapex_active_phone_v2";
-    const STORAGE_SOUND_KEY = "tapex_sound_enabled_v2";
-
-    (function performCleanFreshStart() {
-      if (!localStorage.getItem(FRESH_RESET_KEY)) {
-        // Clear all previous keys completely
-        const keysToRemove = [];
-        for (let i = 0; i < localStorage.length; i++) {
-          const k = localStorage.key(i);
-          if (k) keysToRemove.push(k);
-        }
-        keysToRemove.forEach(k => localStorage.removeItem(k));
-        localStorage.setItem(FRESH_RESET_KEY, "true");
-      }
-    })();
+    const STORAGE_USERS_KEY = "tapex_users_v3";
+    const STORAGE_ORDERS_KEY = "tapex_orders_v3";
+    const STORAGE_RATES_KEY = "tapex_rates_v3";
+    const STORAGE_CMS_KEY = "tapex_cms_v3";
+    const STORAGE_SESSION_KEY = "tapex_active_phone_v3";
+    const STORAGE_SOUND_KEY = "tapex_sound_enabled_v3";
 
     let authMode = 'login';
     let currentUser = null;
@@ -1609,14 +2103,60 @@
     let depositCurrency = 'USD';
     let whishMode = 'W2W';
     let whishCurrency = 'USD';
+    let syriaReceiverCurrency = 'USD';
     let pendingConfirmAction = null;
     let lastBannerTarget = null;
     let soundEnabled = localStorage.getItem(STORAGE_SOUND_KEY) !== 'false';
     let lastSoundTime = 0;
     let initialLoadComplete = false;
+    let adminEditMode = false;
+    let quickEditTargetKey = null;
+    let deferredInstallPrompt = null;
+
+    // PWA Install Prompt Hook
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const bar = document.getElementById('pwaInstallBar');
+      if (bar) bar.style.display = 'flex';
+    });
+
+    async function triggerPwaInstall() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById('pwaInstallBar').style.display = 'none';
+    }
+
+    function showToast(msg, type = 'normal') {
+      const el = document.getElementById('appToast');
+      el.textContent = msg;
+      el.className = 'show ' + (type === 'error' ? 'error' : type === 'success' ? 'success' : '');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => { el.className = ''; }, 3200);
+    }
 
     function normalizePhone(raw) {
       return String(raw || '').replace(/\s+/g, '').replace(/^\+961/, '').replace(/^00961/, '').trim();
+    }
+
+    function formatSequentialAccountId(num) {
+      return 'T-' + String(num).padStart(5, '0');
+    }
+
+    function getNextSequentialAccountId(usersObj) {
+      let maxNum = 1;
+      Object.values(usersObj).forEach(u => {
+        if (u && typeof u.accountId === 'string') {
+          const match = u.accountId.match(/^T-(\d+)$/);
+          if (match) {
+            const parsed = parseInt(match[1], 10);
+            if (!isNaN(parsed) && parsed > maxNum) maxNum = parsed;
+          }
+        }
+      });
+      return formatSequentialAccountId(maxNum + 1);
     }
 
     function getUsers() {
@@ -1625,8 +2165,9 @@
         data[ADMIN_PHONE] = {
           phone: ADMIN_PHONE,
           name: "Tapex Official",
+          email: "official@tapex.app",
           password: ADMIN_DEFAULT_PASS,
-          accountId: "TX-OFFICIAL",
+          accountId: "T-00001",
           isAdmin: true,
           usd: 0,
           lbp: 0,
@@ -1634,12 +2175,15 @@
           notifications: [{
             id: 'N-INIT-ADMIN',
             title: 'تفعيل الحساب الرسمي Tapex',
-            body: `تم تفعيل حسابك الرسمي بنجاح على الرقم ${ADMIN_PHONE}`,
+            body: `تم تفعيل حسابك الرسمي برقم T-00001 على الرقم ${ADMIN_PHONE}`,
             time: new Date().toLocaleString('ar-LB'),
             read: false,
             target: { page: 'adminPage' }
           }]
         };
+        localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(data));
+      } else if (data[ADMIN_PHONE].accountId !== 'T-00001') {
+        data[ADMIN_PHONE].accountId = 'T-00001';
         localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(data));
       }
       return data;
@@ -1658,11 +2202,85 @@
     }
 
     function getRates() {
-      return JSON.parse(localStorage.getItem(STORAGE_RATES_KEY) || '{"syria":3,"whish":1,"crypto":2}');
+      const def = { syria: 3, whish: 1, crypto: 2, sellUsd: 89500, buyUsd: 90000 };
+      return Object.assign(def, JSON.parse(localStorage.getItem(STORAGE_RATES_KEY) || '{}'));
     }
 
     function saveRates(rates) {
       localStorage.setItem(STORAGE_RATES_KEY, JSON.stringify(rates));
+    }
+
+    function getCmsConfig() {
+      const defaults = {
+        brandName: "Tapex",
+        brandLogoImg: "",
+        services: {
+          whish: { title: "تحويل Whish Money", desc: "W2W رقم محفظة أو Cash Draw", emoji: "💸", img: "" },
+          syria: { title: "حوالات إلى سوريا", desc: "حوالات داخلية، الشام كاش، الهرم وفؤاد", emoji: "🇸🇾", img: "" },
+          crypto: { title: "العملات الرقمية", desc: "تحويل USDT (BEP20 / TRC20)", emoji: "🪙", img: "" },
+          catalog: { title: "تعبئة وشحن رقمي", desc: "ألفا، تاتش، ألعاب واشتراكات", emoji: "🎮", img: "" }
+        },
+        packages: [
+          { id: "pkg-1", name: "تعبئة خط ألفا (Alfa)", price: 5 },
+          { id: "pkg-2", name: "تعبئة خط تاتش (Touch)", price: 5 },
+          { id: "pkg-3", name: "شحن شدات PUBG Mobile (60 UC)", price: 1 },
+          { id: "pkg-4", name: "شحن جواهر Free Fire (100 Diamonds)", price: 1.5 },
+          { id: "pkg-5", name: "اشتراك Netflix شهري", price: 6 },
+          { id: "pkg-6", name: "اشتراك شاهد VIP شهري", price: 4 }
+        ]
+      };
+      const saved = JSON.parse(localStorage.getItem(STORAGE_CMS_KEY) || '{}');
+      return {
+        brandName: saved.brandName || defaults.brandName,
+        brandLogoImg: saved.brandLogoImg || "",
+        services: Object.assign({}, defaults.services, saved.services || {}),
+        packages: Array.isArray(saved.packages) && saved.packages.length ? saved.packages : defaults.packages
+      };
+    }
+
+    function saveCmsConfig(cms) {
+      localStorage.setItem(STORAGE_CMS_KEY, JSON.stringify(cms));
+      applyCmsToUI();
+    }
+
+    function applyCmsToUI() {
+      const cms = getCmsConfig();
+      document.title = `${cms.brandName} — المحفظة والخدمات المالية الرقمية`;
+      document.getElementById('authBrandTitle').textContent = cms.brandName;
+      document.getElementById('headerBrandName').textContent = cms.brandName;
+
+      const logoHtml = cms.brandLogoImg ? `<img src="${cms.brandLogoImg}" alt="Logo" />` : `<span>T</span>`;
+      ['authLogoSlot', 'headerLogoSlot', 'bannerLogoSlot'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = logoHtml;
+      });
+
+      Object.keys(cms.services).forEach(key => {
+        const srv = cms.services[key];
+        const titleEl = document.getElementById('srv-title-' + key);
+        const descEl = document.getElementById('srv-desc-' + key);
+        const iconEl = document.getElementById('srv-icon-' + key);
+        if (titleEl) titleEl.textContent = srv.title;
+        if (descEl) descEl.textContent = srv.desc;
+        if (iconEl) {
+          iconEl.innerHTML = srv.img ? `<img src="${srv.img}" alt="${srv.title}" />` : (srv.emoji || '⭐');
+        }
+      });
+
+      const selectEl = document.getElementById('catalogServiceSelect');
+      if (selectEl) {
+        selectEl.innerHTML = cms.packages.map(p =>
+          `<option value="${p.name}" data-price="${p.price}">${p.name} — $${Number(p.price).toFixed(2)}</option>`
+        ).join('');
+        onCatalogServiceChange();
+      }
+    }
+
+    function onCatalogServiceChange() {
+      const sel = document.getElementById('catalogServiceSelect');
+      if (!sel || !sel.selectedOptions[0]) return;
+      const price = sel.selectedOptions[0].getAttribute('data-price');
+      if (price) document.getElementById('catalogAmount').value = price;
     }
 
     /* ==========================================================================
@@ -1729,15 +2347,25 @@
     }
 
     /* ==========================================================================
-       AUTHENTICATION (8+ CHARS, 1 UPPERCASE, 1 NUMBER, 1 SPECIAL SYMBOL)
+       AUTHENTICATION, EMAIL LINKING & EXTERNAL PASSWORD RECOVERY
        ========================================================================== */
     function switchAuthTab(mode) {
       authMode = mode;
+      toggleForgotView(false);
       document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
       document.getElementById('tabRegister').classList.toggle('active', mode === 'register');
       document.getElementById('registerNameGroup').style.display = mode === 'register' ? 'block' : 'none';
+      document.getElementById('registerEmailGroup').style.display = mode === 'register' ? 'block' : 'none';
+      document.getElementById('forgotLinkWrap').style.display = mode === 'login' ? 'block' : 'none';
       document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'Sign In to Tapex' : 'Create Independent Account';
       document.getElementById('authError').style.display = 'none';
+    }
+
+    function toggleForgotView(showRecovery) {
+      document.getElementById('authStandardForm').style.display = showRecovery ? 'none' : 'block';
+      document.getElementById('authTabsBar').style.display = showRecovery ? 'none' : 'grid';
+      document.getElementById('authRecoveryForm').style.display = showRecovery ? 'block' : 'none';
+      document.getElementById('recError').style.display = 'none';
     }
 
     function togglePasswordVisibility(inputId, btn) {
@@ -1751,7 +2379,6 @@
       }
     }
 
-    // Minimum 8 characters + 1 uppercase + 1 digit + 1 special symbol (e.g. $, @, #, !, %, &, *)
     function validatePasswordRule(pw) {
       return (
         pw.length >= 8 &&
@@ -1759,6 +2386,10 @@
         /[0-9]/.test(pw) &&
         /[^A-Za-z0-9]/.test(pw)
       );
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     }
 
     function submitAuth() {
@@ -1783,23 +2414,33 @@
 
       if (authMode === 'register') {
         const fullName = document.getElementById('authFullName').value.trim();
+        const email = document.getElementById('authEmail').value.trim().toLowerCase();
+
         if (!fullName) {
           errEl.textContent = "Please enter your full name.";
           errEl.style.display = 'block';
           return;
         }
+        if (!email || !isValidEmail(email)) {
+          errEl.textContent = "Please enter a valid email address for password recovery.";
+          errEl.style.display = 'block';
+          return;
+        }
         if (users[phone]) {
-          errEl.textContent = "This account already exists. Please Sign In.";
+          errEl.textContent = "This phone number is already registered. Please Sign In.";
           errEl.style.display = 'block';
           return;
         }
 
-        const uniqueAccId = "TX-" + Math.floor(100000 + Math.random() * 900000);
+        const sequentialId = phone === ADMIN_PHONE ? "T-00001" : getNextSequentialAccountId(users);
+        const nowStr = new Date().toLocaleString('ar-LB');
+
         users[phone] = {
           phone,
           name: fullName,
+          email,
           password,
-          accountId: phone === ADMIN_PHONE ? "TX-OFFICIAL" : uniqueAccId,
+          accountId: sequentialId,
           isAdmin: phone === ADMIN_PHONE,
           usd: 0,
           lbp: 0,
@@ -1807,12 +2448,24 @@
           notifications: [{
             id: 'N-' + Date.now(),
             title: 'مرحباً بك في Tapex',
-            body: `تم إنشاء حسابك المستقل بنجاح برقم المعرّف ${phone === ADMIN_PHONE ? 'TX-OFFICIAL' : uniqueAccId}`,
-            time: new Date().toLocaleString('ar-LB'),
+            body: `تم إنشاء حسابك برقم ${sequentialId} وربطه بالبريد ${email}`,
+            time: nowStr,
             read: false,
             target: { page: phone === ADMIN_PHONE ? 'adminPage' : 'ledgerPage' }
           }]
         };
+
+        if (phone !== ADMIN_PHONE && users[ADMIN_PHONE]) {
+          users[ADMIN_PHONE].notifications.unshift({
+            id: 'N-NEWUSR-' + Date.now(),
+            title: `حساب جديد مسجّل (${sequentialId})`,
+            body: `انضم ${fullName} (${phone}) برقم الحساب ${sequentialId}`,
+            time: nowStr,
+            read: false,
+            target: { page: 'adminPage' }
+          });
+        }
+
         saveUsers(users);
         loginSuccess(phone);
       } else {
@@ -1826,6 +2479,88 @@
       }
     }
 
+    function submitPasswordRecovery() {
+      const phone = normalizePhone(document.getElementById('recPhone').value);
+      const email = document.getElementById('recEmail').value.trim().toLowerCase();
+      const newPw = document.getElementById('recNewPassword').value;
+      const errEl = document.getElementById('recError');
+      errEl.style.display = 'none';
+
+      const users = getUsers();
+      const user = users[phone];
+
+      if (!user) {
+        errEl.textContent = "No account found with this phone number.";
+        errEl.style.display = 'block';
+        return;
+      }
+      if (!user.email || user.email.toLowerCase() !== email) {
+        errEl.textContent = "The email address does not match the linked recovery email for this account.";
+        errEl.style.display = 'block';
+        return;
+      }
+      if (!validatePasswordRule(newPw)) {
+        errEl.textContent = "New password must be 8+ chars with 1 uppercase letter, 1 number, and 1 symbol.";
+        errEl.style.display = 'block';
+        return;
+      }
+
+      user.password = newPw;
+      user.notifications.unshift({
+        id: 'N-REC-' + Date.now(),
+        title: 'تم استرجاع وتغيير كلمة المرور',
+        body: 'تمت إعادة تعيين كلمة المرور بنجاح عبر البريد الإلكتروني المرتبط.',
+        time: new Date().toLocaleString('ar-LB'),
+        read: false,
+        target: { page: 'securityPage' }
+      });
+
+      saveUsers(users);
+      showToast('Password updated successfully! You can sign in now.', 'success');
+      toggleForgotView(false);
+      document.getElementById('authPhone').value = phone;
+      document.getElementById('authPassword').value = '';
+    }
+
+    function savePasswordAndEmailChange() {
+      const users = getUsers();
+      const user = users[currentUser.phone];
+      const email = document.getElementById('secLinkedEmail').value.trim().toLowerCase();
+      const oldPw = document.getElementById('secOldPassword').value;
+      const newPw = document.getElementById('secNewPassword').value;
+      const confPw = document.getElementById('secConfirmPassword').value;
+
+      if (!email || !isValidEmail(email)) {
+        showToast('يرجى إدخال بريد إلكتروني صحيح للاسترجاع.', 'error');
+        return;
+      }
+
+      if (!oldPw || oldPw !== user.password) {
+        showToast('كلمة المرور القديمة غير صحيحة.', 'error');
+        return;
+      }
+
+      if (newPw || confPw) {
+        if (!validatePasswordRule(newPw)) {
+          showToast('كلمة المرور الجديدة يجب أن تكون 8 خانات+ مع حرف كبير ورقم ورمز خاص.', 'error');
+          return;
+        }
+        if (newPw !== confPw) {
+          showToast('تأكيد كلمة المرور الجديدة غير متطابق.', 'error');
+          return;
+        }
+        user.password = newPw;
+      }
+
+      user.email = email;
+      saveUsers(users);
+      document.getElementById('secOldPassword').value = '';
+      document.getElementById('secNewPassword').value = '';
+      document.getElementById('secConfirmPassword').value = '';
+      showToast('✅ تم تحديث كلمة المرور والبريد المرتبط بنجاح.', 'success');
+      goBackStep();
+    }
+
     function loginSuccess(phone) {
       localStorage.setItem(STORAGE_SESSION_KEY, phone);
       if ("Notification" in window && Notification.permission === "default") {
@@ -1835,6 +2570,8 @@
     }
 
     function loadCurrentUser() {
+      applyCmsToUI();
+      onSyriaProviderChange();
       const activePhone = localStorage.getItem(STORAGE_SESSION_KEY);
       if (!activePhone) {
         document.getElementById('authScreen').style.display = 'flex';
@@ -1870,15 +2607,16 @@
       document.getElementById('balLbp').textContent = Number(currentUser.lbp || 0).toLocaleString('en-US') + ' ل.ل';
 
       const isAdmin = currentUser.phone === ADMIN_PHONE || currentUser.isAdmin;
-      document.getElementById('roleBadge').textContent = isAdmin ? 'الحساب الرسمي (الإدارة)' : 'محفظة رقمية مستقلة';
+      document.getElementById('roleBadge').textContent = isAdmin ? 'الحساب الرسمي (T-00001)' : 'محفظة رقمية مستقلة';
       document.getElementById('adminMenuBtn').style.display = isAdmin ? 'flex' : 'none';
+      document.getElementById('adminEditToggleBtn').style.display = isAdmin ? 'flex' : 'none';
+      if (!isAdmin) toggleAdminEditMode(false);
 
       document.getElementById('syriaRateDisplay').textContent = rates.syria;
       document.getElementById('whishRateDisplay').textContent = rates.whish;
       document.getElementById('cryptoRateDisplay').textContent = rates.crypto;
-      document.getElementById('adminSyriaRate').value = rates.syria;
-      document.getElementById('adminWhishRate').value = rates.whish;
-      document.getElementById('adminCryptoRate').value = rates.crypto;
+      document.getElementById('sellRateDisplay').textContent = Number(rates.sellUsd).toLocaleString('en-US') + ' ل.ل';
+      document.getElementById('buyRateDisplay').textContent = Number(rates.buyUsd).toLocaleString('en-US') + ' ل.ل';
 
       const unread = (currentUser.notifications || []).filter(n => !n.read).length;
       const badge = document.getElementById('notifBadge');
@@ -1891,7 +2629,7 @@
     }
 
     /* ==========================================================================
-       NAVIGATION, SWIPE-TO-GO-BACK & EXIT CONFIRMATION
+       NAVIGATION, SWIPE-TO-GO-BACK & EXIT CONFIRMATION (SESSION PRESERVED)
        ========================================================================== */
     function openSubpage(pageId) {
       document.querySelectorAll('.subpage').forEach(p => p.classList.remove('open'));
@@ -1900,10 +2638,14 @@
       el.classList.add('open');
       history.pushState({ page: pageId }, '');
 
+      if (pageId === 'syriaPage') onSyriaProviderChange();
       if (pageId === 'qrPage') renderQrPage();
       if (pageId === 'ledgerPage') renderLedgerPage();
       if (pageId === 'notificationsPage') renderNotificationsPage();
       if (pageId === 'adminPage') renderAdminPage();
+      if (pageId === 'securityPage') {
+        document.getElementById('secLinkedEmail').value = currentUser.email || '';
+      }
     }
 
     function goBackStep() {
@@ -1955,7 +2697,8 @@
 
     function confirmAppExit() {
       closeModal('exitConfirmModal');
-      executeLogout();
+      showToast('تم إغلاق النافذة مع إبقاء جلستك مسجّلة بأمان.');
+      try { window.close(); } catch (e) {}
     }
 
     function toggleDotsMenu(e) {
@@ -1973,6 +2716,7 @@
 
     function executeLogout() {
       closeModal('logoutModal');
+      toggleAdminEditMode(false);
       localStorage.removeItem(STORAGE_SESSION_KEY);
       currentUser = null;
       document.querySelectorAll('.subpage').forEach(p => p.classList.remove('open'));
@@ -1991,6 +2735,82 @@
         if (typeof pendingConfirmAction === 'function') pendingConfirmAction();
       };
       document.getElementById('confirmTransferModal').classList.add('open');
+    }
+
+    /* ==========================================================================
+       ADMIN EDIT MODE & FULL CMS CONTROLS
+       ========================================================================== */
+    function toggleAdminEditMode(forceState) {
+      if (currentUser.phone !== ADMIN_PHONE && !currentUser.isAdmin) return;
+      adminEditMode = typeof forceState === 'boolean' ? forceState : !adminEditMode;
+      document.body.classList.toggle('edit-mode-active', adminEditMode);
+      const btn = document.getElementById('adminEditToggleBtn');
+      if (btn) btn.textContent = adminEditMode ? '✅ إيقاف وضع التعديل' : '✏️ تفعيل وضع التعديل السريع';
+      if (adminEditMode) showToast('وضع التعديل السريع مفعّل: اضغط على الشعار أو أي خدمة لتعديلها.');
+    }
+
+    function handleHeaderBrandClick() {
+      if (!adminEditMode) return;
+      openQuickEdit('brand');
+    }
+
+    function handleServiceCardClick(serviceKey, targetPage) {
+      if (adminEditMode) {
+        openQuickEdit(serviceKey);
+      } else {
+        openSubpage(targetPage);
+      }
+    }
+
+    function openQuickEdit(key) {
+      quickEditTargetKey = key;
+      const cms = getCmsConfig();
+      document.getElementById('qeImageFile').value = '';
+
+      if (key === 'brand') {
+        document.getElementById('quickEditTitle').textContent = 'تعديل اسم وشعار التطبيق';
+        document.getElementById('qeName').value = cms.brandName;
+        document.getElementById('qeDescGroup').style.display = 'none';
+        document.getElementById('qeEmoji').style.display = 'none';
+      } else {
+        const srv = cms.services[key];
+        document.getElementById('quickEditTitle').textContent = `تعديل خدمة: ${srv.title}`;
+        document.getElementById('qeName').value = srv.title;
+        document.getElementById('qeDescGroup').style.display = 'block';
+        document.getElementById('qeDesc').value = srv.desc;
+        document.getElementById('qeEmoji').style.display = 'block';
+        document.getElementById('qeEmoji').value = srv.emoji || '';
+      }
+      document.getElementById('quickEditModal').classList.add('open');
+    }
+
+    async function saveQuickEdit() {
+      const cms = getCmsConfig();
+      const nameVal = document.getElementById('qeName').value.trim();
+      const fileInp = document.getElementById('qeImageFile');
+      let uploadedImg = '';
+
+      if (fileInp && fileInp.files[0]) {
+        if (fileInp.files[0].size > 3 * 1024 * 1024) {
+          showToast('حجم الصورة كبير جداً (الحد الأقصى 3 MB).', 'error');
+          return;
+        }
+        uploadedImg = await readFileAsBase64(fileInp.files[0]);
+      }
+
+      if (quickEditTargetKey === 'brand') {
+        if (nameVal) cms.brandName = nameVal;
+        if (uploadedImg) cms.brandLogoImg = uploadedImg;
+      } else if (cms.services[quickEditTargetKey]) {
+        if (nameVal) cms.services[quickEditTargetKey].title = nameVal;
+        cms.services[quickEditTargetKey].desc = document.getElementById('qeDesc').value.trim();
+        cms.services[quickEditTargetKey].emoji = document.getElementById('qeEmoji').value.trim() || cms.services[quickEditTargetKey].emoji;
+        if (uploadedImg) cms.services[quickEditTargetKey].img = uploadedImg;
+      }
+
+      saveCmsConfig(cms);
+      closeModal('quickEditModal');
+      showToast('✅ تم حفظ التعديل وتطبيقه فوراً.', 'success');
     }
 
     /* ==========================================================================
@@ -2029,7 +2849,7 @@
       const receiver = users[receiverPhone];
 
       if (!receiver || receiverPhone === currentUser.phone) {
-        alert('يرجى إدخال رقم هاتف صحيح لحساب مسجل في Tapex.');
+        showToast('يرجى إدخال رقم هاتف صحيح لحساب مسجل في Tapex.', 'error');
         return;
       }
 
@@ -2038,13 +2858,13 @@
         : parseFloat(document.getElementById('p2pAmountLbp').value);
 
       if (!amount || amount <= 0) {
-        alert('يرجى إدخال مبلغ صحيح.');
+        showToast('يرجى إدخال مبلغ صحيح.', 'error');
         return;
       }
 
       const available = p2pCurrency === 'USD' ? currentUser.usd : currentUser.lbp;
       if (amount > available) {
-        alert('رصيدك غير كافٍ لإتمام عملية الإرسال.');
+        showToast('رصيدك غير كافٍ لإتمام عملية الإرسال.', 'error');
         return;
       }
 
@@ -2052,7 +2872,7 @@
 
       openTransferConfirm(
         `<div><strong>نوع العملية:</strong> إرسال من حساب لحساب</div>
-         <div><strong>المستلم:</strong> ${receiver.name} (${receiverPhone})</div>
+         <div><strong>المستلم:</strong> ${receiver.name} (${receiver.accountId} • ${receiverPhone})</div>
          <div><strong>المبلغ:</strong> ${formattedAmt}</div>
          <div><strong>العمولة:</strong> 0% (بدون عمولة)</div>`,
         () => executeP2PSend(receiverPhone, amount, p2pCurrency)
@@ -2077,7 +2897,7 @@
 
       sender.ledger.unshift({
         id: txId,
-        title: `إرسال رصيد إلى ${receiver.name} (${receiverPhone})`,
+        title: `إرسال رصيد إلى ${receiver.name} (${receiver.accountId})`,
         direction: 'OUT',
         currency,
         amount,
@@ -2088,7 +2908,7 @@
 
       receiver.ledger.unshift({
         id: txId,
-        title: `استلام رصيد من ${sender.name} (${sender.phone})`,
+        title: `استلام رصيد من ${sender.name} (${sender.accountId})`,
         direction: 'IN',
         currency,
         amount,
@@ -2100,7 +2920,7 @@
       sender.notifications.unshift({
         id: 'N-' + Date.now() + '1',
         title: 'تم إرسال الرصيد بنجاح',
-        body: `تم إرسال ${formattedAmt} إلى ${receiver.name} (${receiverPhone})`,
+        body: `تم إرسال ${formattedAmt} إلى ${receiver.name} (${receiver.accountId})`,
         time: timeStr,
         read: false,
         target: { page: 'ledgerPage', itemId: txId }
@@ -2109,7 +2929,7 @@
       receiver.notifications.unshift({
         id: 'N-' + Date.now() + '2',
         title: 'تم استلام حوالة لحسابك',
-        body: `استلام ${formattedAmt} من ${sender.name} (${sender.phone})`,
+        body: `استلام ${formattedAmt} من ${sender.name} (${sender.accountId})`,
         time: timeStr,
         read: false,
         target: { page: 'ledgerPage', itemId: txId }
@@ -2182,7 +3002,7 @@
       try {
         if (navigator.share) {
           canvas.toBlob(async (blob) => {
-            const file = new File([blob], `Tapex-QR-${currentUser.phone}.png`, { type: 'image/png' });
+            const file = new File([blob], `Tapex-QR-${currentUser.accountId}.png`, { type: 'image/png' });
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
               await navigator.share({ title: 'Tapex QR Code', text: shareText, files: [file] });
             } else {
@@ -2203,7 +3023,7 @@
     }
 
     /* ==========================================================================
-       3. CURRENCY EXCHANGE (89,500 / 90,000)
+       3. CURRENCY EXCHANGE
        ========================================================================== */
     function setExchangeDir(dir) {
       exchangeDir = dir;
@@ -2216,12 +3036,13 @@
 
     function calcExchangePreview() {
       const val = parseFloat(document.getElementById('exAmountInput').value) || 0;
+      const rates = getRates();
       const outEl = document.getElementById('exResultPreview');
       if (exchangeDir === 'USD_TO_LBP') {
-        const resLbp = Math.round(val * 89500);
+        const resLbp = Math.round(val * rates.sellUsd);
         outEl.textContent = resLbp.toLocaleString('en-US') + ' ل.ل';
       } else {
-        const resUsd = val / 90000;
+        const resUsd = val / rates.buyUsd;
         outEl.textContent = '$' + resUsd.toFixed(2);
       }
     }
@@ -2229,34 +3050,35 @@
     function executeExchange() {
       const val = parseFloat(document.getElementById('exAmountInput').value);
       if (!val || val <= 0) {
-        alert('يرجى إدخال مبلغ صحيح للتصريف.');
+        showToast('يرجى إدخال مبلغ صحيح للتصريف.', 'error');
         return;
       }
 
+      const rates = getRates();
       const users = getUsers();
       const user = users[currentUser.phone];
       const txId = 'EX-' + Date.now();
       const timeStr = new Date().toLocaleString('ar-LB');
 
       if (exchangeDir === 'USD_TO_LBP') {
-        if (val > user.usd) { alert('رصيد الدولار غير كافٍ.'); return; }
-        const gotLbp = Math.round(val * 89500);
+        if (val > user.usd) { showToast('رصيد الدولار غير كافٍ.', 'error'); return; }
+        const gotLbp = Math.round(val * rates.sellUsd);
         user.usd = +(user.usd - val).toFixed(2);
         user.lbp = Math.round(user.lbp + gotLbp);
 
         user.ledger.unshift(
-          { id: txId, title: 'تصريف رصيد ($ ➔ ل.ل)', direction: 'OUT', currency: 'USD', amount: val, status: 'completed', time: timeStr },
-          { id: txId + 'B', title: 'تصريف رصيد (استلام ل.ل)', direction: 'IN', currency: 'LBP', amount: gotLbp, status: 'completed', time: timeStr }
+          { id: txId, title: 'تصريف رصيد ($ ➔ ل.ل)', direction: 'OUT', currency: 'USD', amount: val, isExchange: true, status: 'completed', time: timeStr },
+          { id: txId + 'B', title: 'تصريف رصيد (استلام ل.ل)', direction: 'IN', currency: 'LBP', amount: gotLbp, isExchange: true, status: 'completed', time: timeStr }
         );
       } else {
-        if (val > user.lbp) { alert('رصيد الليرة اللبنانية غير كافٍ.'); return; }
-        const gotUsd = +(val / 90000).toFixed(2);
+        if (val > user.lbp) { showToast('رصيد الليرة اللبنانية غير كافٍ.', 'error'); return; }
+        const gotUsd = +(val / rates.buyUsd).toFixed(2);
         user.lbp = Math.round(user.lbp - val);
         user.usd = +(user.usd + gotUsd).toFixed(2);
 
         user.ledger.unshift(
-          { id: txId, title: 'تصريف رصيد (ل.ل ➔ $)', direction: 'OUT', currency: 'LBP', amount: val, status: 'completed', time: timeStr },
-          { id: txId + 'B', title: 'تصريف رصيد (استلام $)', direction: 'IN', currency: 'USD', amount: gotUsd, status: 'completed', time: timeStr }
+          { id: txId, title: 'تصريف رصيد (ل.ل ➔ $)', direction: 'OUT', currency: 'LBP', amount: val, isExchange: true, status: 'completed', time: timeStr },
+          { id: txId + 'B', title: 'تصريف رصيد (استلام $)', direction: 'IN', currency: 'USD', amount: gotUsd, isExchange: true, status: 'completed', time: timeStr }
         );
       }
 
@@ -2269,7 +3091,7 @@
     }
 
     /* ==========================================================================
-       4. DEPOSIT / ADD CREDIT (UNIFIED ICONS + USD/LBP + 5MB CHECK)
+       4. DEPOSIT / ADD CREDIT
        ========================================================================== */
     function selectDepositGateway(gw, btn) {
       depositGateway = gw;
@@ -2295,13 +3117,17 @@
     }
 
     function validateReceiptImage(input, errId) {
-      const errEl = document.getElementById(errId);
-      errEl.style.display = 'none';
+      const errEl = errId ? document.getElementById(errId) : null;
+      if (errEl) errEl.style.display = 'none';
       const file = input.files[0];
       if (!file) return false;
       if (file.size > 5 * 1024 * 1024) {
-        errEl.textContent = '❌ تم رفض الصورة تلقائياً: حجم الإيصال يتجاوز الحد الأقصى المسموح (5 MB).';
-        errEl.style.display = 'block';
+        const msg = '❌ تم رفض الصورة تلقائياً: حجم الإيصال يتجاوز الحد الأقصى المسموح (5 MB).';
+        if (errEl) {
+          errEl.textContent = msg;
+          errEl.style.display = 'block';
+        }
+        showToast(msg, 'error');
         input.value = '';
         return false;
       }
@@ -2320,8 +3146,8 @@
     async function prepareDepositRequest() {
       const amount = parseFloat(document.getElementById('depAmount').value);
       const fileInput = document.getElementById('depReceiptFile');
-      if (!amount || amount <= 0) { alert('يرجى إدخال مبلغ الإيداع.'); return; }
-      if (!fileInput.files[0]) { alert('يرجى إرفاق صورة إشعار الدفع.'); return; }
+      if (!amount || amount <= 0) { showToast('يرجى إدخال مبلغ الإيداع.', 'error'); return; }
+      if (!fileInput.files[0]) { showToast('يرجى إرفاق صورة إشعار الدفع.', 'error'); return; }
       if (!validateReceiptImage(fileInput, 'depFileError')) return;
 
       const receiptData = await readFileAsBase64(fileInput.files[0]);
@@ -2344,7 +3170,7 @@
     }
 
     /* ==========================================================================
-       5. WHISH MONEY (W2W & CASH DRAW — 1% FEE)
+       5. WHISH MONEY TRANSFER
        ========================================================================== */
     function setWhishMode(mode) {
       whishMode = mode;
@@ -2375,19 +3201,19 @@
       const fullName = document.getElementById('whishReceiverName').value.trim();
       const amt = parseFloat(document.getElementById('whishAmount').value);
 
-      if (!phone) { alert('يرجى إدخال رقم هاتف المستلم.'); return; }
+      if (!phone) { showToast('يرجى إدخال رقم هاتف المستلم.', 'error'); return; }
       if (whishMode === 'CASH_DRAW' && fullName.split(/\s+/).length < 2) {
-        alert('يرجى إدخال اسم المستلم الثلاثي الكامل للسحب النقدي من مكتب Whish.');
+        showToast('يرجى إدخال اسم المستلم الثلاثي الكامل للسحب النقدي من مكتب Whish.', 'error');
         return;
       }
-      if (!amt || amt <= 0) { alert('يرجى إدخال مبلغ صحيح.'); return; }
+      if (!amt || amt <= 0) { showToast('يرجى إدخال مبلغ صحيح.', 'error'); return; }
 
       const rate = getRates().whish;
       const fee = +(amt * (rate / 100)).toFixed(whishCurrency === 'USD' ? 2 : 0);
       const total = +(amt + fee).toFixed(whishCurrency === 'USD' ? 2 : 0);
       const bal = whishCurrency === 'USD' ? currentUser.usd : currentUser.lbp;
 
-      if (total > bal) { alert('رصيدك غير كافٍ لتغطية المبلغ والعمولة.'); return; }
+      if (total > bal) { showToast('رصيدك غير كافٍ لتغطية المبلغ والعمولة.', 'error'); return; }
 
       const modeLabel = whishMode === 'W2W' ? 'W2W (تحويل إلى رقم محفظة)' : 'Cash Draw (سحب نقدي من مكتب)';
       const fmtTotal = whishCurrency === 'USD' ? `$${total.toFixed(2)}` : `${total.toLocaleString('en-US')} ل.ل`;
@@ -2410,8 +3236,44 @@
     }
 
     /* ==========================================================================
-       6. SYRIA TRANSFERS (3% DEFAULT COMMISSION)
+       6. SYRIA TRANSFERS (INTERNAL TRANSFERS, SHAM CASH, HARAM & FOUAD)
        ========================================================================== */
+    function onSyriaProviderChange() {
+      const providerEl = document.getElementById('syriaProvider');
+      if (!providerEl) return;
+      const provider = providerEl.value;
+      const isSypOnly = provider === 'الهرم' || provider === 'فؤاد';
+      const usdBtn = document.getElementById('syriaRecCurrUsd');
+      const sypBtn = document.getElementById('syriaRecCurrSyp');
+      const hintEl = document.getElementById('syriaCurrencyHint');
+
+      if (isSypOnly) {
+        syriaReceiverCurrency = 'SYP';
+        usdBtn.disabled = true;
+        usdBtn.style.opacity = '0.45';
+        usdBtn.style.cursor = 'not-allowed';
+        usdBtn.classList.remove('active');
+        sypBtn.classList.add('active');
+        if (hintEl) hintEl.textContent = `جهة "${provider}" متاحة حصراً بالعملة السورية (ل.س SYP).`;
+      } else {
+        usdBtn.disabled = false;
+        usdBtn.style.opacity = '1';
+        usdBtn.style.cursor = 'pointer';
+        if (hintEl) hintEl.textContent = 'متاح الاستلام بالعملة السورية أو بالدولار ($ USD).';
+      }
+    }
+
+    function setSyriaReceiverCurrency(curr) {
+      const provider = document.getElementById('syriaProvider').value;
+      if ((provider === 'الهرم' || provider === 'فؤاد') && curr === 'USD') {
+        showToast('الهرم وفؤاد متاحان حصراً بالعملة السورية.', 'error');
+        return;
+      }
+      syriaReceiverCurrency = curr;
+      document.getElementById('syriaRecCurrUsd').classList.toggle('active', curr === 'USD');
+      document.getElementById('syriaRecCurrSyp').classList.toggle('active', curr === 'SYP');
+    }
+
     function updateSyriaSummary() {
       const amt = parseFloat(document.getElementById('syriaAmount').value) || 0;
       const rate = getRates().syria;
@@ -2423,13 +3285,23 @@
 
     function prepareSyriaOrder() {
       const provider = document.getElementById('syriaProvider').value;
+      const isSypOnly = provider === 'الهرم' || provider === 'فؤاد';
+      const finalRecCurr = isSypOnly ? 'SYP' : syriaReceiverCurrency;
+
       const name = document.getElementById('syriaReceiverName').value.trim();
       const phone = document.getElementById('syriaReceiverPhone').value.trim();
-      const city = document.getElementById('syriaCity').value.trim();
+      const governorate = document.getElementById('syriaGovernorate').value.trim();
+      const area = document.getElementById('syriaArea').value.trim();
+      const extraDetails = document.getElementById('syriaExtraDetails').value.trim() || 'لا يوجد';
       const amt = parseFloat(document.getElementById('syriaAmount').value);
 
-      if (!name || !phone || !city || !amt || amt <= 0) {
-        alert('يرجى تعبئة جميع بيانات الحوالة إلى سوريا.');
+      if (!name || !phone || !governorate || !area || !amt || amt <= 0) {
+        showToast('يرجى تعبئة اسم المستلم بالعربي، الرقم، المحافظة، المنطقة، والمبلغ.', 'error');
+        return;
+      }
+
+      if (!/^09\d{8}$/.test(phone)) {
+        showToast('يرجى إدخال رقم سوري صحيح يبدأ بـ 09 ومكوّن من 10 أرقام (09**********).', 'error');
         return;
       }
 
@@ -2438,29 +3310,34 @@
       const total = +(amt + fee).toFixed(2);
 
       if (total > currentUser.usd) {
-        alert('رصيد الدولار غير كافٍ لإرسال هذه الحوالة.');
+        showToast('رصيد الدولار غير كافٍ لإرسال هذه الحوالة.', 'error');
         return;
       }
 
+      const recCurrLabel = finalRecCurr === 'USD' ? 'دولار أمريكي ($ USD)' : 'ليرة سورية (ل.س SYP)';
+
       openTransferConfirm(
         `<div><strong>الجهة:</strong> ${provider}</div>
-         <div><strong>المستلم:</strong> ${name} (${phone})</div>
-         <div><strong>الوجهة:</strong> ${city}</div>
+         <div><strong>عملة الاستلام:</strong> ${recCurrLabel}</div>
+         <div><strong>اسم المستلم:</strong> ${name}</div>
+         <div><strong>الرقم:</strong> <span class="ltr">${phone}</span></div>
+         <div><strong>المحافظة / المنطقة:</strong> ${governorate} — ${area}</div>
+         <div><strong>تفاصيل أخرى:</strong> ${extraDetails}</div>
          <div><strong>الإجمالي مع العمولة (${rate}%):</strong> $${total.toFixed(2)}</div>`,
         () => createOrderRecord({
           type: 'TRANSFER',
-          title: `حوالة سوريا (${provider})`,
+          title: `حوالة سوريا (${provider} — ${finalRecCurr === 'USD' ? 'دولار' : 'سوري'})`,
           currency: 'USD',
           amount: amt,
           fee,
           total,
-          details: `${provider} | المستلم: ${name} | هاتف: ${phone} | الوجهة: ${city}`
+          details: `${provider} | استلام: ${recCurrLabel} | الاسم: ${name} | الرقم: ${phone} | المحافظة: ${governorate} | المنطقة: ${area} | تفاصيل أخرى: ${extraDetails}`
         })
       );
     }
 
     /* ==========================================================================
-       7. CRYPTO & 8. CATALOG ORDERS
+       7. CRYPTO TRANSFER & 8. CATALOG ORDERS
        ========================================================================== */
     function updateCryptoSummary() {
       const amt = parseFloat(document.getElementById('cryptoWithdrawAmount').value) || 0;
@@ -2475,24 +3352,24 @@
       const addr = document.getElementById('cryptoWithdrawAddr').value.trim();
       const amt = parseFloat(document.getElementById('cryptoWithdrawAmount').value);
 
-      if (!addr || !amt || amt <= 0) { alert('يرجى إدخال عنوان المحفظة والمبلغ.'); return; }
+      if (!addr || !amt || amt <= 0) { showToast('يرجى إدخال عنوان المحفظة والمبلغ.', 'error'); return; }
       const rate = getRates().crypto;
       const fee = +(amt * (rate / 100)).toFixed(2);
       const total = +(amt + fee).toFixed(2);
-      if (total > currentUser.usd) { alert('رصيد الدولار غير كافٍ.'); return; }
+      if (total > currentUser.usd) { showToast('رصيد الدولار غير كافٍ.', 'error'); return; }
 
       openTransferConfirm(
         `<div><strong>الشبكة:</strong> USDT — ${net}</div>
-         <div><strong>العنوان:</strong> <span class="ltr">${addr}</span></div>
+         <div><strong>المحفظة المرسل إليها:</strong> <span class="ltr">${addr}</span></div>
          <div><strong>الإجمالي مع العمولة (${rate}%):</strong> $${total.toFixed(2)}</div>`,
         () => createOrderRecord({
           type: 'TRANSFER',
-          title: `سحب USDT (${net})`,
+          title: `تحويل USDT (${net})`,
           currency: 'USD',
           amount: amt,
           fee,
           total,
-          details: `شبكة: ${net} | العنوان: ${addr}`
+          details: `شبكة: ${net} | المحفظة: ${addr}`
         })
       );
     }
@@ -2501,8 +3378,8 @@
       const service = document.getElementById('catalogServiceSelect').value;
       const targetId = document.getElementById('catalogTargetId').value.trim();
       const amt = parseFloat(document.getElementById('catalogAmount').value);
-      if (!targetId || !amt || amt <= 0) { alert('يرجى إدخال الرقم/المعرّف والمبلغ.'); return; }
-      if (amt > currentUser.usd) { alert('رصيد الدولار غير كافٍ.'); return; }
+      if (!targetId || !amt || amt <= 0) { showToast('يرجى إدخال الرقم/المعرّف والمبلغ.', 'error'); return; }
+      if (amt > currentUser.usd) { showToast('رصيد الدولار غير كافٍ.', 'error'); return; }
 
       openTransferConfirm(
         `<div><strong>الخدمة:</strong> ${service}</div>
@@ -2521,7 +3398,7 @@
     }
 
     /* ==========================================================================
-       ORDER CREATION, 3-STAGE TRACKING (STAGE 1 AUTO) & ADMIN ACCORDION
+       ORDER CREATION, 3-STAGE TRACKING & ADMIN PANEL (ORDERS + ACCOUNTS + CMS)
        ========================================================================== */
     function createOrderRecord(payload) {
       const users = getUsers();
@@ -2541,6 +3418,7 @@
         id: orderId,
         userPhone: user.phone,
         userName: user.name,
+        userAccountId: user.accountId,
         type: payload.type,
         title: payload.title,
         currency: payload.currency,
@@ -2573,7 +3451,7 @@
         users[ADMIN_PHONE].notifications.unshift({
           id: 'N-ADM-' + Date.now(),
           title: `طلب جديد: ${payload.title}`,
-          body: `من ${user.name} (${user.phone}) بقيمة ${payload.currency === 'USD' ? '$' + payload.total.toFixed(2) : payload.total.toLocaleString('en-US') + ' ل.ل'}`,
+          body: `من ${user.name} (${user.accountId}) بقيمة ${payload.currency === 'USD' ? '$' + payload.total.toFixed(2) : payload.total.toLocaleString('en-US') + ' ل.ل'}`,
           time: timeStr,
           read: false,
           target: { page: 'adminPage', itemId: orderId }
@@ -2586,20 +3464,194 @@
       goBackStep();
     }
 
+    function switchAdminTab(tab) {
+      document.getElementById('admTabOrders').classList.toggle('active', tab === 'orders');
+      document.getElementById('admTabUsers').classList.toggle('active', tab === 'users');
+      document.getElementById('admTabConfig').classList.toggle('active', tab === 'config');
+
+      document.getElementById('adminSectionOrders').style.display = tab === 'orders' ? 'block' : 'none';
+      document.getElementById('adminSectionUsers').style.display = tab === 'users' ? 'block' : 'none';
+      document.getElementById('adminSectionConfig').style.display = tab === 'config' ? 'block' : 'none';
+
+      if (tab === 'users') renderAdminUsersList();
+      if (tab === 'config') renderAdminConfigEditors();
+    }
+
     function saveAdminRates() {
       const syria = parseFloat(document.getElementById('adminSyriaRate').value) || 3;
       const whish = parseFloat(document.getElementById('adminWhishRate').value) || 1;
       const crypto = parseFloat(document.getElementById('adminCryptoRate').value) || 2;
-      saveRates({ syria, whish, crypto });
+      const sellUsd = parseFloat(document.getElementById('adminSellRate').value) || 89500;
+      const buyUsd = parseFloat(document.getElementById('adminBuyRate').value) || 90000;
+      saveRates({ syria, whish, crypto, sellUsd, buyUsd });
       refreshDashboardUI();
-      alert('✅ تم تحديث نسب العمولات بنجاح.');
+      showToast('✅ تم تحديث نسب العمولات وأسعار الصرف بنجاح.', 'success');
+    }
+
+    function renderAdminUsersList() {
+      const usersObj = getUsers();
+      const allUsers = Object.values(usersObj).sort((a, b) => (a.accountId || '').localeCompare(b.accountId || ''));
+      const query = (document.getElementById('adminUserSearch').value || '').trim().toLowerCase();
+
+      let totalUsd = 0;
+      let totalLbp = 0;
+      allUsers.forEach(u => {
+        totalUsd += Number(u.usd || 0);
+        totalLbp += Number(u.lbp || 0);
+      });
+
+      document.getElementById('statTotalAccounts').textContent = allUsers.length;
+      document.getElementById('statTotalUsd').textContent = '$' + totalUsd.toFixed(2);
+      document.getElementById('statTotalLbp').textContent = totalLbp.toLocaleString('en-US');
+
+      const filtered = allUsers.filter(u =>
+        (u.name || '').toLowerCase().includes(query) ||
+        (u.phone || '').includes(query) ||
+        (u.accountId || '').toLowerCase().includes(query)
+      );
+
+      const listEl = document.getElementById('adminUsersList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="empty-state-box">لا توجد حسابات مطابقة لبحثك.</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(u => `
+        <div class="registered-user-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <div>
+              <strong style="font-size:14px;color:#fff;">${u.name}</strong>
+              <small class="ltr" style="display:block;color:var(--text-muted);text-align:right;">${u.phone} ${u.email ? '• ' + u.email : ''}</small>
+            </div>
+            <span class="acc-id-pill num">${u.accountId}</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--bg-input);padding:8px 10px;border-radius:10px;font-size:12.5px;">
+            <div>رصيد الدولار: <strong class="num" style="color:var(--gold-light);">$${Number(u.usd || 0).toFixed(2)}</strong></div>
+            <div>رصيد اللبناني: <strong class="num" style="color:#fff;">${Number(u.lbp || 0).toLocaleString('en-US')} ل.ل</strong></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminConfigEditors() {
+      const rates = getRates();
+      const cms = getCmsConfig();
+
+      document.getElementById('adminSyriaRate').value = rates.syria;
+      document.getElementById('adminWhishRate').value = rates.whish;
+      document.getElementById('adminCryptoRate').value = rates.crypto;
+      document.getElementById('adminSellRate').value = rates.sellUsd;
+      document.getElementById('adminBuyRate').value = rates.buyUsd;
+      document.getElementById('adminBrandNameInput').value = cms.brandName;
+
+      const srvContainer = document.getElementById('adminServicesEditorList');
+      srvContainer.innerHTML = Object.keys(cms.services).map(key => {
+        const s = cms.services[key];
+        return `
+          <div style="background:var(--bg-input);border:1px solid var(--border);border-radius:11px;padding:10px;margin-bottom:8px;">
+            <div style="display:grid;grid-template-columns:1fr 60px;gap:6px;margin-bottom:6px;">
+              <input type="text" id="cfg-srv-title-${key}" class="form-control" value="${s.title}" style="padding:7px;font-size:13px;" />
+              <input type="text" id="cfg-srv-emoji-${key}" class="form-control" value="${s.emoji || ''}" style="padding:7px;font-size:13px;text-align:center;" />
+            </div>
+            <input type="text" id="cfg-srv-desc-${key}" class="form-control" value="${s.desc}" style="padding:7px;font-size:12.5px;margin-bottom:6px;" />
+            <div style="display:flex;gap:6px;align-items:center;">
+              <input type="file" id="cfg-srv-img-${key}" class="form-control" accept="image/*" style="padding:5px;font-size:11.5px;" />
+              <button class="btn btn-gold btn-sm" onclick="saveSingleServiceConfig('${key}')">حفظ</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const pkgContainer = document.getElementById('adminPackagesEditorList');
+      pkgContainer.innerHTML = cms.packages.map((p, idx) => `
+        <div style="display:grid;grid-template-columns:2fr 85px auto;gap:6px;margin-bottom:6px;align-items:center;">
+          <input type="text" id="cfg-pkg-name-${idx}" class="form-control" value="${p.name}" style="padding:7px;font-size:12.5px;" />
+          <input type="number" id="cfg-pkg-price-${idx}" class="form-control ltr" value="${p.price}" style="padding:7px;font-size:12.5px;text-align:center;" />
+          <div style="display:flex;gap:4px;">
+            <button class="btn btn-dark btn-sm" style="padding:6px 8px;" onclick="updateCatalogPackage(${idx})">✓</button>
+            <button class="btn btn-danger btn-sm" style="padding:6px 8px;" onclick="deleteCatalogPackage(${idx})">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function saveBrandCustomization() {
+      const cms = getCmsConfig();
+      const newName = document.getElementById('adminBrandNameInput').value.trim();
+      const fileInp = document.getElementById('adminBrandLogoFile');
+      if (newName) cms.brandName = newName;
+      if (fileInp && fileInp.files[0]) {
+        cms.brandLogoImg = await readFileAsBase64(fileInp.files[0]);
+      }
+      saveCmsConfig(cms);
+      showToast('✅ تم تحديث اسم وشعار التطبيق.', 'success');
+    }
+
+    function resetBrandLogo() {
+      const cms = getCmsConfig();
+      cms.brandLogoImg = '';
+      saveCmsConfig(cms);
+      showToast('تمت إعادة شعار T الذهبي الافتراضي.');
+    }
+
+    async function saveSingleServiceConfig(key) {
+      const cms = getCmsConfig();
+      cms.services[key].title = document.getElementById(`cfg-srv-title-${key}`).value.trim() || cms.services[key].title;
+      cms.services[key].desc = document.getElementById(`cfg-srv-desc-${key}`).value.trim();
+      cms.services[key].emoji = document.getElementById(`cfg-srv-emoji-${key}`).value.trim();
+      const imgInp = document.getElementById(`cfg-srv-img-${key}`);
+      if (imgInp && imgInp.files[0]) {
+        cms.services[key].img = await readFileAsBase64(imgInp.files[0]);
+      }
+      saveCmsConfig(cms);
+      showToast('✅ تم تحديث الخدمة بنجاح.', 'success');
+    }
+
+    function addCatalogPackage() {
+      const name = document.getElementById('newPkgName').value.trim();
+      const price = parseFloat(document.getElementById('newPkgPrice').value);
+      if (!name || !price || price <= 0) {
+        showToast('أدخل اسم الباقة وسعرها بالدولار.', 'error');
+        return;
+      }
+      const cms = getCmsConfig();
+      cms.packages.push({ id: 'pkg-' + Date.now(), name, price });
+      saveCmsConfig(cms);
+      document.getElementById('newPkgName').value = '';
+      document.getElementById('newPkgPrice').value = '';
+      renderAdminConfigEditors();
+      showToast('✅ تمت إضافة الباقة الجديدة.', 'success');
+    }
+
+    function updateCatalogPackage(idx) {
+      const cms = getCmsConfig();
+      const name = document.getElementById(`cfg-pkg-name-${idx}`).value.trim();
+      const price = parseFloat(document.getElementById(`cfg-pkg-price-${idx}`).value);
+      if (!name || !price || price <= 0) return;
+      cms.packages[idx].name = name;
+      cms.packages[idx].price = price;
+      saveCmsConfig(cms);
+      showToast('✅ تم تعديل الباقة.', 'success');
+    }
+
+    function deleteCatalogPackage(idx) {
+      const cms = getCmsConfig();
+      if (cms.packages.length <= 1) {
+        showToast('يجب الإبقاء على باقة واحدة على الأقل.', 'error');
+        return;
+      }
+      cms.packages.splice(idx, 1);
+      saveCmsConfig(cms);
+      renderAdminConfigEditors();
+      showToast('تم حذف الباقة.');
     }
 
     function renderAdminPage() {
+      renderAdminUsersList();
       const orders = getOrders();
       const container = document.getElementById('adminOrdersList');
       if (orders.length === 0) {
-        container.innerHTML = '<p style="text-align:center;color:var(--text-muted);padding:20px;">لا توجد طلبات حالياً.</p>';
+        container.innerHTML = '<div class="empty-state-box">لا توجد طلبات واردة حالياً.</div>';
         return;
       }
 
@@ -2615,8 +3667,8 @@
           <div class="admin-order-card" id="admin-ord-${o.id}">
             <div class="admin-order-summary" onclick="this.parentElement.classList.toggle('expanded')">
               <div>
-                <strong style="font-size:13.5px;display:block;">${o.title} — ${amtFmt}</strong>
-                <small style="color:var(--text-muted);">${o.userName} (${o.userPhone}) • ${o.time}</small>
+                <strong style="font-size:13.5px;display:block;">${o.title} — <span class="num">${amtFmt}</span></strong>
+                <small style="color:var(--text-muted);">${o.userName} (${o.userAccountId || o.userPhone}) • ${o.time}</small>
               </div>
               <div style="display:flex;align-items:center;gap:8px;">
                 ${badge}
@@ -2700,7 +3752,7 @@
 
       const fileInput = document.getElementById(`deliv-file-${orderId}`);
       if (fileInput && fileInput.files[0]) {
-        if (!validateReceiptImage(fileInput, 'depFileError')) return;
+        if (!validateReceiptImage(fileInput)) return;
         ord.deliveryReceipt = await readFileAsBase64(fileInput.files[0]);
       }
 
@@ -2779,11 +3831,11 @@
       let inUsd = 0, outUsd = 0, inLbp = 0, outLbp = 0;
 
       if (!user.ledger || user.ledger.length === 0) {
-        listEl.innerHTML = '<p style="text-align:center;color:var(--text-muted);padding:24px;">لا توجد عمليات مسجلة حتى الآن.</p>';
+        listEl.innerHTML = '<div class="empty-state-box">لا توجد عمليات مسجلة في حسابك حتى الآن.</div>';
       } else {
         listEl.innerHTML = user.ledger.map(item => {
-          const isCompletedOrActive = item.status !== 'rejected';
-          if (isCompletedOrActive) {
+          const isValidForTotals = item.status !== 'rejected' && !item.isExchange;
+          if (isValidForTotals) {
             if (item.currency === 'USD') {
               if (item.direction === 'IN') inUsd += Number(item.amount);
               else outUsd += Number(item.amount);
@@ -2826,7 +3878,7 @@
                   <strong style="font-size:14px;display:block;">${item.title}</strong>
                   <small style="color:var(--text-muted);">${item.time} ${item.feeNote ? '• ' + item.feeNote : ''}</small>
                 </div>
-                <strong class="ltr" style="color:${item.direction === 'IN' ? 'var(--success)' : '#f87171'};font-size:14.5px;">${amtFmt}</strong>
+                <strong class="ltr num" style="color:${item.direction === 'IN' ? 'var(--success)' : '#f87171'};font-size:14.5px;">${amtFmt}</strong>
               </div>
               ${trackerHtml}
             </div>
@@ -2860,7 +3912,7 @@
       document.getElementById('notifSoundToggleBtn').textContent = soundEnabled ? '🔊 الصوت: مفعّل' : '🔇 الصوت: مكتوم';
 
       if (!user.notifications || user.notifications.length === 0) {
-        listEl.innerHTML = '<p style="text-align:center;color:var(--text-muted);padding:24px;">لا توجد إشعارات حالياً.</p>';
+        listEl.innerHTML = '<div class="empty-state-box">لا توجد إشعارات حالياً.</div>';
         return;
       }
 
@@ -2930,7 +3982,7 @@
 
     function copyText(txt) {
       navigator.clipboard.writeText(txt).then(() => {
-        alert('✅ تم النسخ بنجاح');
+        showToast('✅ تم النسخ بنجاح', 'success');
       }).catch(() => {
         prompt('انسخ النص التالي:', txt);
       });
@@ -2938,6 +3990,8 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       getUsers();
+      applyCmsToUI();
+      onSyriaProviderChange();
       loadCurrentUser();
     });
   </script>
